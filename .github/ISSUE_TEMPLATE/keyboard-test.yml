@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for trying GO Reconnect! Replace the title with your two model names.
         **This report is public.** Leave out Bluetooth addresses, serial numbers, screenshots, logs and anything you typed.
-        One keyboard and one Android device per report, please. [How to run the test](https://github.com/a-nn-iArtsy/go-reconnect/blob/v0.4/COMPATIBILITY.md#try-it).
+        One keyboard and one Android device per report, please. [How to run the test](https://github.com/a-nn-iArtsy/go-reconnect/blob/beta-0.4/COMPATIBILITY.md#try-it).
   - type: input
     id: keyboard
     attributes:
@@ -65,7 +65,7 @@ body:
     id: first
     attributes:
       label: First wake with monitoring on
-      description: Leave the power switch on. After sleep, tap any key, wait a moment and type in a local note.
+      description: Leave the power switch on. After sleep, tap any key, wait a moment and type in any app.
       options:
         - Typed automatically
         - Needed Reconnect now
@@ -107,4 +107,4 @@ body:
     id: details
     attributes:
       label: Anything else you noticed?
-      description: Approximate idle times, delays, the note app, repeated retries or setup problems help. Mention power-switch tests separately.
+      description: Approximate idle times, delays, the app you used, repeated retries or setup problems help. Mention power-switch tests separately.

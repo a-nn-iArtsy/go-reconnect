@@ -7,9 +7,9 @@
 
 I’m fine with my keyboard going to sleep. I just want it to wake up when I do.
 
-[**Download signed 0.4 beta APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) · [Setup](#setup) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · [Source code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4)
+[**Download signed 0.4 beta APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) · [Setup](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · [Source code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4)
 
-**Android 17 · One paired Bluetooth keyboard at a time.** This beta lets you choose keyboards from different brands. So far I’ve tested JLab GO Keys on a Galaxy Tab S9 FE. Your keyboard needs to pair and type normally at least once.
+**Android 17 · One paired Bluetooth keyboard at a time.** This beta lets you choose keyboards from different brands. So far I’ve tested JLab GO Keys on a Galaxy Tab S9 FE. Pair the keyboard in Android’s Bluetooth settings and keep it awake and connected during setup.
 
 ## Did it wake up?
 
@@ -21,19 +21,21 @@ That’s one successful wake. If you have another keyboard that needs a trip to 
 
 ## Setup
 
-1. Pair your keyboard in the tablet or phone’s Bluetooth settings. Wake it and make sure you can type in a local note.
+[Install the APK](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#install-the-apk) · [Keyboard setup](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard) · [Background and restart](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#background-and-restart) · [Troubleshooting](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck) · [Build from source](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#build-from-source)
+
+1. Pair your keyboard in the tablet or phone’s Bluetooth settings. Wake it and check that Bluetooth settings show **Connected**.
 2. If you use [0.3 for JLab GO Keys](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3), tap **Stop monitoring** there first. You can keep both installed. Only run one at a time.
 3. Install the 0.4 APK on the Android device. Open **GO Reconnect 0.4 Preview** and tap **Enable**.
 4. Allow **Nearby devices**. Notifications are optional. Choose your connected keyboard, then confirm it in Android’s companion prompt.
-5. When the keyboard sleeps, tap **any key**, give it a moment and type in a note. The first press may only wake it.
+5. When the keyboard sleeps, tap **any key**, give it a moment and resume typing. The first press may only wake it.
 
-To switch keyboards, tap **Stop monitoring**, then **Enable** and choose again. To go back to 0.3, stop monitoring in 0.4 first. After a reboot, open the version you want and check that monitoring is on.
+To switch keyboards, tap **Stop monitoring**, then **Enable** and choose again. To go back to 0.3, stop monitoring in 0.4 first. After a reboot, open the version you want and tap **Enable**. If you see **Stop monitoring**, you’re good to go.
 
 ## If you still can’t type
 
 - **Missing from the list?** Connect the keyboard first, then tap **Enable** again. Some models don’t identify themselves as keyboards. A dual-mode keyboard needs one identifiable active connection during setup.
 - **Still disconnected?** Wake it and try **Reconnect now** once. The automatic request needs the Bluetooth link to come back first.
-- **Connected but no text?** Test a local note before trying a remote desktop. If only one app fails, check that app’s input settings. GO Reconnect can’t tell if your words reached the app.
+- **Connected but no text?** Check whether another app accepts typing. If only one app fails, check that app’s input settings. GO Reconnect can’t tell if your words reached the app.
 - **Keyboard identity uncertain?** Disconnect other keyboards, wake the one you want and set it up again. The app skips automatic recovery when it can’t distinguish active inputs reliably.
 
 ## How it works
