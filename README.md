@@ -4,6 +4,8 @@
 
 **JLab GO Keys won’t reconnect after sleep on Android 17?** GO Reconnect helps your tablet recognize the keyboard again when it wakes. Tap any key, give it a moment, then type.
 
+[**Install the APK or build from source · Full guide for 0.3 and 0.4**](getting-started.md)
+
 [**Download GO Reconnect 0.3 APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) · [Setup](#setup) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) · [Interactive demo](https://a-nn-iartsy.github.io/go-reconnect/#replay)
 
 **Test build for JLab GO Keys.** Tested on a Samsung Galaxy Tab S9 FE with Android 17. Version 0.3 restored typing after a keyboard power cycle. Natural sleep and wake worked on 0.2 and still need confirmation on 0.3.
@@ -11,6 +13,8 @@
 **Trying another keyboard?** The [0.4 public beta](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) lets you choose one paired Bluetooth keyboard on Android 17. So far I’ve tested JLab GO Keys on a Galaxy Tab S9 FE. [Beta setup and source](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4#setup) · [Compatibility and test results](https://github.com/a-nn-iArtsy/go-reconnect/blob/v0.4/COMPATIBILITY.md)
 
 ## Setup
+
+**Start with the keyboard awake, paired and connected.** Let it sleep after setup.
 
 1. Connect your JLab GO Keys in the tablet’s Bluetooth settings. Keep the existing pairing if you already have one.
 2. Install the APK on the tablet. Open **GO Reconnect** and tap **Enable**.
