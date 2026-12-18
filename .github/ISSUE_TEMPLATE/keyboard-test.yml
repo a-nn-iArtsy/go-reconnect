@@ -1,0 +1,110 @@
+name: Keyboard wake test
+description: Tell me what happened when your Bluetooth keyboard woke up, even if setup failed.
+title: "[Wake test] Keyboard model on tablet or phone model"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying GO Reconnect! Replace the title with your two model names.
+        **This report is public.** Leave out Bluetooth addresses, serial numbers, screenshots, logs and anything you typed.
+        One keyboard and one Android device per report, please. [How to run the test](https://github.com/a-nn-iArtsy/go-reconnect/blob/v0.4/COMPATIBILITY.md#try-it).
+  - type: input
+    id: keyboard
+    attributes:
+      label: Keyboard brand and model
+      placeholder: JLab GO Keys
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Tablet or phone model
+      placeholder: Samsung Galaxy Tab S9 FE
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and One UI version if applicable
+      placeholder: Android 17, One UI 9
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: GO Reconnect version
+      value: "0.4 Preview"
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Connection type shown in the keyboard picker
+      options:
+        - BLE
+        - Classic
+        - Connect first
+        - Keyboard missing from picker
+        - Unknown
+    validations:
+      required: true
+  - type: dropdown
+    id: baseline
+    attributes:
+      label: What happened after sleep with monitoring off?
+      options:
+        - Typing worked automatically
+        - I had to reconnect in Bluetooth settings
+        - Bluetooth said connected but no text appeared
+        - I had to pair the keyboard again
+        - Other or inconsistent
+        - Not tested
+    validations:
+      required: true
+  - type: dropdown
+    id: first
+    attributes:
+      label: First wake with monitoring on
+      description: Leave the power switch on. After sleep, tap any key, wait a moment and type in a local note.
+      options:
+        - Typed automatically
+        - Needed Reconnect now
+        - Needed Bluetooth settings
+        - Connected but no text
+        - Stayed disconnected
+        - Could not complete setup
+        - Could not confirm sleep
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: second
+    attributes:
+      label: Second wake with monitoring on
+      options:
+        - Typed automatically
+        - Needed Reconnect now
+        - Needed Bluetooth settings
+        - Connected but no text
+        - Stayed disconnected
+        - Could not confirm sleep
+        - Other
+        - Not tested
+  - type: dropdown
+    id: third
+    attributes:
+      label: Third wake with monitoring on
+      options:
+        - Typed automatically
+        - Needed Reconnect now
+        - Needed Bluetooth settings
+        - Connected but no text
+        - Stayed disconnected
+        - Could not confirm sleep
+        - Other
+        - Not tested
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else you noticed?
+      description: Approximate idle times, delays, the note app, repeated retries or setup problems help. Mention power-switch tests separately.

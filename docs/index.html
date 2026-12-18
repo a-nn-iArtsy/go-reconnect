@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>GO Reconnect · Wake it up</title>
+<meta name="referrer" content="no-referrer"><title>GO Reconnect 0.4 · Wake it up</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#040509;color:#ecf3fe;font:16px/1.55 system-ui,sans-serif}
 main{width:min(94%,1100px);margin:32px auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{margin-bottom:16px}footer{margin-top:20px}
@@ -10,8 +10,11 @@ button{cursor:pointer;background:none;color:inherit;border:0;font:inherit}#hit{p
 :focus-visible{outline:2px solid #7cffef;outline-offset:3px}#stop{font-size:14px;color:#b8bede}#hint{opacity:0}.idle #hint{animation:pulse 2.9s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.16}50%{opacity:.65}}@media(prefers-reduced-motion:reduce){.idle #hint{animation:none;opacity:.5}}
 p{margin:0;color:#b1bfd2;max-width:60ch}.download{padding:11px 17px;background:#78ffeb;color:#001411;font-weight:650;text-decoration:none;border-radius:9px}small{display:block;color:#a4b2cb;margin-top:20px}
+nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-size:15px}footer strong{color:#f5f8ff}
+.download:hover{background:#bffff6}a:hover{color:white}a.download:hover{color:#001411}
+@media(max-width:520px){main{margin:20px auto}.download{width:100%;text-align:center}footer{gap:14px}header b{font-size:12px}}
 </style></head>
-<body><main><header><b>GO RECONNECT · 0.3</b><button id="stop" type="button">Pause</button></header>
+<body><main><header><b>GO RECONNECT · 0.4 BETA</b><button id="stop" type="button">Pause</button></header>
 <section><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" role="img" aria-label="GO Reconnect. Android 17 killed your keyboard’s auto-reconnect? Wake it up. A light travels from the switch to a sleeping key, waking it up.">
 <defs>
  <linearGradient id="night" x2="1" y2=".25">
@@ -142,7 +145,7 @@ p{margin:0;color:#b1bfd2;max-width:60ch}.download{padding:11px 17px;background:#
 <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="indefinite" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/><use href="#flare" transform="translate(893 106) scale(.61)"/><use href="#flare" transform="translate(1226 297) scale(.8)"/><circle cx="876" cy="142" r="2" fill="#67ffff"/><circle cx="1208" cy="314" r="3" fill="#98afff"/></g>
 <g font-family="Arial, Liberation Sans, sans-serif">
  <g transform="translate(64 37)" stroke="#19ffeb" stroke-width="3" stroke-linecap="round" fill="none"><rect x="0" y="0" width="45" height="28" rx="5"/><path d="M8 9h2m6 0h2m6 0h2m6 0h2m-23 10h20"/></g>
- <text x="129" y="59" fill="#acf5fa" font-size="20" font-weight="bold" letter-spacing="4">ANDROID 17  /  JLAB GO KEYS</text>
+ <text x="129" y="59" fill="#acf5fa" font-size="20" font-weight="bold" letter-spacing="4">ANDROID 17  /  BLUETOOTH KEYBOARDS</text>
  <text x="57" y="168" fill="#f3f7ff" font-size="105" font-weight="bold" letter-spacing="-6"><tspan fill="url(#title)">GO</tspan> Reconnect</text>
  <text x="64" y="226" fill="#e5edff" font-size="31" letter-spacing="-.65">Android 17 killed your keyboard’s auto-reconnect?</text>
  <g font-size="47" font-weight="bold" font-style="italic" letter-spacing="-1.4">
@@ -153,9 +156,16 @@ p{margin:0;color:#b1bfd2;max-width:60ch}.download{padding:11px 17px;background:#
 </g>
 <g id="hint" transform="translate(108 353)" fill="none"><circle r="48" stroke="#ff299f" stroke-width="11" filter="url(#b)"/><circle r="48" stroke="#ff53c5" stroke-width="2.8"/><use href="#power" stroke="#ff4fba" stroke-width="10" filter="url(#smallglow)"/><use href="#power" stroke="#ffe6fc" stroke-width="6"/></g></svg>
 <button id="hit" type="button" aria-label="Replay the wake animation"></button></section>
-<footer><p>For JLab GO Keys on Android 17. Tap any key on your keyboard, give it a moment, then type.</p>
-<a class="download" href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3">Get the test APK</a></footer>
-<small>This demo only animates the key. It doesn’t connect to Bluetooth. &nbsp; <a href="https://github.com/a-nn-iArtsy/go-reconnect#setup">Setup and test results</a></small>
+<footer><p><strong>Tap any key. Give it a moment. Keep typing.</strong><br>Tested with JLab GO Keys on a Galaxy Tab S9 FE. Using another keyboard on Android 17? I’d love to hear how it wakes up.</p>
+<a class="download" href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">Download 0.4 beta · APK</a></footer>
+<nav aria-label="Community beta">
+<a href="https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4#setup">Setup</a>
+<a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/v0.4/COMPATIBILITY.md">Test results</a>
+<a href="https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml">Report a wake test</a>
+<a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4">Release notes and checksum</a>
+<a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3">Earlier JLab build</a>
+</nav>
+<small>This animation doesn’t access Bluetooth. Install GO Reconnect 0.4 Preview on your Android device to test your keyboard.</small>
 </main>
 <script>
 const art=document.querySelector('svg'),hit=document.querySelector('#hit'),stopBtn=document.querySelector('#stop'),reduce=matchMedia('(prefers-reduced-motion: reduce)');

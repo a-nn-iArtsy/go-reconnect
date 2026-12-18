@@ -128,7 +128,7 @@
 <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/><use href="#flare" transform="translate(893 106) scale(.61)"/><use href="#flare" transform="translate(1226 297) scale(.8)"/><circle cx="876" cy="142" r="2" fill="#67ffff"/><circle cx="1208" cy="314" r="3" fill="#98afff"/></g>
 <g font-family="Arial, Liberation Sans, sans-serif">
  <g transform="translate(64 37)" stroke="#19ffeb" stroke-width="3" stroke-linecap="round" fill="none"><rect x="0" y="0" width="45" height="28" rx="5"/><path d="M8 9h2m6 0h2m6 0h2m6 0h2m-23 10h20"/></g>
- <text x="129" y="59" fill="#acf5fa" font-size="20" font-weight="bold" letter-spacing="4">ANDROID 17  /  JLAB GO KEYS</text>
+ <text x="129" y="59" fill="#acf5fa" font-size="20" font-weight="bold" letter-spacing="4">ANDROID 17  /  BLUETOOTH KEYBOARDS</text>
  <text x="57" y="168" fill="#f3f7ff" font-size="105" font-weight="bold" letter-spacing="-6"><tspan fill="url(#title)">GO</tspan> Reconnect</text>
  <text x="64" y="226" fill="#e5edff" font-size="31" letter-spacing="-.65">Android 17 killed your keyboard’s auto-reconnect?</text>
  <g font-size="47" font-weight="bold" font-style="italic" letter-spacing="-1.4">

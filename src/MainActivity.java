@@ -19,7 +19,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -32,6 +34,8 @@ public final class MainActivity extends Activity {
     private Button enable;
     private Button retry;
     private boolean waiting;
+    private String pendingAddress;
+    private boolean dialogLaunched;
     private final Runnable refresh = new Runnable() {
         public void run() {
             render();
@@ -41,6 +45,10 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (state != null) {
+            pendingAddress = state.getString("pending");
+            waiting = dialogLaunched = pendingAddress != null;
+        }
         ScrollView page = new ScrollView(this);
         page.setBackgroundColor(0xff070b12);
         page.setFillViewport(true);
@@ -55,7 +63,7 @@ public final class MainActivity extends Activity {
         content.setGravity(Gravity.CENTER);
         content.setPadding(dp(26), dp(36), dp(26), dp(36));
         page.addView(content);
-        text(content, "JLAB GO KEYS", 13, 0xff68ffda).setLetterSpacing(0.15f);
+        text(content, "PAIRED KEYBOARDS · 0.4 PREVIEW", 13, 0xff68ffda).setLetterSpacing(0.15f);
         text(content, "GO Reconnect", 32, 0xffffffff).setTypeface(Typeface.DEFAULT_BOLD);
         status = text(content, "", 18, 0xffd9e2fc);
         status.setMinLines(2);
@@ -69,8 +77,9 @@ public final class MainActivity extends Activity {
         });
         retry = button(content, "Reconnect now", 0xff212d44, 0xffffffff);
         retry.setOnClickListener(v -> start(Monitor.RETRY));
-        text(content, "Connect your keyboard once, then enable monitoring. When it sleeps, "
-                + "tap a key to wake it, then type when the keyboard is ready.", 16, 0xffa8b8d3);
+        text(content, "Connect your keyboard in Bluetooth settings, then tap Enable. "
+                + "To change keyboards, stop monitoring and enable again. When it sleeps, "
+                + "tap any key to wake it and give it a moment before typing.", 16, 0xffa8b8d3);
         text(content, "Runs on this tablet. No typing is recorded.", 14, 0xff88a5be);
         setContentView(page);
     }
@@ -107,6 +116,11 @@ public final class MainActivity extends Activity {
         return button;
     }
 
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        if (dialogLaunched) state.putString("pending", pendingAddress);
+    }
+
     @Override protected void onResume() {
         super.onResume();
         refresh.run();
@@ -125,7 +139,8 @@ public final class MainActivity extends Activity {
     }
 
     private void report(String value) {
-        waiting = false;
+        waiting = dialogLaunched = false;
+        pendingAddress = null;
         Monitor.message = value;
         render();
     }
@@ -162,27 +177,40 @@ public final class MainActivity extends Activity {
             }
             ArrayList<BluetoothDevice> choices = new ArrayList<>();
             for (BluetoothDevice device : adapter.getBondedDevices()) {
-                if (Policy.matches(device.getName())) choices.add(device);
+                if (Target.candidate(this, device)) choices.add(device);
             }
-            BluetoothDevice saved = Target.selected(this);
-            if (saved != null && Target.associated(this, saved)
-                    && (Target.linked(saved) || choices.stream().noneMatch(Target::linked))) {
-                authorize(saved);
-            } else if (choices.isEmpty()) {
-                report("Pair JLab GO Keys in Bluetooth settings first, then tap Enable.");
-            } else if (choices.size() == 1) {
-                authorize(choices.get(0));
-            } else {
-                String[] labels = new String[choices.size()];
-                for (int i = 0; i < choices.size(); i++) {
-                    BluetoothDevice option = choices.get(i);
-                    labels[i] = "GO Keys · " + Target.suffix(option)
-                        + (Target.linked(option) ? " · Connected" : "")
-                        + (Target.associated(this, option) ? " · Saved" : "");
+            if (choices.isEmpty()) {
+                report("No paired keyboard identified. Connect a keyboard in Bluetooth settings, "
+                        + "wake it and try again. Some keyboards don’t identify their type.");
+                return;
+            }
+            String saved = Target.savedAddress(this);
+            String[] labels = new String[choices.size()];
+            for (int i = 0; i < choices.size(); i++) {
+                BluetoothDevice option = choices.get(i);
+                Keyboard.Route route = Target.route(option);
+                String transport = route == Keyboard.Route.BLE ? "BLE"
+                        : route == Keyboard.Route.CLASSIC ? "Classic" : "Connect first";
+                labels[i] = Target.label(option) + "\n" + transport
+                        + (Target.connected(option) ? " · Connected" : " · Offline")
+                        + (option.getAddress().equals(saved) ? " · Last selected" : "");
+            }
+            // Default dialog rows can truncate the address and transport on small screens.
+            ArrayAdapter<String> rows = new ArrayAdapter<String>(
+                    this, android.R.layout.simple_list_item_1, labels) {
+                @Override public View getView(int position, View recycled, ViewGroup parent) {
+                    TextView row = (TextView) super.getView(position, recycled, parent);
+                    row.setSingleLine(false);
+                    row.setEllipsize(null);
+                    row.setPadding(dp(22), dp(12), dp(22), dp(12));
+                    row.setLayoutParams(new android.widget.AbsListView.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    return row;
                 }
-                new AlertDialog.Builder(this).setTitle("Choose your keyboard")
-                    .setItems(labels, (dialog, i) -> authorize(choices.get(i))).show();
-            }
+            };
+            new AlertDialog.Builder(this).setTitle("Choose one paired keyboard")
+                .setAdapter(rows, (dialog, i) -> authorize(choices.get(i)))
+                .setNegativeButton("Cancel", null).show();
         } catch (RuntimeException failure) {
             report("Bluetooth unavailable. Check Nearby devices permission and try again.");
         }
@@ -190,9 +218,14 @@ public final class MainActivity extends Activity {
 
     private void authorize(BluetoothDevice device) {
         try {
-            getSharedPreferences("keyboard", 0).edit().putString("selected", device.getAddress()).apply();
+            if (Monitor.running || waiting) return;
+            if (Target.route(device) == Keyboard.Route.UNRESOLVED) {
+                report("Connect the keyboard on one Bluetooth transport, then tap Enable again.");
+                return;
+            }
+            pendingAddress = device.getAddress();
             if (Target.associated(this, device)) {
-                start(Monitor.START);
+                completeSelection(device.getAddress());
                 return;
             }
             BluetoothDeviceFilter filter = new BluetoothDeviceFilter.Builder()
@@ -200,14 +233,15 @@ public final class MainActivity extends Activity {
             AssociationRequest request = new AssociationRequest.Builder().setSingleDevice(true)
                 .addDeviceFilter(filter).build();
             waiting = true;
-            Monitor.message = "Confirm JLab GO Keys in the Android prompt.";
+            Monitor.message = "Confirm " + Target.label(device) + " in the Android prompt.";
             render();
             getSystemService(CompanionDeviceManager.class).associate(request, getMainExecutor(),
                 new CompanionDeviceManager.Callback() {
                     @Override public void onAssociationPending(IntentSender dialog) {
-                        if (isDestroyed()) return;
+                        if (isDestroyed() || isFinishing() || !device.getAddress().equals(pendingAddress)) return;
                         try {
                             startIntentSenderForResult(dialog, 3, null, 0, 0, 0);
+                            dialogLaunched = true;
                         } catch (IntentSender.SendIntentException e) {
                             report("Android could not show the prompt. Tap Enable to retry.");
                         }
@@ -218,7 +252,9 @@ public final class MainActivity extends Activity {
                     }
 
                     @Override public void onFailure(CharSequence reason) {
-                        if (!isDestroyed()) report("Setup paused. Wake GO Keys and tap Enable again.");
+                        if (!isDestroyed() && device.getAddress().equals(pendingAddress)) {
+                            report("Setup paused. Wake your keyboard and tap Enable again.");
+                        }
                     }
                 });
         } catch (RuntimeException failure) {
@@ -229,9 +265,27 @@ public final class MainActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != 3) return;
-        waiting = false;
-        if (result == RESULT_OK) start(Monitor.START);
-        else report("Setup canceled. Tap Enable to try again.");
+        if (result != RESULT_OK || data == null) {
+            report("Setup canceled. Tap Enable to try again.");
+            return;
+        }
+        AssociationInfo info = data.getParcelableExtra(CompanionDeviceManager.EXTRA_ASSOCIATION,
+                AssociationInfo.class);
+        completeSelection(Target.approvedAddress(info));
+    }
+
+    private void completeSelection(String approved) {
+        try {
+            if (!Monitor.running && pendingAddress != null
+                    && Target.select(this, pendingAddress, approved)) {
+                report("Starting monitoring…");
+                start(Monitor.START);
+                return;
+            }
+            report("Keyboard approval could not be verified. Reconnect it and tap Enable.");
+        } catch (RuntimeException failure) {
+            report("Unable to verify Bluetooth access. Tap Enable to try again.");
+        }
     }
 
     private void start(String action) {

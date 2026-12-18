@@ -6,6 +6,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothGatt;
 import android.bluetooth.BluetoothGattCallback;
@@ -13,7 +14,10 @@ import android.bluetooth.BluetoothGattConnectionSettings;
 import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothProfile;
 import android.bluetooth.BluetoothStatusCodes;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.hardware.input.InputManager;
 import android.os.Handler;
@@ -30,7 +34,22 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Policy policy = new Policy();
     private final Runnable tick = this::check;
-    private BluetoothDevice target;
+    private Target target;
+    private boolean watching;
+    // Bluetooth broadcasts are a hint only. Always re-read the selected link and
+    // companion authorization, never act on a transport or state supplied by an intent.
+    private final BroadcastReceiver changes = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            if (stopped || target == null) return;
+            if (BluetoothAdapter.ACTION_STATE_CHANGED.equals(intent.getAction())) {
+                schedule(100);
+                return;
+            }
+            BluetoothDevice changed = intent.getParcelableExtra(
+                    BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
+            if (target.device.equals(changed)) schedule(100);
+        }
+    };
     private BluetoothGatt passive;
     private boolean listenerAttempted;
     private long scheduledAt = Long.MAX_VALUE;
@@ -52,14 +71,21 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
         try {
             getSystemService(NotificationManager.class).createNotificationChannel(
                 new NotificationChannel(CHANNEL, "Keyboard connection", NotificationManager.IMPORTANCE_LOW));
-            startForeground(1, notice("Checking GO Keys"));
+            startForeground(1, notice("Checking keyboard"));
             lastNotice = null;
             if (!running) {
                 target = Target.selected(this);
-                if (target == null || !Target.associated(this, target)) {
-                    finishMonitoring("Connect GO Keys, then tap Enable to confirm access.");
+                if (target == null || !Target.associated(this, target.device)) {
+                    finishMonitoring("Tap Enable to choose and authorize a paired keyboard.");
                     return START_NOT_STICKY;
                 }
+                IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_ACL_CONNECTED);
+                filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
+                filter.addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED);
+                filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
+                // Android's Bluetooth stack runs in a separate privileged process.
+                registerReceiver(changes, filter, RECEIVER_EXPORTED);
+                watching = true;
                 running = true;
                 getSystemService(InputManager.class).registerInputDeviceListener(this, main);
             }
@@ -77,13 +103,14 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
             new Intent(this, Monitor.class).setAction("stop"), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
-            .setContentTitle("GO Reconnect").setContentText(detail).setContentIntent(open)
+            .setContentTitle(target == null ? "GO Reconnect 0.4" : "GO Reconnect · " + target.label)
+            .setContentText(detail).setContentIntent(open)
             .setOngoing(true).setOnlyAlertOnce(true)
             .addAction(new Notification.Action.Builder(null, "Stop", stop).build()).build();
     }
 
     private void show(String detail) {
-        message = detail;
+        message = target == null ? detail : target.label + "\n" + detail;
         if (!detail.equals(lastNotice)) {
             getSystemService(NotificationManager.class).notify(1, notice(detail));
             lastNotice = detail;
@@ -114,40 +141,53 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
                 schedule(5000);
                 return;
             }
-            if (target.getBondState() != BluetoothDevice.BOND_BONDED || !Target.associated(this, target)) {
-                finishMonitoring("GO Keys authorization lost. Connect it and tap Enable again.");
+            if (target.device.getBondState() != BluetoothDevice.BOND_BONDED
+                    || !target.device.getAddress().equals(Target.savedAddress(this))
+                    || !Target.associated(this, target.device)) {
+                finishMonitoring("Keyboard access lost. Check pairing and tap Enable again.");
                 return;
             }
             long now = SystemClock.elapsedRealtime();
             // One Android-managed auto-connect registration survives ordinary sleep.
             if (passive == null && (!listenerAttempted || manual)
-                    && target.getType() != BluetoothDevice.DEVICE_TYPE_CLASSIC) {
+                    && target.route == Keyboard.Route.BLE) {
                 listenerAttempted = true;
                 armWakeListener();
             }
-            boolean linked = Target.linked(target);
-            boolean present = Target.keyboardPresent(this, linked);
-            policy.observe(now, linked, present);
+            boolean linked = target.linked();
+            Keyboard.Input input = linked ? target.inputState(this) : Keyboard.Input.MISSING;
+            policy.observe(now, linked, input != Keyboard.Input.MISSING);
             if (manual || policy.due(now)) {
+                // Recheck after enumerating inputs. A dropped link cancels the due
+                // request rather than running a tight deadline loop while offline.
+                if (!manual && !target.linked()) {
+                    policy.observe(now, false, false);
+                    schedule(100);
+                    return;
+                }
                 policy.requested(now);
-                int result = target.connect();
+                int result = target.device.connect();
                 show(result == BluetoothStatusCodes.SUCCESS
-                    ? "Reconnect requested once · Waiting for GO Keys"
+                    ? "Reconnect requested once · Waiting for keyboard"
                     : "Android returned " + result + " · Tap Reconnect now to try again");
                 schedule(2000);
                 return;
             }
-            if (present) {
-                show("GO Keys · " + Target.suffix(target) + " · Keyboard connected");
-            } else if (!linked) {
-                show(passive != null ? "Waiting for GO Keys · Tap a key to wake"
-                    : "Wake GO Keys and tap Reconnect now");
+            if (!linked) {
+                show(passive != null ? "Waiting for keyboard · Tap any key to wake"
+                    : target.route == Keyboard.Route.CLASSIC
+                        ? "Classic · Tap a key, then Reconnect now if needed"
+                        : "Wake keyboard and tap Reconnect now");
+            } else if (input == Keyboard.Input.MATCH) {
+                show("Keyboard input detected · Try typing in a note");
+            } else if (input == Keyboard.Input.UNVERIFIED) {
+                show("Bluetooth linked · Keyboard identity uncertain. Test in a note");
             } else {
                 show("Bluetooth linked · Waiting for keyboard input device");
             }
             schedule(policy.delay(now));
         } catch (SecurityException ex) {
-            finishMonitoring("Bluetooth access lost. Tap Enable to authorize GO Keys.");
+            finishMonitoring("Bluetooth access lost. Tap Enable to authorize a keyboard.");
         } catch (RuntimeException failure) {
             show("Bluetooth temporarily unavailable. Retrying.");
             schedule(10000);
@@ -160,7 +200,7 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
             .setTransport(BluetoothDevice.TRANSPORT_LE).setAutoConnectEnabled(true)
             .setAutomaticMtuEnabled(false).build();
         try {
-            passive = target.connectGatt(settings, getMainExecutor(), new BluetoothGattCallback() {
+            passive = target.device.connectGatt(settings, getMainExecutor(), new BluetoothGattCallback() {
                 @Override public void onConnectionStateChange(BluetoothGatt client, int status, int state) {
                     if (stopped || client != passive) return;
                     if (state == BluetoothProfile.STATE_DISCONNECTED) {
@@ -204,6 +244,7 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
         stopped = true;
         running = false;
         main.removeCallbacksAndMessages(null);
+        if (watching) unregisterReceiver(changes);
         getSystemService(InputManager.class).unregisterInputDeviceListener(this);
         releaseClient();
         stopForeground(STOP_FOREGROUND_REMOVE);
