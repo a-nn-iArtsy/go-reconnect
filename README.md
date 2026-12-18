@@ -8,6 +8,8 @@
 
 **Test build for JLab GO Keys.** Tested on a Samsung Galaxy Tab S9 FE with Android 17. Version 0.3 restored typing after a keyboard power cycle. Natural sleep and wake worked on 0.2 and still need confirmation on 0.3.
 
+**Trying another keyboard?** The [0.4 public beta](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) lets you choose one paired Bluetooth keyboard on Android 17. So far I’ve tested JLab GO Keys on a Galaxy Tab S9 FE. [Beta setup and source](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4#setup) · [Compatibility and test results](https://github.com/a-nn-iArtsy/go-reconnect/blob/v0.4/COMPATIBILITY.md)
+
 ## Setup
 
 1. Connect your JLab GO Keys in the tablet’s Bluetooth settings. Keep the existing pairing if you already have one.
