@@ -18,27 +18,24 @@ I built this because every time I stopped to look at what I was making, I’d co
 ## Setup
 
 <details>
-<summary><strong>Samsung Galaxy blocking installation? See which switch to turn on</strong></summary>
-<p>Only change these settings if installation is blocked and you trust the APK.</p>
+<summary><strong>Samsung Galaxy · Install the APK with My Files</strong></summary>
+<p>Use <strong>My Files</strong> to open the download, even if you downloaded it in Chrome or Samsung Internet. Leave both browser permissions unchanged.</p>
 <ol>
-<li>Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open it.</li>
-<li>Turn <strong>on</strong> the switch for <strong>only the app you use to open the APK</strong>. If you see <strong>Allow from this source</strong>, turn that on.
-<ul>
-<li>Opening it in Google Chrome? Choose <strong>Chrome</strong>.</li>
-<li>Opening it in Samsung Internet? Choose <strong>Samsung Internet</strong>.</li>
-<li>Opening it from <strong>My Files → Downloads</strong>? Choose <strong>My Files</strong>.</li>
-</ul>
-</li>
-<li>If <strong>Auto Blocker</strong> stops the installation or locks that switch, go to <strong>Settings → Security and privacy → Auto Blocker</strong>. Temporarily turn it <strong>off</strong>, then return to the switch above.</li>
-<li>Open the APK again and tap <strong>Install</strong>. When you’re done, turn the install permission back <strong>off</strong> if you enabled it and turn Auto Blocker back <strong>on</strong> if you disabled it.</li>
+<li>Download the signed APK above. Close the browser when the download finishes.</li>
+<li>Open <strong>My Files → Downloads</strong>. Tap <strong>go-reconnect-0-3.apk</strong> for 0.3 or <strong>go-reconnect-0-4-preview.apk</strong> for the 0.4 beta.</li>
+<li>When you see <strong>Install</strong>, tap it. If installation succeeds, skip straight to step 6.</li>
+<li><strong>Blocked by Auto Blocker?</strong> Only when the warning names Auto Blocker, open <strong>Settings → Security and privacy → Auto Blocker</strong> and temporarily switch it <strong>off</strong>. Return to <strong>My Files → Downloads</strong> and tap the same APK again.</li>
+<li><strong>Asked to allow installs from My Files?</strong> Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and select it. Turn <strong>on</strong> the switch beside <strong>My Files</strong> only. Return to <strong>My Files → Downloads</strong>, tap the same APK and tap <strong>Install</strong>.</li>
+<li><strong>Restore your settings.</strong> If you enabled My Files in step 5, turn it <strong>off</strong> under <strong>Install unknown apps</strong>. If you disabled Auto Blocker in step 4, turn it back <strong>on</strong>. Do this even if you cancel installation.</li>
 </ol>
+<p>Keep Google Play Protect on. If it flags the APK as harmful, stop and restore your settings.</p>
 <p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official instructions</a> (optional)</p>
 </details>
 
 **Start with the keyboard awake, paired and connected.** Let it sleep after setup.
 
 1. Type a few words in a local note to confirm the keyboard works.
-2. Install the APK on your Android device and tap **Enable**. If both versions are installed, stop monitoring in the other one first.
+2. Install the APK on your Android device. On a Samsung Galaxy, use the **My Files** steps above. Open GO Reconnect and tap **Enable**. If both versions are installed, stop monitoring in the other one first.
 3. Allow **Nearby devices**. In 0.4, choose your connected keyboard. Confirm it in Android’s companion prompt if asked.
 4. Leave Bluetooth on. After the keyboard sleeps, press **any key**, pause a moment and type in a note. The first key may just wake it.
 
