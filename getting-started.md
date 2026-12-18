@@ -16,7 +16,7 @@ I tested JLab GO Keys on a Samsung Galaxy Tab S9 FE. Other keyboards and Android
 ## Install the APK
 
 <details>
-<summary><strong>Samsung Galaxy · Install the APK with My Files</strong></summary>
+<summary><strong>Samsung Galaxy · Detailed steps for GO Reconnect</strong></summary>
 <p>Use <strong>My Files</strong> to open the download, even if you downloaded it in Chrome or Samsung Internet. Leave both browser permissions unchanged.</p>
 <ol>
 <li>Download the signed APK above. Close the browser when the download finishes.</li>
@@ -27,11 +27,11 @@ I tested JLab GO Keys on a Samsung Galaxy Tab S9 FE. Other keyboards and Android
 <li><strong>Restore your settings.</strong> If you enabled My Files in step 5, turn it <strong>off</strong> under <strong>Install unknown apps</strong>. If you disabled Auto Blocker in step 4, turn it back <strong>on</strong>. Do this even if you cancel installation.</li>
 </ol>
 <p>Keep Google Play Protect on. If it flags the APK as harmful, stop and restore your settings.</p>
-<p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official instructions</a> (optional)</p>
+<p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official guide — simplified overview</a> (optional)</p>
 </details>
 
 1. On the **Android phone or tablet that uses the keyboard**, tap the APK link above. You can also find the file ending in `.apk` under **Assets** in the [0.3 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) or [0.4 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4). Skip the source ZIP, LICENSE and NOTICE for installation.
-2. On a Samsung Galaxy, follow **Install the APK with My Files** above. On other devices, open the downloaded APK and tap **Install**. You don’t need a computer, a USB cable or debugging. Only install files you trust. Both release pages include a SHA-256 checksum if you want to verify the download.
+2. On a Samsung Galaxy, expand **Samsung Galaxy · Detailed steps for GO Reconnect** above and use My Files. On other devices, open the downloaded APK and tap **Install**. You don’t need a computer, a USB cable or debugging. Only install files you trust. Both release pages include a SHA-256 checksum if you want to verify the download.
 3. Open **GO Reconnect** for 0.3 or **GO Reconnect 0.4 Preview** for the beta. They install separately. If one is already monitoring, tap **Stop monitoring** in that app before you enable the other.
 
 ## Set up your keyboard

@@ -18,7 +18,7 @@ I built this because every time I stopped to look at what I was making, I’d co
 ## Setup
 
 <details>
-<summary><strong>Samsung Galaxy · Install the APK with My Files</strong></summary>
+<summary><strong>Samsung Galaxy · Detailed steps for GO Reconnect</strong></summary>
 <p>Use <strong>My Files</strong> to open the download, even if you downloaded it in Chrome or Samsung Internet. Leave both browser permissions unchanged.</p>
 <ol>
 <li>Download the signed APK above. Close the browser when the download finishes.</li>
@@ -29,13 +29,13 @@ I built this because every time I stopped to look at what I was making, I’d co
 <li><strong>Restore your settings.</strong> If you enabled My Files in step 5, turn it <strong>off</strong> under <strong>Install unknown apps</strong>. If you disabled Auto Blocker in step 4, turn it back <strong>on</strong>. Do this even if you cancel installation.</li>
 </ol>
 <p>Keep Google Play Protect on. If it flags the APK as harmful, stop and restore your settings.</p>
-<p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official instructions</a> (optional)</p>
+<p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official guide — simplified overview</a> (optional)</p>
 </details>
 
 **Start with the keyboard awake, paired and connected.** Let it sleep after setup.
 
 1. Type a few words in a local note to confirm the keyboard works.
-2. Install the APK on your Android device. On a Samsung Galaxy, use the **My Files** steps above. Open GO Reconnect and tap **Enable**. If both versions are installed, stop monitoring in the other one first.
+2. Install the APK on your Android device. On a Samsung Galaxy, expand **Samsung Galaxy · Detailed steps for GO Reconnect** above. Open GO Reconnect and tap **Enable**. If both versions are installed, stop monitoring in the other one first.
 3. Allow **Nearby devices**. In 0.4, choose your connected keyboard. Confirm it in Android’s companion prompt if asked.
 4. Leave Bluetooth on. After the keyboard sleeps, press **any key**, pause a moment and type in a note. The first key may just wake it.
 
