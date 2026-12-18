@@ -1,5 +1,7 @@
 # Which keyboards wake up and type?
 
+[**Start here · Step 1 — connect your keyboard**](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#install-the-apk) · Choose the 0.4 preview APK in step 2.
+
 [Download 0.4](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) · [Setup](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard) · [Report a result](https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml) · [Browse reports](https://github.com/a-nn-iArtsy/go-reconnect/issues?q=is%3Aissue+%22Wake+test%22+in%3Atitle)
 
 I count a wake as automatic when you can type in any app without tapping **Reconnect now** or opening Bluetooth settings. A Bluetooth status of “Connected” by itself doesn't count.
