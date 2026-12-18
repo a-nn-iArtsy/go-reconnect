@@ -1,37 +1,48 @@
-[![GO Reconnect — Android 17 killed your keyboard’s auto-reconnect? Wake it up.](docs/wake.svg)](https://a-nn-iartsy.github.io/go-reconnect/#replay)
+<picture><img src="docs/wake.svg" width="100%" alt="GO Reconnect · Android 17 killed your keyboard’s auto-reconnect? Wake it up."></picture>
 
 # GO Reconnect
 
-**JLab GO Keys won’t reconnect after sleep on Android 17?** GO Reconnect helps your tablet recognize the keyboard again when it wakes. Tap any key, give it a moment, then type.
+Helps **JLab GO Keys** reconnect after sleep on **Android 17**. Tested on the Samsung Galaxy Tab S9 FE.
 
-[**Download GO Reconnect 0.3 APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) · [Setup](#setup) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) · [Interactive demo](https://a-nn-iartsy.github.io/go-reconnect/#replay)
+[**Download signed 0.3 APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) · [Setup](#setup) · [Test results](#test-results) · [Source code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.3) · [License](#license-and-credits)
 
-**Test build for JLab GO Keys.** Tested on a Samsung Galaxy Tab S9 FE with Android 17. Version 0.3 restored typing after a keyboard power cycle. Natural sleep and wake worked on 0.2 and still need confirmation on 0.3.
+I built this because every time I stopped to look at what I was making, I’d come back to a keyboard that needed another trip to Bluetooth settings.
 
 ## Setup
 
-1. Connect your JLab GO Keys in the tablet’s Bluetooth settings. Keep the existing pairing if you already have one.
-2. Install the APK on the tablet. Open **GO Reconnect** and tap **Enable**.
-3. Allow **Nearby devices** and confirm the keyboard when prompted. If multiple keyboards appear, choose the one marked **Connected**.
-4. Leave Bluetooth on. After the keyboard sleeps, tap **any key**, wait a moment, then type in a note.
+1. Pair your **JLab GO Keys** in Android’s Bluetooth settings and make sure you can type.
+2. Install the [signed APK](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) on the Android device. Open **GO Reconnect** and tap **Enable**.
+3. Allow **Nearby devices** and confirm your keyboard in Android’s companion prompt. Notifications are optional.
+4. After the keyboard sleeps, tap **any key**, wait a moment and type in a local note. The first press may only wake the keyboard.
 
-The first press may only wake the keyboard. Try Shift to avoid losing the first letter of a word.
+To stop, tap **Stop monitoring** in the app or **Stop** in its notification.
 
-## If you still can’t type
+## Test results
 
-- **Keyboard disconnected** — Wake the keyboard and tap **Reconnect now** in the app. After restarting the tablet, tap **Enable** if monitoring has stopped.
-- **Connected but no text appears** — Try a local note. If that works, check the app you were using. Apps that intercept keyboard input can also interfere with typing.
-- **To turn the helper off** — Tap **Stop monitoring** in GO Reconnect or **Stop** in its notification.
+I tested 0.3 on a **Samsung Galaxy Tab S9 FE running Android 17**. This version recognizes JLab GO Keys only. It requires Android companion device support.
 
-## Compatibility and privacy
+| Test | Result |
+| --- | --- |
+| Power switch off for 112 seconds | No active reconnect requests from 0.3 while disconnected |
+| Switch back on | Typed in Google Keep without opening Bluetooth settings |
+| Natural sleep and wake | Confirmed on 0.2. Still needs testing on 0.3 |
 
-This build looks for JLab GO Keys and requires Android 17 with companion device support. Other keyboard brands are unsupported.
+If you test another Android 17 device with JLab GO Keys, [tell me how it went](https://github.com/a-nn-iArtsy/go-reconnect/issues/new). Include the device model and whether you could type without opening Bluetooth settings. Leave out addresses, serial numbers and what you typed.
 
-GO Reconnect waits while the keyboard is offline. Once Bluetooth returns, it can request a connection once if Android still hasn’t recognized the keyboard after 750 milliseconds. Automatic requests are at least a minute apart. Android can still make its own attempts.
+## How it works
 
-Nearby devices allows Bluetooth access. The companion prompt confirms which keyboard to monitor. Notifications show connection status. The app doesn’t read keystrokes or request internet access.
+GO Reconnect waits for Bluetooth to return. If Android still hasn’t registered the keyboard after 750 milliseconds, the app can request a connection once. Automatic requests are at least 60 seconds apart. Android can still make its own attempts.
 
-[Report an issue](https://github.com/a-nn-iArtsy/go-reconnect/issues/new) with the tablet model, Android version, keyboard model and symptoms. Omit Bluetooth addresses and personal information.
+The app checks the selected Bluetooth connection and keyboard registration. It doesn’t read keystrokes or request internet access. Battery impact hasn’t been measured.
+
+## Troubleshooting
+
+- **Still disconnected?** Wake the keyboard and tap **Reconnect now** once. After restarting the tablet, check that monitoring is on.
+- **Connected but nothing types?** Try a local note first. If that works, check the input settings of the app or remote desktop you were using.
+
+## Downloads and source
+
+Use the **APK** to install the app. The [0.3 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) also includes the SHA-256 checksum and source archives. To build your own copy, use the [source and build script](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.3) with Windows PowerShell, JDK 21, Android SDK platform 37.0 and build tools 36.0.0. Local builds use your own signing key.
 
 ## License and credits
 

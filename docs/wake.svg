@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" role="img" aria-label="GO Reconnect. Android 17 killed your keyboard’s auto-reconnect? Wake it up. A light travels from the switch to a sleeping key, waking it up.">
+<!-- Four five-second passes. Resume 30 seconds after the last one ends.
+     Switch from 30 to 60 seconds between starts after minute five. -->
+<g opacity="0"><animate id="minute" attributeName="opacity" from="0" to="0" dur="60s" begin="350s;minute.end"/></g>
 <defs>
  <linearGradient id="night" x2="1" y2=".25">
   <stop stop-color="#000000"/><stop offset=".5" stop-color="#000000"/><stop offset="1" stop-color="#080017"/>
@@ -40,7 +43,7 @@
 <path id="body" d="M-132-30 Q-121-91-82-91H79Q118-91 129-48L151 55Q160 99 113 105H-107Q-157 99-150 55Z"/>
 <rect id="top" x="-130" y="-99" width="260" height="164" rx="39"/>
 <path id="edge" d="M-150 71Q-147 95-112 98H111Q147 95 151 71" fill="none"/>
-<clipPath id="reveal"><rect x="820" y="160" width="124" height="130"><animate attributeName="width" dur="5s" repeatCount="3" keyTimes="0;0.49;0.54;1" values="0;0;124;124"/></rect></clipPath>
+<clipPath id="reveal"><rect x="820" y="160" width="124" height="130"><animate attributeName="width" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.49;0.54;1" values="0;0;124;124"/></rect></clipPath>
 <linearGradient id="title" x1=".05" y1=".35" x2=".95" y2=".65"><stop stop-color="#ff2cb9"/><stop offset=".52" stop-color="#bb59ff"/><stop offset="1" stop-color="#5aaaff"/></linearGradient>
 
 
@@ -49,15 +52,15 @@
 <rect y="-106" width="1280" height="690" fill="url(#night)"/>
 <rect x="712" y="-90" width="570" height="640" fill="url(#dots)" opacity=".68"/>
 
-<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/>
+<g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/>
  <ellipse cx="1040" cy="218" rx="306" ry="282" fill="url(#blue)" opacity=".64"/>
  <ellipse cx="1232" cy="133" rx="262" ry="250" fill="url(#purple)" opacity=".6"/>
 </g>
 <g stroke-linecap="round">
  <use href="#route" stroke="#283450" stroke-width="23"/><use href="#route" stroke="#01040b" stroke-width="19"/><use href="#route" stroke="#10172a" stroke-width="11"/>
  <use href="#tip" fill="#0b1222" stroke="#344063" stroke-width="2.4"/>
- <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.121;0.13;0.85;0.95;1" values="0;0;1;1;0;0"/>
-  <g stroke="url(#pipe)" stroke-dasharray="1000 1001" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" dur="5s" repeatCount="3" keyTimes="0;0.125;0.18;0.395;0.49;0.52;0.955;1" values="1000;1000;940;350;60;0;0;1000"/>
+ <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.121;0.13;0.85;0.95;1" values="0;0;1;1;0;0"/>
+  <g stroke="url(#pipe)" stroke-dasharray="1000 1001" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.125;0.18;0.395;0.49;0.52;0.955;1" values="1000;1000;940;350;60;0;0;1000"/>
    <use href="#route" stroke-width="46" filter="url(#haze)" opacity=".68"/>
    <use href="#route" stroke-width="23" filter="url(#b)"/>
    <use href="#route" stroke-width="17"/>
@@ -65,34 +68,34 @@
    <use href="#route" stroke-width="2.1" stroke="#ecfeff" opacity=".93"/>
   </g>
  </g>
- <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.487;0.536;0.85;0.945;1" values="0;0;1;1;0;0"/>
+ <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.487;0.536;0.85;0.945;1" values="0;0;1;1;0;0"/>
   <use href="#tip" fill="#19ffeb" filter="url(#b)"/>
   <g clip-path="url(#reveal)"><use href="#tip" fill="#19ffeb" stroke="#ceffff" stroke-width="2.5"/><path d="M847 188L922 208L856 253L866 215Z" fill="#edffff"/></g>
  </g>
 </g>
-<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.128;0.17;0.52;0.533;1" values="0;0;1;1;0;0"/>
-<animateMotion dur="5s" calcMode="linear" keyTimes="0;.125;.18;.395;.49;.52;1" keyPoints="0;0;.06;.65;.94;1;1" repeatCount="3"><mpath href="#route"/></animateMotion>
+<g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.128;0.17;0.52;0.533;1" values="0;0;1;1;0;0"/>
+<animateMotion dur="5s" calcMode="linear" keyTimes="0;.125;.18;.395;.49;.52;1" keyPoints="0;0;.06;.65;.94;1;1" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin"><mpath href="#route"/></animateMotion>
 <circle r="15" fill="#b9faff" filter="url(#b)"/><circle r="8.5" fill="#fff"/><use href="#flare" transform="scale(1.3)"/>
 </g>
 <g transform="translate(108 353)">
  <circle r="55" fill="#010205" stroke="#11192b" stroke-width="2"/>
  <circle r="48" fill="url(#rim)"/><circle r="44" fill="url(#dim)" stroke="#000000" stroke-width="3"/>
  <use href="#power" stroke="#8792a6" stroke-width="6"/>
- <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.11;0.145;0.24;0.84;0.96;1" values="0;0;1;0.88;0.88;0;0"/>
+ <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.11;0.145;0.24;0.84;0.96;1" values="0;0;1;0.88;0.88;0;0"/>
   <circle r="50" stroke="#ff2cb9" stroke-width="8" filter="url(#b)" fill="none"/><circle r="48" stroke="#ff2cb9" stroke-width="3" fill="none"/>
   <use href="#power" stroke="#ff2cb9" stroke-width="15" filter="url(#b)"/><use href="#power" stroke="#fff1fc" stroke-width="6"/>
  </g>
 </g>
 <g transform="translate(1078 199) rotate(-11) scale(1.04)">
  <ellipse cy="125" rx="161" ry="40" fill="#050812" stroke="#151938" stroke-width="2"/>
- <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/>
+ <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/>
   <ellipse cy="122" rx="238" ry="98" fill="url(#blue)"/>
   <ellipse cy="125" rx="165" ry="49" fill="none" stroke="url(#neon)" stroke-width="2" opacity=".36"/>
   <ellipse cy="125" rx="139" ry="36" stroke="#00bcff" stroke-width="7" filter="url(#b)" fill="none"/>
   <ellipse cy="125" rx="139" ry="36" stroke="#89ffff" stroke-width="2" fill="none"/>
   <use href="#body" stroke="url(#lit)" fill="#218dff" stroke-width="21" filter="url(#haze)"/>
  </g>
- <g><animateTransform attributeName="transform" type="translate" dur="5s" repeatCount="3" keyTimes="0;.535;.565;.583;.615;.642;1" values="0 0;0 0;0 15;0 15;0 -2;0 0;0 0"/>
+ <g><animateTransform attributeName="transform" type="translate" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;.535;.565;.583;.615;.642;1" values="0 0;0 0;0 15;0 15;0 -2;0 0;0 0"/>
  <use href="#body" fill="url(#dim)" stroke="#405078" stroke-width="3"/>
  <use href="#top" fill="url(#dim)" stroke="#56627d" stroke-width="3"/>
  <use href="#edge" stroke="#37435e" stroke-width="3"/>
@@ -100,7 +103,7 @@
 <path d="M-76-12q20 22 40 0 M29-12q20 22 40 0"/><ellipse cy="26" rx="8" ry="10" stroke-width="5"/>
 <path transform="translate(65 -47) rotate(10)" d="M0 0h14L0 15h14 M24-18h20L24 3h20" stroke-width="4.5" stroke-linejoin="round" stroke="#ad93ed"/></g>
 
- <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/>
+ <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/>
   <use href="#body" fill="url(#cap)" stroke="url(#lit)" stroke-width="5"/>
   <use href="#body" fill="url(#lit)" opacity=".18"/>
   <use href="#edge" stroke="#19ffeb" stroke-width="11" filter="url(#b)"/><use href="#edge" stroke="#e5ffff" stroke-width="4"/>
@@ -109,7 +112,7 @@
   <rect x="-123" y="-92" width="246" height="150" rx="34" fill="none" stroke="#dcfaff" stroke-opacity=".44" stroke-width="1.4"/>
   <g class="face" transform="translate(0 -16)">
 <g fill="#0a0b46" stroke="#bcffff" stroke-width="3.4">
-<animateTransform attributeName="transform" type="scale" dur="5s" repeatCount="3" keyTimes="0;.545;.591;.622;.83;.899;1" values="1 .06;1 .06;1 1.12;1 1;1 1;1 .06;1 .06"/>
+<animateTransform attributeName="transform" type="scale" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;.545;.591;.622;.83;.899;1" values="1 .06;1 .06;1 1.12;1 1;1 1;1 .06;1 .06"/>
 <g transform="translate(0 -14)">
 <ellipse cx="-51" rx="16" ry="24"/><ellipse cx="51" rx="16" ry="24"/>
 <g fill="white" stroke="none"><circle cx="-55" cy="-8" r="7"/><circle cx="47" cy="-8" r="7"/><circle cx="-46" cy="8" r="3"/><circle cx="56" cy="8" r="3"/></g></g></g>
@@ -120,12 +123,12 @@
  </g>
  <path d="M-123-44Q-127-94-85-94H90Q120-93 124-59Q74-26-123-44" fill="#bedfff" opacity=".08"/>
  <g transform="translate(-72 80)"><rect x="-17" y="-3" width="34" height="6" rx="3" fill="#101330"/>
- <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;.126;.15;.2;.24;.53;.558;.6;.67;.84;.94;1" values="0;0;1;.8;0;0;1;1;.88;.88;0;0"/><ellipse rx="44" ry="20" fill="#003cff" filter="url(#b)"/><rect x="-17" y="-4" width="34" height="8" rx="4" fill="#48deff"/><rect x="-14" y="-1.8" width="28" height="3.6" rx="2" fill="#eeffff"/><use href="#flare" transform="scale(.79)"/></g></g>
+ <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;.126;.15;.2;.24;.53;.558;.6;.67;.84;.94;1" values="0;0;1;.8;0;0;1;1;.88;.88;0;0"/><ellipse rx="44" ry="20" fill="#003cff" filter="url(#b)"/><rect x="-17" y="-4" width="34" height="8" rx="4" fill="#48deff"/><rect x="-14" y="-1.8" width="28" height="3.6" rx="2" fill="#eeffff"/><use href="#flare" transform="scale(.79)"/></g></g>
 
  </g>
 </g>
-<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.535;0.566;0.635;1" values="0;0;1;0;0"/><ellipse cx="936" cy="208" rx="37" ry="31" fill="#abffff" filter="url(#haze)"/><use href="#flare" transform="translate(936 208) scale(2)"/></g>
-<g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/><use href="#flare" transform="translate(893 106) scale(.61)"/><use href="#flare" transform="translate(1226 297) scale(.8)"/><circle cx="876" cy="142" r="2" fill="#67ffff"/><circle cx="1208" cy="314" r="3" fill="#98afff"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.535;0.566;0.635;1" values="0;0;1;0;0"/><ellipse cx="936" cy="208" rx="37" ry="31" fill="#abffff" filter="url(#haze)"/><use href="#flare" transform="translate(936 208) scale(2)"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;0.535;0.574;0.635;0.71;0.852;0.95;1" values="0;0;1;0.86;1;1;0;0"/><use href="#flare" transform="translate(893 106) scale(.61)"/><use href="#flare" transform="translate(1226 297) scale(.8)"/><circle cx="876" cy="142" r="2" fill="#67ffff"/><circle cx="1208" cy="314" r="3" fill="#98afff"/></g>
 <g font-family="Arial, Liberation Sans, sans-serif">
  <g transform="translate(64 37)" stroke="#19ffeb" stroke-width="3" stroke-linecap="round" fill="none"><rect x="0" y="0" width="45" height="28" rx="5"/><path d="M8 9h2m6 0h2m6 0h2m6 0h2m-23 10h20"/></g>
  <text x="129" y="59" fill="#acf5fa" font-size="20" font-weight="bold" letter-spacing="4">ANDROID 17  /  JLAB GO KEYS</text>
@@ -133,8 +136,8 @@
  <text x="64" y="226" fill="#e5edff" font-size="31" letter-spacing="-.65">Android 17 killed your keyboard’s auto-reconnect?</text>
  <g font-size="47" font-weight="bold" font-style="italic" letter-spacing="-1.4">
  <text x="64" y="285" fill="#9cabbe">Wake it up</text>
- <g opacity="0"><animate attributeName="opacity" dur="5s" repeatCount="3" keyTimes="0;.535;.585;.85;.95;1" values="0;0;1;1;0;0"/>
+ <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;.535;.585;.85;.95;1" values="0;0;1;1;0;0"/>
  <text x="64" y="285" fill="#00fdec" filter="url(#b)" opacity=".68">Wake it up</text>
  <text x="64" y="285" fill="#72fff2">Wake it up</text></g></g>
 </g>
-<g opacity="0" id="hint" transform="translate(108 353)" fill="none"><animate attributeName="opacity" values=".16;.6;.16" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="3s" begin="15s" repeatCount="indefinite"/><circle r="48" stroke="#ff299f" stroke-width="11" filter="url(#b)"/><circle r="48" stroke="#ff53c5" stroke-width="2.8"/><use href="#power" stroke="#ff4fba" stroke-width="10" filter="url(#smallglow)"/><use href="#power" stroke="#ffe6fc" stroke-width="6"/></g></svg>
+</svg>
