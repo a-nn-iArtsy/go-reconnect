@@ -33,12 +33,15 @@ nav,footer{font-size:14px}
 .source{border:1px solid #435069;color:#eff3ff}
 .source:hover{background:#172237}
 main>p+h2{margin-top:24px}
-summary em{color:#ade1ff;text-decoration:underline;text-underline-offset:3px}
+summary strong{color:#81fff0}
+details+details{margin-top:-13px}
 details{margin:12px 0;border-block:1px solid #242d48}
-summary{padding:13px 0;color:#81fff0;cursor:pointer}
+summary{padding:13px 0;color:#d0dbef;cursor:pointer}
+summary::marker{color:#81fff0}
 details[open]{padding-bottom:16px}
 details ol,details ul{padding-left:1.4em}
-details ol{max-width:75ch;color:#d0dbef}
+details ol,details ul{max-width:75ch;color:#d0dbef}
+details p{max-width:75ch}
 details li+li,details ul{margin-top:8px}
 details li strong{color:#f2f6ff}
 details li{overflow-wrap:anywhere}
@@ -221,11 +224,11 @@ footer a{color:#cbd7f6}
 </section>
 <p>Trying another keyboard? <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4">0.4 beta</a> lets you choose one paired keyboard. Other brands are untested.</p>
 <h2>Before we begin</h2>
-<p>Installing GO Reconnect on a Samsung Galaxy? Since the APK comes from outside Google Play, <strong>My Files</strong> needs permission to <strong>Install unknown apps</strong>. <strong>Auto Blocker</strong> must be off during installation.</p>
+<p>GO Reconnect comes from outside Google Play. Android needs your permission to install the APK. Choose your phone or tablet below to check the settings before opening the file. No computer or USB debugging required.</p>
+
 <details>
-<summary>Not sure how your Galaxy is set up? <strong><em>Click here</em></strong> to check or change these settings.</summary>
-<p><strong>Detailed steps for GO Reconnect</strong></p>
-<p>Use <strong>My Files</strong> for installation, even if you downloaded the APK in Chrome or Samsung Internet. Leave both browser permissions unchanged. No computer or USB debugging is required.</p>
+<summary><strong>Samsung Galaxy</strong> · My Files and Auto Blocker</summary>
+<p>Use <strong>My Files</strong> for installation, even if you downloaded the APK in Chrome or Samsung Internet. Leave both browser permissions unchanged.</p>
 <ol>
 <li><strong>Download the APK.</strong> On the Galaxy that uses your keyboard, download <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys or <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a> for the 0.4 beta. Wait for the download to finish. Leave the file closed.</li>
 <li><strong>Check Auto Blocker.</strong> Open <strong>Settings → Security and privacy → Auto Blocker</strong>. If it’s on, temporarily switch it <strong>off</strong> only if you trust the APK. If it’s already off, leave it off.</li>
@@ -236,6 +239,29 @@ footer a{color:#cbd7f6}
 </ol>
 <p>Keep Google Play Protect on. If a required switch is greyed out, Play Protect flags the APK, or you cancel installation, stop and follow step 5 to restore your settings.</p>
 <p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official guide — simplified overview</a> (optional)</p>
+</details>
+
+<details>
+<summary><strong>Other Android devices</strong> · Install from your file manager</summary>
+<p>These steps use the file manager on your Android 17 phone or tablet. The permission belongs to the app that opens the APK. Leave your browser permissions unchanged.</p>
+<ol>
+<li><strong>Download the APK.</strong> On the Android device that uses your keyboard, download <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys or <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a> for the 0.4 beta. Wait for the download to finish. Leave the file closed.</li>
+<li><strong>Identify the file manager.</strong> Open the app you use to browse files. Open <strong>Downloads</strong> and find the filename from step 1 without opening it. Note the app’s name. For example, if you’re using <strong>Files by Google</strong>, that’s the app to select next.</li>
+<li><strong>Check the install permission.</strong> Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open that result. Select the file manager from step 2. If <strong>Allow from this source</strong> is off, turn it on only if you trust the APK. If it’s already on, leave it on.</li>
+<li><strong>Install GO Reconnect.</strong> Return to the same file manager, open <strong>Downloads</strong> and tap the APK from step 1. Tap <strong>Install</strong>, then <strong>Done</strong>.</li>
+<li><strong>Restore your settings.</strong> If you turned on the permission in step 3, return to <strong>Install unknown apps</strong>, select the same file manager and turn <strong>Allow from this source</strong> off.</li>
+<li><strong>Open the app.</strong> Launch <strong>GO Reconnect</strong> for 0.3 or <strong>GO Reconnect 0.4 Preview</strong> for the beta. Continue with <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard">keyboard setup</a>.</li>
+</ol>
+<p>Keep Google Play Protect on. If the permission is locked, the file manager isn’t listed, Play Protect flags the APK or you cancel installation, stop and follow step 5 to restore your settings.</p>
+<p><strong>Official manufacturer instructions (optional)</strong></p>
+<ul>
+<li><a href="https://support.google.com/pixelphone/answer/7391672?hl=en">Google Pixel</a> · Expand “Get apps from other sources”.</li>
+<li><a href="https://support.lenovo.com/us/en/solutions/ht513660">Lenovo Android tablets</a> · FAQ HT513660, under Applications. Look for “Can I install apps from other sources?”</li>
+<li><a href="https://en-us.support.motorola.com/ci/fattach/get/89813448/1782302705/redirect/1/filename/motorola%2Bedge%2B-%2B2026.NA%2BRetail.UG.en-US.SSSC8F20654-A_web%2B%281%29.pdf#page=117">Motorola Edge 2026</a> · User guide, PDF page 117, “Apps from the Internet”.</li>
+<li><a href="https://service.oneplus.com/us/search/search-detail?id=op450">OnePlus</a> · See “The app cannot be installed”.</li>
+<li><a href="https://www.mi.com/global/support/article/KA-33144/">Xiaomi</a> · See “Allow to install unknown Apps”.</li>
+</ul>
+<p>These guides cover installation permissions. Menu names vary by model and software version. I’ve tested GO Reconnect on a Galaxy Tab S9 FE only.</p>
 </details>
 <footer>
 <span>Created by <a href="https://github.com/a-nn-iArtsy">A.nn.I</a></span>

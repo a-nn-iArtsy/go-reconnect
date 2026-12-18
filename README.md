@@ -19,12 +19,11 @@ I built this because every time I stopped to look at what I was making, I’d co
 
 ### Before we begin
 
-Installing GO Reconnect on a Samsung Galaxy? Since the APK comes from outside Google Play, **My Files** needs permission to **Install unknown apps**. **Auto Blocker** must be off during installation.
+GO Reconnect comes from outside Google Play. Android needs your permission to install the APK. Choose your phone or tablet below to check the settings before opening the file. No computer or USB debugging required.
 
 <details>
-<summary>Not sure how your Galaxy is set up? <strong><em>Click here</em></strong> to check or change these settings.</summary>
-<p><strong>Detailed steps for GO Reconnect</strong></p>
-<p>Use <strong>My Files</strong> for installation, even if you downloaded the APK in Chrome or Samsung Internet. Leave both browser permissions unchanged. No computer or USB debugging is required.</p>
+<summary><strong>Samsung Galaxy</strong> · My Files and Auto Blocker</summary>
+<p>Use <strong>My Files</strong> for installation, even if you downloaded the APK in Chrome or Samsung Internet. Leave both browser permissions unchanged.</p>
 <ol>
 <li><strong>Download the APK.</strong> On the Galaxy that uses your keyboard, download <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys or <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a> for the 0.4 beta. Wait for the download to finish. Leave the file closed.</li>
 <li><strong>Check Auto Blocker.</strong> Open <strong>Settings → Security and privacy → Auto Blocker</strong>. If it’s on, temporarily switch it <strong>off</strong> only if you trust the APK. If it’s already off, leave it off.</li>
@@ -37,9 +36,32 @@ Installing GO Reconnect on a Samsung Galaxy? Since the APK comes from outside Go
 <p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official guide — simplified overview</a> (optional)</p>
 </details>
 
+<details>
+<summary><strong>Other Android devices</strong> · Install from your file manager</summary>
+<p>These steps use the file manager on your Android 17 phone or tablet. The permission belongs to the app that opens the APK. Leave your browser permissions unchanged.</p>
+<ol>
+<li><strong>Download the APK.</strong> On the Android device that uses your keyboard, download <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys or <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a> for the 0.4 beta. Wait for the download to finish. Leave the file closed.</li>
+<li><strong>Identify the file manager.</strong> Open the app you use to browse files. Open <strong>Downloads</strong> and find the filename from step 1 without opening it. Note the app’s name. For example, if you’re using <strong>Files by Google</strong>, that’s the app to select next.</li>
+<li><strong>Check the install permission.</strong> Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open that result. Select the file manager from step 2. If <strong>Allow from this source</strong> is off, turn it on only if you trust the APK. If it’s already on, leave it on.</li>
+<li><strong>Install GO Reconnect.</strong> Return to the same file manager, open <strong>Downloads</strong> and tap the APK from step 1. Tap <strong>Install</strong>, then <strong>Done</strong>.</li>
+<li><strong>Restore your settings.</strong> If you turned on the permission in step 3, return to <strong>Install unknown apps</strong>, select the same file manager and turn <strong>Allow from this source</strong> off.</li>
+<li><strong>Open the app.</strong> Launch <strong>GO Reconnect</strong> for 0.3 or <strong>GO Reconnect 0.4 Preview</strong> for the beta. Continue with keyboard setup.</li>
+</ol>
+<p>Keep Google Play Protect on. If the permission is locked, the file manager isn’t listed, Play Protect flags the APK or you cancel installation, stop and follow step 5 to restore your settings.</p>
+<p><strong>Official manufacturer instructions (optional)</strong></p>
+<ul>
+<li><a href="https://support.google.com/pixelphone/answer/7391672?hl=en">Google Pixel</a> · Expand “Get apps from other sources”.</li>
+<li><a href="https://support.lenovo.com/us/en/solutions/ht513660">Lenovo Android tablets</a> · FAQ HT513660, under Applications. Look for “Can I install apps from other sources?”</li>
+<li><a href="https://en-us.support.motorola.com/ci/fattach/get/89813448/1782302705/redirect/1/filename/motorola%2Bedge%2B-%2B2026.NA%2BRetail.UG.en-US.SSSC8F20654-A_web%2B%281%29.pdf#page=117">Motorola Edge 2026</a> · User guide, PDF page 117, “Apps from the Internet”.</li>
+<li><a href="https://service.oneplus.com/us/search/search-detail?id=op450">OnePlus</a> · See “The app cannot be installed”.</li>
+<li><a href="https://www.mi.com/global/support/article/KA-33144/">Xiaomi</a> · See “Allow to install unknown Apps”.</li>
+</ul>
+<p>These guides cover installation permissions. Menu names vary by model and software version. I’ve tested GO Reconnect on a Galaxy Tab S9 FE only.</p>
+</details>
+
 **Start with the keyboard awake, paired and connected.** Let it sleep after setup.
 
-1. Install the APK using the Galaxy steps above or the [Android installation guide](getting-started.md#install-the-apk). If both versions are installed, stop monitoring in the other one first.
+1. If both versions are installed, stop monitoring in the other one first. Wake your keyboard and select the Bluetooth channel for this phone or tablet.
 2. Confirm your keyboard shows **Connected** in Bluetooth settings. Open GO Reconnect and tap **Enable**.
 3. Allow **Nearby devices**. In 0.4, choose your connected keyboard. Confirm it in Android’s companion prompt if asked.
 4. Leave Bluetooth on. After the keyboard sleeps, press **any key**, pause a moment and type in a note. The first key may just wake it.
