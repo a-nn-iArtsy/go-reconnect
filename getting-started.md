@@ -1,51 +1,45 @@
 # GO Reconnect on Android 17
 
-**Set up while the keyboard is awake, paired and connected. Let it sleep after setup.**
-
-If you just want to type again, [install the APK](#install-the-apk). It’s the Android app, ready to use. If you want to read, change or compile the code, [build from source](#build-from-source). Both paths end with the same [keyboard setup](#set-up-your-keyboard).
-
-## Choose a version
-
-| If you have… | Use | Download | Code |
-| --- | --- | --- | --- |
-| JLab GO Keys | 0.3 | [Signed APK](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) | [v0.3 source](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.3) |
-| Another paired Bluetooth keyboard, or you want to test the picker | 0.4 public beta | [Signed preview APK](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) | [v0.4 source](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4) |
-
-I tested JLab GO Keys on a Samsung Galaxy Tab S9 FE. Other keyboards and Android devices still need testing. The app helps with reconnecting after sleep. Pair the keyboard in Android’s Bluetooth settings and keep it awake and connected during setup.
-
 ## Install the APK
 
-### Before we begin
+<p><strong>Start here on the Android 17 phone or tablet you use with your keyboard.</strong> The APK is the app. You’ll download it in step 2. You won’t need a computer, USB debugging or source code.</p>
 
-GO Reconnect comes from outside Google Play. Android needs your permission to install the APK. Choose your phone or tablet below to check the settings before opening the file. No computer or USB debugging required.
+<p><strong>Step 1 · Connect your keyboard.</strong> Turn it on and press any key to wake it. If it switches between devices, select the channel for this phone or tablet. Open <strong>Settings</strong>, search for <strong>Bluetooth</strong> and open it. On Samsung, go to <strong>Settings → Connections → Bluetooth</strong>.</p>
+
+<ul>
+<li><strong>Already paired?</strong> Look for your keyboard’s name. If it says <strong>Connected</strong>, you’re ready. If it only says <strong>Paired</strong>, tap its name and wait for <strong>Connected</strong>. Keep the existing pairing.</li>
+<li><strong>First time pairing?</strong> Put the keyboard in pairing mode using its pairing button or key combination. Tap its name in the available devices list and follow Android’s pairing prompt. Wait for <strong>Connected</strong>.</li>
+</ul>
+
+<p><strong>Steps 2–7 · Tap one row below.</strong> Choose by phone or tablet brand, regardless of who made the keyboard. Follow that one list in order. Android needs permission to install apps from outside Google Play. You’ll restore any settings you change before opening GO Reconnect.</p>
 
 <details>
 <summary><strong>Samsung Galaxy</strong> · My Files and Auto Blocker</summary>
 <p>These steps use <strong>My Files</strong>. If you already tapped <strong>Open</strong> in Chrome, close the prompt and use My Files below. The permission follows the app opening the APK, so opening it directly from Chrome would require Chrome’s permission instead.</p>
-<ol>
-<li><strong>Download the APK.</strong> On the Galaxy that uses your keyboard, download <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys or <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a> for the 0.4 beta. If Chrome says <strong>File might be harmful</strong>, check that you started the download from this project’s GitHub release and that the filename matches. Choose <strong>Download anyway</strong> only if you trust the source. On my Galaxy I also saw <strong>Trust device</strong>. Don’t approve a computer, USB connection or unfamiliar device to install this app. If the request is unclear, cancel it. Wait for the download to finish. Leave the file closed.</li>
+<ol start="2">
+<li><strong>Download the APK.</strong> Tap <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys. For another keyboard or to try the beta, tap <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a>. Download only one file. <br>If Chrome says <strong>File might be harmful</strong>, check that you started the download from this project’s GitHub release and that the filename matches. Choose <strong>Download anyway</strong> only if you trust the source. On my Galaxy I also saw <strong>Trust device</strong>. Don’t approve a computer, USB connection or unfamiliar device to install this app. If the request is unclear, cancel it. <br>Wait for the download to finish. <strong>Leave the file closed.</strong> Skip the browser’s Open button.</li>
 <li><strong>Check Auto Blocker.</strong> Open <strong>Settings → Security and privacy → Auto Blocker</strong>. Samsung <a href="https://www.samsung.com/us/support/answer/ANS10003636/">defaults it to On</a> on devices released with One UI 6.1.1. An upgrade can keep your earlier setting. Check your switch. If it’s on, temporarily turn it <strong>off</strong> only if you trust the APK. If it’s off, leave it off.</li>
 <li><strong>Allow My Files to install the APK.</strong> In <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open it. Wait for the app list to load. On my Tab S9 FE this took a while. Find <strong>My Files</strong>. If its switch is off, turn it <strong>on</strong>. If it’s already on, leave it on. Leave every other app unchanged.</li>
-<li><strong>Install GO Reconnect.</strong> In <strong>My Files → Downloads</strong>, tap the APK from step 1. If <strong>Open with</strong> appears, choose Android’s <strong>Package Installer</strong> and tap <strong>Just once</strong> if offered. My Galaxy showed three choices. You don’t need another installer. Check the app name before tapping <strong>Install</strong>. For 0.4, look for <strong>GO Reconnect 0.4 Preview</strong> with the teal keyboard icon. For 0.3, look for <strong>GO Reconnect</strong>. Tap <strong>Done</strong> when finished.</li>
-<li><strong>Restore your settings.</strong> If you turned on My Files in step 3, go back to <strong>Install unknown apps</strong> and turn <strong>My Files off</strong>. If you turned off Auto Blocker in step 2, go back to <strong>Security and privacy → Auto Blocker</strong> and turn it <strong>on</strong>.</li>
-<li><strong>Open the app.</strong> Launch <strong>GO Reconnect</strong> for 0.3 or <strong>GO Reconnect 0.4 Preview</strong> for the beta. Continue with keyboard setup.</li>
+<li><strong>Install GO Reconnect.</strong> Swipe up from Home, search for <strong>My Files</strong> and open it. Tap <strong>Downloads</strong>, then tap the APK from step 2. If <strong>Open with</strong> appears, choose Android’s <strong>Package Installer</strong> and tap <strong>Just once</strong> if offered. My Galaxy showed three choices. You don’t need another installer. <br>For 0.4, look for <strong>GO Reconnect 0.4 Preview</strong> with the teal keyboard icon. For 0.3, look for <strong>GO Reconnect</strong>. If the name matches, tap <strong>Install</strong>, then <strong>Done</strong>.</li>
+<li><strong>Restore your settings.</strong> If you turned on My Files in step 4, open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and turn <strong>My Files off</strong>. If you turned off Auto Blocker in step 3, open <strong>Settings → Security and privacy → Auto Blocker</strong> and turn it <strong>on</strong>.</li>
+<li><strong>Open the app.</strong> Open your apps list. Tap <strong>GO Reconnect</strong> for 0.3 or <strong>GO Reconnect 0.4 Preview</strong> for the beta. Continue to step 8 below both device lists.</li>
 </ol>
-<p>Keep Google Play Protect on. If a required switch is greyed out, Play Protect flags the APK, or you cancel installation, stop and follow step 5 to restore your settings.</p>
+<p><strong>Keep Google Play Protect on.</strong> If a required switch is greyed out, Play Protect flags the APK, or you cancel installation, stop and follow step 6 to restore your settings.</p>
 <p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official guide — simplified overview</a> (optional)</p>
 </details>
 
 <details>
 <summary><strong>Other Android devices</strong> · Install from your file manager</summary>
 <p>These steps use the file manager on your Android 17 phone or tablet. The permission belongs to the app that opens the APK. Leave your browser permissions unchanged.</p>
-<ol>
-<li><strong>Download the APK.</strong> On the Android device that uses your keyboard, download <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys or <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a> for the 0.4 beta. If Chrome says <strong>File might be harmful</strong>, check that you started the download from this project’s GitHub release and that the filename matches. Choose <strong>Download anyway</strong> only if you trust the source. Wait for the download to finish. Leave the file closed.</li>
-<li><strong>Identify the file manager.</strong> Open the app you use to browse files. Open <strong>Downloads</strong> and find the filename from step 1 without opening it. Note the app’s name. For example, if you’re using <strong>Files by Google</strong>, that’s the app to select next.</li>
-<li><strong>Check the install permission.</strong> Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open that result. Select the file manager from step 2. If <strong>Allow from this source</strong> is off, turn it on only if you trust the APK. If it’s already on, leave it on.</li>
-<li><strong>Install GO Reconnect.</strong> Return to the same file manager, open <strong>Downloads</strong> and tap the APK from step 1. If <strong>Open with</strong> appears, select the built-in system installer. Its label varies by device. Check the app name matches your version, then tap <strong>Install</strong> and <strong>Done</strong>.</li>
-<li><strong>Restore your settings.</strong> If you turned on the permission in step 3, return to <strong>Install unknown apps</strong>, select the same file manager and turn <strong>Allow from this source</strong> off.</li>
-<li><strong>Open the app.</strong> Launch <strong>GO Reconnect</strong> for 0.3 or <strong>GO Reconnect 0.4 Preview</strong> for the beta. Continue with keyboard setup.</li>
+<ol start="2">
+<li><strong>Download the APK.</strong> Tap <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys. For another keyboard or to try the beta, tap <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a>. Download only one file. <br>If Chrome says <strong>File might be harmful</strong>, check that you started the download from this project’s GitHub release and that the filename matches. Choose <strong>Download anyway</strong> only if you trust the source. <br>Wait for the download to finish. <strong>Leave the file closed.</strong> Skip the browser’s Open button.</li>
+<li><strong>Identify the file manager.</strong> Open the app you use to browse files. Open <strong>Downloads</strong> and find the filename from step 2 without opening it. Note the app’s name. For example, if you’re using <strong>Files by Google</strong>, that’s the app to select next.</li>
+<li><strong>Check the install permission.</strong> Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open that result. Select the file manager from step 3. If <strong>Allow from this source</strong> is off, turn it on only if you trust the APK. If it’s already on, leave it on.</li>
+<li><strong>Install GO Reconnect.</strong> Return to the same file manager, open <strong>Downloads</strong> and tap the APK from step 2. If <strong>Open with</strong> appears, select the built-in system installer. Its label varies by device. Check the app name matches your version, then tap <strong>Install</strong> and <strong>Done</strong>.</li>
+<li><strong>Restore your settings.</strong> If you turned on the permission in step 4, return to <strong>Install unknown apps</strong>, select the same file manager and turn <strong>Allow from this source</strong> off.</li>
+<li><strong>Open the app.</strong> Open your apps list. Tap <strong>GO Reconnect</strong> for 0.3 or <strong>GO Reconnect 0.4 Preview</strong> for the beta. Continue to step 8 below both device lists.</li>
 </ol>
-<p>Keep Google Play Protect on. If the permission is locked, the file manager isn’t listed, Play Protect flags the APK or you cancel installation, stop and follow step 5 to restore your settings.</p>
+<p><strong>Keep Google Play Protect on.</strong> If the permission is locked, the file manager isn’t listed, Play Protect flags the APK or you cancel installation, stop and follow step 6 to restore your settings.</p>
 <p><strong>Official manufacturer instructions (optional)</strong></p>
 <ul>
 <li><a href="https://support.google.com/pixelphone/answer/7391672?hl=en">Google Pixel</a> · Expand “Get apps from other sources”.</li>
@@ -57,19 +51,17 @@ GO Reconnect comes from outside Google Play. Android needs your permission to in
 <p>These guides cover installation permissions. Menu names vary by model and software version. I’ve tested GO Reconnect on a Galaxy Tab S9 FE only.</p>
 </details>
 
-**For both versions** · Only install files you trust. The [0.3 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) and [0.4 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) include SHA-256 checksums. Both versions can be installed together. Tap **Stop monitoring** in one before enabling the other.
-
 ## Set up your keyboard
 
-**Paired** means Android remembers the keyboard. **Connected** means the Bluetooth link is active right now. For setup, you want both.
+<ol start="8">
+<li><strong>Tap Enable.</strong> Keep the keyboard awake. If it fell asleep, press any key and check that Bluetooth shows <strong>Connected</strong> again. If another version of GO Reconnect is running, tap <strong>Stop monitoring</strong> there first. In the version you just installed, tap <strong>Enable</strong>. Allow <strong>Nearby devices</strong>. Notifications are optional. Choose <strong>Allow</strong> to see connection status and a Stop button.</li>
+<li><strong>Check the keyboard.</strong> In 0.3, the app looks for JLab GO Keys automatically. In 0.4, tap your connected keyboard in the list. If two names match, turn off the other keyboard and reopen the list.</li>
+<li><strong>Confirm monitoring.</strong> If Android asks to let GO Reconnect monitor a device, check that the name matches your keyboard before approving it. Tap <strong>Monitor</strong> if shown. If you already see <strong>Stop monitoring</strong>, setup is complete. Leave that button alone.</li>
+</ol>
 
-1. Wake your keyboard. On a multi-device keyboard, select the channel for this phone or tablet.
-2. Open Android’s **Bluetooth settings**. Pair the keyboard if necessary. If it’s already paired, tap its name to connect. Wait for **Connected**.
-3. In GO Reconnect, tap **Enable** and allow **Nearby devices**. Notifications are optional. They show connection status and a **Stop** button.
-4. **0.3** looks for JLab GO Keys. **0.4** lets you choose one paired keyboard. Tap the connected keyboard with the right name and address ending. If two names match, switch the other keyboard off during setup.
-5. If Android shows a companion prompt, check your keyboard’s name before approving it. Tap **Monitor** if that’s the button shown. This lets GO Reconnect work with that keyboard. It doesn’t need access to what you type.
+<p><strong>You’re good to go!</strong> Close the screen with Back or Home. Leave Bluetooth on and let your keyboard sleep normally. Press <strong>any key</strong> to wake it, wait a moment and keep typing wherever you were working. You don’t need to open a note or send anything.</p>
 
-**You’re good to go when you see Stop monitoring.** That button means monitoring is already on. Leave it alone and close the screen with Back or Home. Even if the app suggests typing in a note, that’s optional. [Keep monitoring in the background](#background-and-restart).
+<p><strong>After restarting Android</strong>, unlock the screen, wake the keyboard, open GO Reconnect and tap <strong>Enable</strong> again. Versions 0.3 and 0.4 don’t start automatically.</p>
 
 ## Background and restart
 
@@ -94,6 +86,15 @@ GO Reconnect comes from outside Google Play. Android needs your permission to in
 
 [See the 0.4 test results and report a wake](https://github.com/a-nn-iArtsy/go-reconnect/blob/beta-0.4/COMPATIBILITY.md). Reports are public. Please leave out addresses, serial numbers, screenshots, logs and anything you typed.
 
+## Choose a version
+
+| If you have… | Use | Download | Code |
+| --- | --- | --- | --- |
+| JLab GO Keys | 0.3 | [Signed APK](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) | [v0.3 source](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.3) |
+| Another paired Bluetooth keyboard, or you want to test the picker | 0.4 public beta | [Signed preview APK](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) | [v0.4 source](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4) |
+
+I tested JLab GO Keys on a Samsung Galaxy Tab S9 FE. Other keyboards and Android devices still need testing. The app helps with reconnecting after sleep. Pair the keyboard in Android’s Bluetooth settings and keep it awake and connected during setup.
+
 ## Build from source
 
 The included build script uses **Windows PowerShell** and Windows key storage. You can read the code on any platform. You don’t need the keyboard connected while compiling.
@@ -113,6 +114,6 @@ javac -version
 Both path checks should return `True`. The script runs the host tests with assertions, builds the app, signs it with a local key and checks the signature and alignment. Look for `build\GO-Reconnect.apk` (0.3) or `build\GO-Reconnect-Preview.apk` (0.4).
 
 4. Copy your APK to your Android device, open it and install it. Your locally signed build uses a different key from the published APK, so it can’t update that APK in place. Use a separate test device if you want to keep the published installation untouched. Keep your local signing files private.
-5. [Set up your keyboard](#set-up-your-keyboard) and [test a wake](#test-a-wake). Passing the build tests doesn’t verify a physical keyboard.
+5. Wake the paired keyboard and check Bluetooth shows **Connected**. [Set up your keyboard](#set-up-your-keyboard) and optionally [test a wake](#test-a-wake). Passing the build tests doesn’t verify a physical keyboard.
 
 Created by [A.nn.I](https://github.com/a-nn-iArtsy) · [License](LICENSE) · [Credits](NOTICE)
