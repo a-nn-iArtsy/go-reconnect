@@ -13,7 +13,7 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 [**Start here · Step 1 — connect your keyboard**](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#install-the-apk) · Choose the 0.4 preview APK in step 2.
 
-[**Download signed 0.4 beta APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) · [Illustrated setup](https://a-nn-iartsy.github.io/go-reconnect/#start) · [Keyboard setup](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · [Source code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4)
+[**Download signed 0.4 beta APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) · [Illustrated setup](https://a-nn-iartsy.github.io/go-reconnect/#start) · [Keyboard setup](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · [Source code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4) · [Changelog](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/CHANGELOG.md)
 
 **Android 17 · One paired Bluetooth keyboard at a time.** This beta lets you choose keyboards from different brands. So far I’ve tested JLab GO Keys on a Galaxy Tab S9 FE. Pair the keyboard in Android’s Bluetooth settings and keep it awake and connected during setup.
 
