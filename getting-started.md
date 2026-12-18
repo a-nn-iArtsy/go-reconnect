@@ -15,10 +15,26 @@ I tested JLab GO Keys on a Samsung Galaxy Tab S9 FE. Other keyboards and Android
 
 ## Install the APK
 
-If your Galaxy blocks the APK, [check Samsung’s installation settings](https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source). After installation, restore any security settings you changed.
+<details>
+<summary><strong>Samsung Galaxy blocking installation? See which switch to turn on</strong></summary>
+<p>Only change these settings if installation is blocked and you trust the APK.</p>
+<ol>
+<li>Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open it.</li>
+<li>Turn <strong>on</strong> the switch for <strong>only the app you use to open the APK</strong>. If you see <strong>Allow from this source</strong>, turn that on.
+<ul>
+<li>Opening it in Google Chrome? Choose <strong>Chrome</strong>.</li>
+<li>Opening it in Samsung Internet? Choose <strong>Samsung Internet</strong>.</li>
+<li>Opening it from <strong>My Files → Downloads</strong>? Choose <strong>My Files</strong>.</li>
+</ul>
+</li>
+<li>If <strong>Auto Blocker</strong> stops the installation or locks that switch, go to <strong>Settings → Security and privacy → Auto Blocker</strong>. Temporarily turn it <strong>off</strong>, then return to the switch above.</li>
+<li>Open the APK again and tap <strong>Install</strong>. When you’re done, turn the install permission back <strong>off</strong> if you enabled it and turn Auto Blocker back <strong>on</strong> if you disabled it.</li>
+</ol>
+<p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official instructions</a> (optional)</p>
+</details>
 
 1. On the **Android phone or tablet that uses the keyboard**, tap the APK link above. You can also find the file ending in `.apk` under **Assets** in the [0.3 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) or [0.4 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4). Skip the source ZIP, LICENSE and NOTICE for installation.
-2. Open the downloaded APK and tap **Install**. You don’t need a computer, a USB cable or debugging. Only install files you trust. Both release pages include a SHA-256 checksum if you want to verify the download. If Android blocks installation, review [Google’s guidance on apps from other sources](https://support.google.com/android/answer/9457058?hl=en).
+2. Open the downloaded APK and tap **Install**. You don’t need a computer, a USB cable or debugging. Only install files you trust. Both release pages include a SHA-256 checksum if you want to verify the download.
 3. Open **GO Reconnect** for 0.3 or **GO Reconnect 0.4 Preview** for the beta. They install separately. If one is already monitoring, tap **Stop monitoring** in that app before you enable the other.
 
 ## Set up your keyboard

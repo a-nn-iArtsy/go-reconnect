@@ -32,6 +32,15 @@ nav,footer{font-size:14px}
 .download:hover{background:#b0fff4}
 .source{border:1px solid #435069;color:#eff3ff}
 .source:hover{background:#172237}
+details{margin:16px 0;border-block:1px solid #242d48}
+summary{padding:13px 0;color:#81fff0;cursor:pointer}
+details[open]{padding-bottom:16px}
+details ol,details ul{padding-left:1.4em}
+details ol{max-width:75ch;color:#d0dbef}
+details li+li,details ul{margin-top:8px}
+details li strong{color:#f2f6ff}
+details li::marker{color:#81fff0}
+details+footer{border-top:0;padding-top:0}
 footer{border-top:1px solid #242c3b;padding-top:17px;color:#abb7cd}
 footer a{color:#cbd7f6}
 @media(max-width:850px){.install{margin:21px 0}.actions{width:100%}main{margin:22px auto}}
@@ -207,6 +216,23 @@ footer a{color:#cbd7f6}
 </div>
 </section>
 <p>Trying another keyboard? <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4">0.4 beta</a> lets you choose one paired keyboard. Other brands are untested.</p>
+<details>
+<summary><strong>Samsung Galaxy blocking installation? See which switch to turn on</strong></summary>
+<p>Only change these settings if installation is blocked and you trust the APK.</p>
+<ol>
+<li>Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open it.</li>
+<li>Turn <strong>on</strong> the switch for <strong>only the app you use to open the APK</strong>. If you see <strong>Allow from this source</strong>, turn that on.
+<ul>
+<li>Opening it in Google Chrome? Choose <strong>Chrome</strong>.</li>
+<li>Opening it in Samsung Internet? Choose <strong>Samsung Internet</strong>.</li>
+<li>Opening it from <strong>My Files → Downloads</strong>? Choose <strong>My Files</strong>.</li>
+</ul>
+</li>
+<li>If <strong>Auto Blocker</strong> stops the installation or locks that switch, go to <strong>Settings → Security and privacy → Auto Blocker</strong>. Temporarily turn it <strong>off</strong>, then return to the switch above.</li>
+<li>Open the APK again and tap <strong>Install</strong>. When you’re done, turn the install permission back <strong>off</strong> if you enabled it and turn Auto Blocker back <strong>on</strong> if you disabled it.</li>
+</ol>
+<p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official instructions</a> (optional)</p>
+</details>
 <footer>
 <span>Created by <a href="https://github.com/a-nn-iArtsy">A.nn.I</a></span>
 <nav aria-label="Project resources">

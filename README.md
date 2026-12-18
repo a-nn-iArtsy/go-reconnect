@@ -17,7 +17,23 @@ I built this because every time I stopped to look at what I was making, I’d co
 
 ## Setup
 
-If your Galaxy blocks the APK, [check Samsung’s installation settings](https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source). After installation, restore any security settings you changed.
+<details>
+<summary><strong>Samsung Galaxy blocking installation? See which switch to turn on</strong></summary>
+<p>Only change these settings if installation is blocked and you trust the APK.</p>
+<ol>
+<li>Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open it.</li>
+<li>Turn <strong>on</strong> the switch for <strong>only the app you use to open the APK</strong>. If you see <strong>Allow from this source</strong>, turn that on.
+<ul>
+<li>Opening it in Google Chrome? Choose <strong>Chrome</strong>.</li>
+<li>Opening it in Samsung Internet? Choose <strong>Samsung Internet</strong>.</li>
+<li>Opening it from <strong>My Files → Downloads</strong>? Choose <strong>My Files</strong>.</li>
+</ul>
+</li>
+<li>If <strong>Auto Blocker</strong> stops the installation or locks that switch, go to <strong>Settings → Security and privacy → Auto Blocker</strong>. Temporarily turn it <strong>off</strong>, then return to the switch above.</li>
+<li>Open the APK again and tap <strong>Install</strong>. When you’re done, turn the install permission back <strong>off</strong> if you enabled it and turn Auto Blocker back <strong>on</strong> if you disabled it.</li>
+</ol>
+<p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official instructions</a> (optional)</p>
+</details>
 
 **Start with the keyboard awake, paired and connected.** Let it sleep after setup.
 
