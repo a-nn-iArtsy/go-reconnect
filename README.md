@@ -3,13 +3,17 @@
 
 # GO Reconnect
 
-**Android 17 killed my keyboard’s auto-reconnect.** I’d stop typing to look at what I’d just made, and five minutes later I’d be back in Bluetooth settings. Again.
+A small Android 17 app that helps a paired Bluetooth keyboard reconnect after sleep.
 
-I’m fine with my keyboard going to sleep. I just want it to wake up when I do.
+I built this because I couldn’t find a fix after the Android 17 update. I’d pause just long enough to look at what I was making and end up back in Bluetooth settings. By what felt like my 50th manual reconnect on day one, I was fed up.
+
+Turns out, I was meant to help make one, too.
+
+I still don’t know why my keyboard stopped reconnecting. But the same update introduced [<code>BluetoothDevice.connect()</code>](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#connect()), the very feature I used to get it working again. Go figure, right?
 
 [**Start here · Step 1 — connect your keyboard**](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#install-the-apk) · Choose the 0.4 preview APK in step 2.
 
-[**Download signed 0.4 beta APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) · [Setup](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · [Source code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4)
+[**Download signed 0.4 beta APK**](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) · [Illustrated setup](https://a-nn-iartsy.github.io/go-reconnect/#start) · [Keyboard setup](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard) · [Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · [Source code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4)
 
 **Android 17 · One paired Bluetooth keyboard at a time.** This beta lets you choose keyboards from different brands. So far I’ve tested JLab GO Keys on a Galaxy Tab S9 FE. Pair the keyboard in Android’s Bluetooth settings and keep it awake and connected during setup.
 
