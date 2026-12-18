@@ -1,0 +1,35 @@
+# Changelog
+
+[Illustrated setup](https://a-nn-iartsy.github.io/go-reconnect/#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
+## [0.4 beta](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · 2026-12-18
+
+- Choose one paired Bluetooth keyboard instead of relying on a JLab model name. Check for **Connected** before selecting it.
+- Track the selected keyboard separately from other input devices. When it can’t confirm a match, the app shows **Keyboard identity uncertain**.
+- Handle Bluetooth Low Energy and Classic connections separately. Classic and dual-mode keyboards still need hardware testing.
+
+**Tested** · On a Galaxy Tab S9 FE with JLab GO Keys, the app made no active reconnect requests during a 2-hour, 32-minute disconnect. It made one request when Bluetooth returned, and typing worked in Google Keep. That’s one observed recovery.
+
+[Compare 0.3 to 0.4](https://github.com/a-nn-iArtsy/go-reconnect/compare/v0.3...v0.4) · [Keyboard test results](https://github.com/a-nn-iArtsy/go-reconnect/blob/beta-0.4/COMPATIBILITY.md)
+
+## [0.3](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) · 2026-12-17
+
+- First public release for JLab GO Keys on Android 17.
+- Stopped repeated automatic reconnect attempts while the keyboard is offline. Once Bluetooth returns, the app gives Android 750 milliseconds to recognize the keyboard before requesting a connection.
+
+**Tested** · With the keyboard switched off for 112 seconds, the app made zero reconnect requests. Typing worked again after power-on. A natural sleep test is still pending for this version.
+
+[0.3 source](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.3)
+
+## Known issue in both versions
+
+Press **any key** to wake the keyboard first. Tapping **Reconnect now** while it’s asleep starts a 60-second cooldown. If Bluetooth returns during that minute, the app can miss the automatic reconnect. If typing still doesn’t work once the keyboard is awake and connected, tap **Reconnect now** once.
+
+## Documentation updates
+
+These changes did not replace either signed APK.
+
+- **2026-12-18** · Added eight Android 17 screenshots, a shorter [README](https://github.com/a-nn-iArtsy/go-reconnect#go-reconnect) and a shared [step-by-step guide](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#install-the-apk). Clarified that Apache 2.0 covers both releases.
+- **2026-12-17 to 2026-12-18** · Added separate Galaxy and other Android installation steps, manufacturer help links, restart instructions and a source build guide.
+
+Release dates use UTC.

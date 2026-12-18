@@ -18,6 +18,8 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 ## Download
 
+[Changelog](CHANGELOG.md) · [All releases](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
 | Keyboard | Signed app | Release and source |
 | --- | --- | --- |
 | JLab GO Keys | [Download 0.3](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) | [Release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) · [Code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.3) |
