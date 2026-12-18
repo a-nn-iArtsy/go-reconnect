@@ -17,22 +17,22 @@ I tested JLab GO Keys on a Samsung Galaxy Tab S9 FE. Other keyboards and Android
 
 <details>
 <summary><strong>Samsung Galaxy · Detailed steps for GO Reconnect</strong></summary>
-<p>Use <strong>My Files</strong> to open the download, even if you downloaded it in Chrome or Samsung Internet. Leave both browser permissions unchanged.</p>
+<p>Use <strong>My Files</strong> for installation, even if you downloaded the APK in Chrome or Samsung Internet. Leave both browser permissions unchanged. No computer or USB debugging is required.</p>
 <ol>
-<li>Download the signed APK above. Close the browser when the download finishes.</li>
-<li>Open <strong>My Files → Downloads</strong>. Tap <strong>go-reconnect-0-3.apk</strong> for 0.3 or <strong>go-reconnect-0-4-preview.apk</strong> for the 0.4 beta.</li>
-<li>When you see <strong>Install</strong>, tap it. If installation succeeds, skip straight to step 6.</li>
-<li><strong>Blocked by Auto Blocker?</strong> Only when the warning names Auto Blocker, open <strong>Settings → Security and privacy → Auto Blocker</strong> and temporarily switch it <strong>off</strong>. Return to <strong>My Files → Downloads</strong> and tap the same APK again.</li>
-<li><strong>Asked to allow installs from My Files?</strong> Open <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and select it. Turn <strong>on</strong> the switch beside <strong>My Files</strong> only. Return to <strong>My Files → Downloads</strong>, tap the same APK and tap <strong>Install</strong>.</li>
-<li><strong>Restore your settings.</strong> If you enabled My Files in step 5, turn it <strong>off</strong> under <strong>Install unknown apps</strong>. If you disabled Auto Blocker in step 4, turn it back <strong>on</strong>. Do this even if you cancel installation.</li>
+<li><strong>Download the APK.</strong> On the Galaxy that uses your keyboard, download <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk">go-reconnect-0-3.apk</a> for JLab GO Keys or <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk">go-reconnect-0-4-preview.apk</a> for the 0.4 beta. Wait for the download to finish. Leave the file closed.</li>
+<li><strong>Check Auto Blocker.</strong> Open <strong>Settings → Security and privacy → Auto Blocker</strong>. If it’s on, temporarily switch it <strong>off</strong> only if you trust the APK. If it’s already off, leave it off.</li>
+<li><strong>Allow My Files to install the APK.</strong> In <strong>Settings</strong>, search for <strong>Install unknown apps</strong> and open it. Find <strong>My Files</strong>. If its switch is off, turn it <strong>on</strong>. If it’s already on, leave it on. Leave every other app unchanged.</li>
+<li><strong>Install GO Reconnect.</strong> Open <strong>My Files → Downloads</strong>. Tap the filename you chose in step 1, then tap <strong>Install</strong>. When installation finishes, tap <strong>Done</strong>.</li>
+<li><strong>Restore your settings.</strong> If you turned on My Files in step 3, go back to <strong>Install unknown apps</strong> and turn <strong>My Files off</strong>. If you turned off Auto Blocker in step 2, go back to <strong>Security and privacy → Auto Blocker</strong> and turn it <strong>on</strong>.</li>
+<li><strong>Open the app.</strong> Launch <strong>GO Reconnect</strong> for 0.3 or <strong>GO Reconnect 0.4 Preview</strong> for the beta. Continue with keyboard setup.</li>
 </ol>
-<p>Keep Google Play Protect on. If it flags the APK as harmful, stop and restore your settings.</p>
+<p>Keep Google Play Protect on. If a required switch is greyed out, Play Protect flags the APK, or you cancel installation, stop and follow step 5 to restore your settings.</p>
 <p><a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Samsung’s official guide — simplified overview</a> (optional)</p>
 </details>
 
-1. On the **Android phone or tablet that uses the keyboard**, tap the APK link above. You can also find the file ending in `.apk` under **Assets** in the [0.3 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) or [0.4 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4). Skip the source ZIP, LICENSE and NOTICE for installation.
-2. On a Samsung Galaxy, expand **Samsung Galaxy · Detailed steps for GO Reconnect** above and use My Files. On other devices, open the downloaded APK and tap **Install**. You don’t need a computer, a USB cable or debugging. Only install files you trust. Both release pages include a SHA-256 checksum if you want to verify the download.
-3. Open **GO Reconnect** for 0.3 or **GO Reconnect 0.4 Preview** for the beta. They install separately. If one is already monitoring, tap **Stop monitoring** in that app before you enable the other.
+**Other Android devices** · Download the signed APK from the table above on the device that uses your keyboard. Open it, tap **Install** and launch the app. You don’t need a computer or USB debugging.
+
+**For both versions** · Only install files you trust. The [0.3 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) and [0.4 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) include SHA-256 checksums. Both versions can be installed together. Tap **Stop monitoring** in one before enabling the other.
 
 ## Set up your keyboard
 
