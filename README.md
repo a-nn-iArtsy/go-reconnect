@@ -17,6 +17,8 @@ I built this because every time I stopped to look at what I was making, I’d co
 
 ## Setup
 
+If your Galaxy blocks the APK, [check Samsung’s installation settings](https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source). After installation, restore any security settings you changed.
+
 **Start with the keyboard awake, paired and connected.** Let it sleep after setup.
 
 1. Type a few words in a local note to confirm the keyboard works.

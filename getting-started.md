@@ -15,6 +15,8 @@ I tested JLab GO Keys on a Samsung Galaxy Tab S9 FE. Other keyboards and Android
 
 ## Install the APK
 
+If your Galaxy blocks the APK, [check Samsung’s installation settings](https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source). After installation, restore any security settings you changed.
+
 1. On the **Android phone or tablet that uses the keyboard**, tap the APK link above. You can also find the file ending in `.apk` under **Assets** in the [0.3 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) or [0.4 release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4). Skip the source ZIP, LICENSE and NOTICE for installation.
 2. Open the downloaded APK and tap **Install**. You don’t need a computer, a USB cable or debugging. Only install files you trust. Both release pages include a SHA-256 checksum if you want to verify the download. If Android blocks installation, review [Google’s guidance on apps from other sources](https://support.google.com/android/answer/9457058?hl=en).
 3. Open **GO Reconnect** for 0.3 or **GO Reconnect 0.4 Preview** for the beta. They install separately. If one is already monitoring, tap **Stop monitoring** in that app before you enable the other.
