@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="local.shadow.goreconnect" android:versionCode="3" android:versionName="0.3">
+    package="local.shadow.goreconnect" android:versionCode="5" android:versionName="0.5">
     <uses-sdk android:minSdkVersion="37" android:targetSdkVersion="37" />
     <uses-feature android:name="android.software.companion_device_setup" />
     <uses-feature android:name="android.hardware.bluetooth" />

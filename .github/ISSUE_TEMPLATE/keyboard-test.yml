@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for trying GO Reconnect! Replace the title with your two model names.
         **This report is public.** Leave out Bluetooth addresses, serial numbers, screenshots, logs and anything you typed.
-        One keyboard and one Android device per report, please. [How to run the test](https://github.com/a-nn-iArtsy/go-reconnect/blob/beta-0.4/COMPATIBILITY.md#try-it).
+        One keyboard and one Android device per report, please. [How to run the test](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/COMPATIBILITY.md#try-it).
   - type: input
     id: keyboard
     attributes:
@@ -33,19 +33,18 @@ body:
     id: version
     attributes:
       label: GO Reconnect version
-      value: "0.4 Preview"
+      value: "0.5"
     validations:
       required: true
   - type: dropdown
     id: transport
     attributes:
-      label: Connection type shown in the keyboard picker
+      label: Bluetooth connection type, if known
       options:
+        - Unknown
         - BLE
         - Classic
-        - Connect first
         - Keyboard missing from picker
-        - Unknown
     validations:
       required: true
   - type: dropdown
@@ -65,7 +64,7 @@ body:
     id: first
     attributes:
       label: First wake with monitoring on
-      description: Leave the power switch on. After sleep, tap any key, wait a moment and type in any app.
+      description: Leave the power switch on. After sleep, press Shift once, wait a moment and type in any app.
       options:
         - Typed automatically
         - Needed Reconnect now

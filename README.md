@@ -1,4 +1,4 @@
-<picture><img src="docs/wake.svg" width="100%" alt="GO Reconnect · Android 17 killed your keyboard’s auto-reconnect? Wake it up."></picture>
+<picture><img src="docs/wake.svg" width="100%" alt="GO Reconnect · Keyboard won't reconnect after sleep? Wake it up."></picture>
 
 # GO Reconnect
 
@@ -12,41 +12,38 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 ## Setup
 
-**[Start here · Illustrated setup](https://a-nn-iartsy.github.io/go-reconnect/#start)** · [Read on GitHub](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#install-the-apk) · [Troubleshooting](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck) · [Build from source](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#build-from-source)
+**[Start here with GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/#start)**
 
-**Step 1.** Wake your Bluetooth keyboard. It needs to be paired and actively **Connected** to your Android 17 phone or tablet. No computer required.
+Use your Android 17 phone or tablet. Connect the keyboard in Bluetooth settings first. Install 0.5 and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
+
+Already using the separate 0.4 Preview? Stop its monitor first. The published 0.3 app updates in place.
+
+After sleep, press **Shift** once, wait a moment and type in a note. If you need help, see [troubleshooting](getting-started.md#if-you-get-stuck) or [restart instructions](getting-started.md#background-and-restart).
+
+<img src="docs/setup/start05.png" width="32%" alt="Choose keyboard on the first screen."> <img src="docs/setup/ready05.png" width="32%" alt="Monitoring is on with an example keyboard.">
+
+*0.5 screens rendered in an Android 17 simulation. Desk Keys is an example.*
 
 ## Download
 
-[Changelog](CHANGELOG.md) · [All releases](https://github.com/a-nn-iArtsy/go-reconnect/releases)
-
-| Keyboard | Signed app | Release and source |
-| --- | --- | --- |
-| JLab GO Keys | [Download 0.3](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk) | [Release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3) · [Code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.3) |
-| Choose a keyboard · other brands untested | [Download 0.4 beta](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk) | [Release](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · [Code](https://github.com/a-nn-iArtsy/go-reconnect/tree/v0.4) |
-
-Run one version at a time. After setup, let the keyboard sleep normally. Press **any key**, give it a moment and keep typing.
-
-<img src="docs/setup/enable.png" width="30%" alt="GO Reconnect with monitoring off and the Enable button."> <img src="docs/setup/picker.png" width="30%" alt="Desk Keys shows Connected in the 0.4 keyboard list."> <img src="docs/setup/ready.png" width="30%" alt="Stop monitoring means GO Reconnect is running.">
-
-*0.4 on an Android 17 emulator with a simulated keyboard. The Stop monitoring button means you’re all set.*
-
-[Background and restart](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#background-and-restart) · [Report a keyboard result](https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml)
+[Signed Android app and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
 
 ## Test results
 
-I tested both versions with **JLab GO Keys on a Samsung Galaxy Tab S9 FE running Android 17**.
+**0.5 still needs a real keyboard wake test.** The Android 17 simulation covered permission recovery, cancellation, keyboard selection, simulated approval and monitor controls. The host tests checked device identity, wake timing and the offline retry fix.
+
+These earlier results are for JLab GO Keys on a Galaxy Tab S9 FE running Android 17.
 
 | Version | What I tried | What happened |
 | --- | --- | --- |
 | 0.3 | Switched the keyboard off for 112 seconds | No active reconnect requests while off. Typing worked in Google Keep after power returned. Natural sleep still needs testing on 0.3. |
 | 0.4 beta | One wake after about 2 hours and 32 minutes disconnected | No active reconnect requests while offline. One request after Bluetooth returned. Typing worked in Google Keep. |
 
-0.4 adds a keyboard picker and handles Bluetooth LE and Classic separately. Classic and dual-mode keyboards still need hardware testing. [See the three-wake test](https://github.com/a-nn-iArtsy/go-reconnect/blob/beta-0.4/COMPATIBILITY.md) or [report your result](https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml). Please keep addresses, serial numbers and anything you typed out of public reports.
+Other keyboards, including Classic and dual-mode devices, still need testing. [Try three natural wakes](COMPATIBILITY.md#try-it) or [report a result](https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml). Reports are public. Omit addresses, serial numbers, screenshots, logs and anything you typed.
 
 ## How it works
 
-GO Reconnect uses Android 17’s [<code>BluetoothDevice.connect()</code>](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#connect()) to request a connection for a paired device you approve. It waits for the Bluetooth link to return. If Android still hasn’t registered the keyboard after 750 milliseconds, the app can request a connection once. Automatic requests are at least 60 seconds apart. Android may make its own attempts. If the link stays down, check Bluetooth settings before retrying.
+GO Reconnect uses Android 17’s [<code>BluetoothDevice.connect()</code>](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#connect()) to request a connection for a paired device you approve. It waits for the Bluetooth link to return. If Android still hasn’t registered the keyboard after 750 milliseconds, the app can request a connection once. During monitoring, a request on a live link suppresses new automatic attempts for 60 seconds. An offline manual request does not start that cooldown. Android may make its own attempts. If the link stays down, check Bluetooth settings before retrying.
 
 The app requires Android companion device support. It checks Bluetooth and keyboard registration without reading keystrokes or requesting internet access. Battery impact hasn’t been measured.
 
@@ -54,7 +51,7 @@ The app requires Android companion device support. It checks Bluetooth and keybo
 
 **GO Reconnect — Created by [A.nn.I](https://github.com/a-nn-iArtsy).** Copyright 2026 A.nn.I.
 
-The original source and signed APKs for **[0.3](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.3)** and **[0.4 beta](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4)** are licensed under [Apache 2.0](LICENSE). Both releases include [LICENSE](LICENSE) and [NOTICE](NOTICE) alongside the APK. The original 0.3 source archive predates those files. Keep the applicable credits when redistributing. See sections 4 and 6 for redistribution and trademark terms.
+The source and APK are licensed under [Apache 2.0](LICENSE). Keep the applicable credits when redistributing. The original 0.3 source archive predates the license files. See [NOTICE](NOTICE) and the license files attached to each release.
 
 The connection approach draws on [BleHid Companion](https://github.com/abhishek-raj/windows-ble-hid/tree/6a1affbdd12fe2bf774ec75327c0a71b955a47c1/android/BleHid.Companion). Its [MIT notice](assets/BleHid-LICENSE.txt) is included.
 

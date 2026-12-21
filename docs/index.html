@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>GO Reconnect · Bluetooth keyboards on Android 17</title>
-<meta name="description" content="Reconnect a Bluetooth keyboard after sleep on Android 17. Illustrated setup for GO Reconnect 0.3 and 0.4 beta.">
+<meta name="description" content="Reconnect a Bluetooth keyboard after sleep on Android 17. Set up GO Reconnect 0.5 on a phone or tablet.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;align-items:center;background:#030407;color:#f2f6ff;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
@@ -32,45 +32,27 @@ nav,footer{font-size:14px}
 .download:hover{background:#b0fff4}
 .source{border:1px solid #435069;color:#eff3ff}
 .source:hover{background:#172237}
-.walkthrough{max-width:75ch;margin:26px auto;overflow-wrap:anywhere}
-.walkthrough p+p,.walkthrough li+li{margin-top:12px}
-.walkthrough strong,.walkthrough li::marker{color:#81fff0}
-.walkthrough li{color:#d0dbef}
-.walkthrough h2{margin-top:22px}
-.walkthrough ol,.walkthrough ul{padding-left:1.65em}
-footer{margin-top:24px}
-.walkthrough>p:has(>strong:only-child){margin-top:23px}
-.walkthrough>p:has(>strong:only-child)+p{margin-top:5px}
-.walkthrough>p:has(>strong:only-child) strong:first-child{font-size:1.08em}
-.walkthrough>p:has(>a>strong){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.walkthrough>p>a:has(strong){background:#70ffeb;border-radius:9px;padding:10px 13px;text-decoration:none}
-.walkthrough>p>a strong{color:#001a1b}
-.walkthrough>p>a:has(strong){text-align:center;flex:1 1 auto}
-@media(max-width:560px){.walkthrough>p>a:has(strong){width:100%}}
-.walkthrough>p>a:nth-child(2):has(strong){background:#d5d6ff}
-.walkthrough .shots{display:flex;gap:14px;align-items:start;justify-content:center;margin:20px 0}
-.shots a{width:min(47%,248px);border-radius:13px;overflow:hidden;border:1px solid #354761;display:block;background:#000}
+main{min-width:0}
+.walkthrough{max-width:680px;margin:32px auto;overflow-wrap:anywhere;counter-reset:step;scroll-margin-top:20px}
+.walkthrough p{color:#c7d2e5}
+.walkthrough p+p{margin-top:10px}
+.walkthrough strong,.walkthrough b{color:#f0f6ff}
+.walkthrough h2{margin-bottom:12px}
+.walkthrough h3{margin:0 0 10px;font-size:1.23rem;line-height:1.4;letter-spacing:-.02em}
+.step{position:relative;counter-increment:step;margin-top:24px;padding:22px 0 0 48px;border-top:1px solid #233149}
+.step:before{content:counter(step);position:absolute;left:0;top:20px;border-radius:50%;width:32px;line-height:32px;text-align:center;font-weight:700;background:#123331;color:#81fff0}
+.actions{margin:16px 0}
+.actions a{min-height:48px;text-align:center}
+summary{color:#ade1ff;cursor:pointer;font-weight:600;padding:12px 0;min-height:46px}
+details[open]{padding-bottom:12px}
+details{margin-top:6px}
+details+details{margin-top:0}
+.finish{margin:24px 0;padding:20px clamp(14px,4vw,26px);border:1px solid #245153;border-radius:18px;background:#081718}
+.finish h3{color:#81fff0}
+.walkthrough .shots{display:flex;gap:12px;justify-content:center;margin:16px auto}
+.shots a{width:min(46%,215px);border-radius:12px;overflow:hidden;border:1px solid #354761;display:block}
 .shots img{vertical-align:middle;width:100%;height:auto}
-.walkthrough details{border:1px solid #344155;background:#0c111d;border-radius:12px;padding:0 16px;margin:12px 0}
-.walkthrough details[open]{padding-bottom:16px}
-.walkthrough summary{font-weight:600;min-height:48px}
-.walkthrough p em{font-size:.9em}
-#start{scroll-margin-top:16px}
-summary strong{color:#81fff0}
-details+details{margin-top:-13px}
-details{margin:12px 0;border-block:1px solid #242d48}
-summary{padding:13px 0;color:#d0dbef;cursor:pointer}
-summary::marker{color:#81fff0}
-details[open]{padding-bottom:16px}
-details ol,details ul{padding-left:1.4em}
-details ol,details ul{max-width:75ch;color:#d0dbef}
-details p{max-width:75ch}
-details li+li,details ul{margin-top:8px}
-details li strong{color:#f2f6ff}
-details li{overflow-wrap:anywhere}
-details p+p{margin-top:10px}
-details li::marker{color:#81fff0}
-details+p{margin:16px 0}
+@media(max-width:400px){.step{padding-left:0}.step h3{padding-left:42px;min-height:32px}.step:before{top:21px}}
 footer{border-top:1px solid #242c3b;padding-top:17px;color:#abb7cd}
 footer a{color:#cbd7f6}
 @media(max-width:850px){.install{margin:21px 0}.actions{width:100%}main{margin:22px auto}}
@@ -94,7 +76,7 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </nav>
 </header>
 <figure>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" role="img" aria-label="GO Reconnect. Android 17 killed your keyboard’s auto-reconnect? Wake it up. A light travels from the switch to a sleeping key, waking it up.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" role="img" aria-label="GO Reconnect. Keyboard won't reconnect after sleep? Wake it up. A light travels from the switch to a sleeping key, waking it up.">
 <!-- Four five-second passes. Resume 30 seconds after the last one ends.
      Switch from 30 to 60 seconds between starts after minute five. -->
 <g opacity="0"><animate id="minute" attributeName="opacity" from="0" to="0" dur="60s" begin="350s;minute.end"/></g>
@@ -229,7 +211,7 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
  <g transform="translate(64 37)" stroke="#19ffeb" stroke-width="3" stroke-linecap="round" fill="none"><rect x="0" y="0" width="45" height="28" rx="5"/><path d="M8 9h2m6 0h2m6 0h2m6 0h2m-23 10h20"/></g>
  <text x="129" y="59" fill="#acf5fa" font-size="20" font-weight="bold" letter-spacing="4">ANDROID 17  /  JLAB GO KEYS</text>
  <text x="57" y="168" fill="#f3f7ff" font-size="105" font-weight="bold" letter-spacing="-6"><tspan fill="url(#title)">GO</tspan> Reconnect</text>
- <text x="64" y="226" fill="#e5edff" font-size="31" letter-spacing="-.65">Android 17 killed your keyboard’s auto-reconnect?</text>
+ <text x="64" y="226" fill="#e5edff" font-size="31" letter-spacing="-.65">Keyboard won't reconnect after sleep?</text>
  <g font-size="47" font-weight="bold" font-style="italic" letter-spacing="-1.4">
  <text x="64" y="285" fill="#9cabbe">Wake it up</text>
  <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;.535;.585;.85;.95;1" values="0;0;1;1;0;0"/>
@@ -240,94 +222,43 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </figure>
 <section class="walkthrough" id="start">
 <h2>Set up GO Reconnect</h2>
-<p><strong>Step 1 · Connect your Bluetooth keyboard</strong></p>
-
-<p>To start, you’ll need it paired and actively <strong>Connected</strong> (exactly as you’ve been having to do since the Android 17 update).</p>
-
-<p>Press any key. In <strong>Settings</strong>, search for <strong>Bluetooth</strong>. On a Galaxy, go to <strong>Settings → Connections → Bluetooth</strong>. If it only says <strong>Paired</strong>, tap the keyboard name. Keep the existing pairing.</p>
-
-<details>
-<summary>First time pairing? See the Bluetooth screen</summary>
-<p>Select the keyboard’s channel for this device. Put it in pairing mode, select its name under available devices and approve pairing. Wait for <strong>Connected</strong>. <a href="https://www.samsung.com/us/support/troubleshoot/TSG10013267/">Samsung’s pictures</a></p>
-<p class="shots"><a href="setup/paired.png"><img src="setup/paired.png" width="44%" alt="Android lists Desk Keys under Connected devices."></a></p>
-</details>
-
-<p><strong>2 · Download one APK on that phone or tablet</strong></p>
-
-<p><a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.3/go-reconnect-0-3.apk"><strong>0.3 · JLab GO Keys</strong></a><a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.4/go-reconnect-0-4-preview.apk"><strong>0.4 beta · Choose your keyboard</strong></a></p>
-<p>Other brands are untested. No computer needed.</p>
-
-<p>If Chrome says <strong>File might be harmful</strong>, check that the download came from this project on GitHub. Choose <strong>Download anyway</strong> only if you trust the file. Leave it closed. Keep Play Protect on.</p>
-
-<p><strong>3 · Choose your phone or tablet below</strong></p>
-
-<p>An APK is the app’s installer. Android needs permission to install it from outside Google Play. Open one row, then continue to step 4.</p>
-
-<details>
-<summary><strong>Samsung Galaxy</strong> · My Files and Auto Blocker</summary>
-<ul>
-<li>Open <strong>Settings → Security and privacy → Auto Blocker</strong>. If on, temporarily turn it off only for a trusted APK. It’s on by default on devices released with One UI 6.1.1. An upgrade can keep your previous setting.</li>
-<li>In Settings, search for <strong>Install unknown apps</strong>. Open the result and wait for the list. Turn on <strong>My Files</strong> only. If it’s already on, leave it on.</li>
-<li>If Chrome opened a prompt, close it and use My Files. Installing GO Reconnect never requires trusting a computer or USB connection. Cancel any unexplained <strong>Trust device</strong> prompt.</li>
-</ul>
-<p>Samsung screenshots · <a href="https://www.samsung.com/us/support/answer/ANS10003636/">Auto Blocker</a> · <a href="https://www.samsung.com/us/support/troubleshoot/TSG10001914/#cannot-install-an-app-from-an-unknown-source">Install unknown apps</a></p>
-</details>
-
-<details>
-<summary><strong>Other Android devices</strong> · Files and app permissions</summary>
-<p>Open your file manager and find the APK under <strong>Downloads</strong>. Remember the app’s name. In Settings, search for <strong>Install unknown apps</strong>, choose that file manager and turn on <strong>Allow from this source</strong> if off.</p>
-<p>If the file manager isn’t listed, open the APK from Downloads. If Android offers <strong>Settings</strong>, use it to allow that source and go back. If it offers a one-time <strong>Continue</strong> warning, proceed only if you trust the file. Stop if installation is blocked.</p>
-<p>Official help · <a href="https://support.google.com/pixelphone/answer/7391672?hl=en">Pixel</a> · <a href="https://support.lenovo.com/nz/en/solutions/ht513660-lenovo-android-tablets-frequently-asked-questions-faqs">Lenovo tablet pictures</a> · <a href="https://en-us.support.motorola.com/ci/fattach/get/89813448/1782302705/redirect/1/filename/motorola%2Bedge%2B-%2B2026.NA%2BRetail.UG.en-US.SSSC8F20654-A_web%2B%281%29.pdf#page=117">Motorola Edge (PDF)</a> · <a href="https://service.oneplus.com/us/search/search-detail?id=op450">OnePlus</a> · <a href="https://www.mi.com/global/support/article/KA-33144/">Xiaomi</a></p>
-</details>
-
-<p>If a switch is locked, Play Protect flags the APK or you cancel, stop and restore your settings in step 6.</p>
-
-<p><strong>4 · Open Downloads</strong></p>
-
-<p>Use <strong>My Files</strong> on Galaxy or the file manager from step 3. Tap <strong>go-reconnect-0-3.apk</strong> or <strong>go-reconnect-0-4-preview.apk</strong>. If you see <strong>Open with</strong>, choose the built-in <strong>Package Installer</strong> and <strong>Just once</strong> if offered.</p>
-
-<p><strong>5 · Check the name and tap Install</strong></p>
-
-<p>Look for <strong>GO Reconnect</strong> or <strong>GO Reconnect 0.4 Preview</strong>. Tap <strong>Install</strong>, then <strong>Done</strong>.</p>
-
-<p><em>Pictures show 0.4 on an Android 17 emulator with a simulated keyboard called Desk Keys. Tap a picture to enlarge it.</em></p>
-
-<p class="shots"><a href="setup/files.png"><img src="setup/files.png" width="47%" alt="The 0.4 preview APK in Downloads."></a> <a href="setup/install.png"><img src="setup/install.png" width="47%" alt="Android shows GO Reconnect 0.4 Preview and the Install button."></a></p>
-
-<p><strong>6 · Restore your settings</strong></p>
-
-<p>Return to <strong>Install unknown apps</strong>. Turn off the file manager permission if you enabled it. On Galaxy, turn <strong>Auto Blocker</strong> back on if you switched it off. This won’t uninstall the app.</p>
-
-<h2 id="keyboard">Set up your keyboard</h2>
-
-<p><strong>7 · Open GO Reconnect and tap Enable</strong></p>
-
-<p>Wake the keyboard again and check it’s connected. If you have both versions, stop monitoring in the other one first.</p>
-
-<p><strong>8 · Allow Nearby devices</strong></p>
-
-<p>Tap <strong>Allow</strong> so the app can find your keyboard. Notifications are optional.</p>
-
-<p class="shots"><a href="setup/enable.png"><img src="setup/enable.png" width="47%" alt="GO Reconnect with monitoring off and the Enable button."></a> <a href="setup/nearby.png"><img src="setup/nearby.png" width="47%" alt="Android asks to find and connect to nearby devices."></a></p>
-
-<p><strong>9 · Choose your keyboard</strong></p>
-
-<p>0.3 finds JLab GO Keys automatically. In 0.4, tap the keyboard marked <strong>Connected</strong>. If two names match, turn the other keyboard off and reopen the list.</p>
-
-<p><strong>10 · Approve the matching name</strong></p>
-
-<p>If Android asks, check the name and tap <strong>Allow</strong> or <strong>Monitor</strong>, whichever it displays.</p>
-
-<p class="shots"><a href="setup/picker.png"><img src="setup/picker.png" width="47%" alt="Desk Keys shows Connected in the 0.4 keyboard list."></a> <a href="setup/approve.png"><img src="setup/approve.png" width="47%" alt="Android asks to allow access to Desk Keys."></a></p>
-
-<p><strong>See Stop monitoring? You’re good to go!</strong> Leave that button alone. Close the screen with Back or Home. After sleep, press <strong>any key</strong>, wait a moment and keep typing. No note required.</p>
-
-<details>
-<summary>See the finished screen</summary>
-<p class="shots"><a href="setup/ready.png"><img src="setup/ready.png" width="44%" alt="Stop monitoring means GO Reconnect is running."></a></p>
-</details>
-
-<p><strong>After restarting Android</strong>, wake the keyboard, reopen 0.3 or 0.4 and tap <strong>Enable</strong>. <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#background-and-restart">Background and restart help</a></p>
+<p>Use the <strong>Android 17 phone or tablet</strong> paired with your Bluetooth keyboard. No computer needed. This is an independent workaround. Version 0.5 still needs testing with a physical keyboard.</p>
+<div class="step">
+<h3>Connect your keyboard</h3>
+<p>Press Shift to wake it. On a Galaxy, open <strong>Settings → Connections → Bluetooth</strong>. Tap the keyboard’s name. Once it says <strong>Connected</strong>, check that you can type in a note.</p>
+</div>
+<div class="step" id="install">
+<h3>Install the app</h3>
+<p>Already have 0.3? Choose <strong>Update</strong> when prompted. If you tried <strong>0.4 Preview</strong>, stop monitoring in that separate app first.</p>
+<div class="actions"><a class="download" href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk">Download GO Reconnect 0.5</a></div>
+<p>Open <strong>Downloads</strong> and tap <b>go-reconnect-0-5.apk</b>. Tap <strong>Install</strong> or <strong>Update</strong>, then <strong>Open</strong>.</p>
+<details><summary>Android blocked installation</summary>
+<p>Check the <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5">release and checksum</a> first. If you trust this file and Android offers <strong>Settings</strong>, allow installation for just the browser or file manager you used. Return to install. Search Settings for <strong>Install unknown apps</strong> and turn that permission back off.</p>
+<p>Keep Play Protect on. If another security warning appears, stop and <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck">check the installation guidance</a>.</p></details>
+</div>
+<div class="step" id="keyboard">
+<h3>Choose your keyboard</h3>
+<p>Tap <strong>Choose keyboard</strong>. Allow <strong>Nearby devices</strong>. Notifications are optional.</p>
+<p>Tap your keyboard’s name. If Android asks for approval, check the name and approve it. You may skip straight to the next screen if you’ve approved it before.</p>
+<details><summary>See the start and finish screens</summary>
+<p>These are 0.5 screens from an Android 17 simulation. “Desk Keys” is an example. Tap either picture to enlarge it.</p>
+<div class="shots">
+<a href="setup/start05.png"><img src="setup/start05.png" alt="First screen with the Choose keyboard button."></a>
+<a href="setup/ready05.png"><img src="setup/ready05.png" alt="Finished setup showing Monitoring is on and an example keyboard name."></a>
+</div></details>
+<details><summary>I can’t find my keyboard</summary>
+<p>Press Shift. Tap <strong>Bluetooth settings</strong> and check it says <strong>Connected</strong>. Return and tap <strong>Choose keyboard</strong> again. If two names match, switch off the other keyboard first. Some models can’t be identified.</p></details>
+<details><summary>I denied Nearby devices</summary>
+<p>Tap <strong>Open App info → Permissions → Nearby devices → Allow</strong>. Return and tap <strong>Choose keyboard</strong>.</p></details>
+</div>
+<div class="finish">
+<h3>Look for “Monitoring is on”</h3>
+<p>Check the name. That’s it. Leave the app and type as usual. <strong>Stop monitoring</strong> switches the helper off.</p>
+<p><strong>After sleep</strong>, press Shift once, wait a moment and type in a note. If the words appear without manual help, it worked.</p>
+<details><summary>It still won’t type</summary>
+<p>Press Shift, wait a moment, then tap <strong>Reconnect now</strong> once. If needed, use <strong>Bluetooth settings</strong> to connect manually. After an Android restart, reopen the app and tap <strong>Choose keyboard</strong> if monitoring is off.</p></details>
+</div>
+<p><a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md">Full setup and troubleshooting</a> · <a href="https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml">Report a keyboard result</a></p>
 </section>
 <footer>
 <span>Created by <a href="https://github.com/a-nn-iArtsy">A.nn.I</a></span>

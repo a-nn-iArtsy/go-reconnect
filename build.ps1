@@ -17,8 +17,9 @@ function Invoke-GoBuild {
 New-Item -ItemType Directory -Path "$run\classes", "$run\tests" | Out-Null
 Push-Location $PSScriptRoot
 try {
-    Invoke-GoBuild javac @('-d', "$run\tests", 'src\Policy.java', 'tests\PolicyTest.java')
+    Invoke-GoBuild javac @('-d', "$run\tests", '-encoding','UTF-8','src\Policy.java','src\Keyboard.java','tests\PolicyTest.java','tests\KeyboardTest.java')
     Invoke-GoBuild java @('-ea', '-cp', "$run\tests", 'local.shadow.goreconnect.PolicyTest')
+    Invoke-GoBuild java @('-ea', '-cp', "$run\tests", 'local.shadow.goreconnect.KeyboardTest')
     $sources = (Get-ChildItem -Path 'src\*.java').FullName
     Invoke-GoBuild javac (@('--release','11','-encoding','UTF-8','-classpath',$platform,'-d',"$run\classes") + $sources)
     Invoke-GoBuild jar @('cf',"$run\app.jar",'-C',"$run\classes",'.')

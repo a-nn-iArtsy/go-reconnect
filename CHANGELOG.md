@@ -1,6 +1,13 @@
 # Changelog
 
-[Illustrated setup](https://a-nn-iartsy.github.io/go-reconnect/#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
+## [0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5)
+
+- One download updates 0.3. Stop the separate 0.4 Preview monitor before setup.
+- Choose a connected keyboard and confirm setup with **Monitoring is on**. Open Bluetooth settings or recover a denied Nearby devices permission from the app.
+- An offline manual request no longer consumes the next wake's automatic attempt. The existing cooldown for requests on a live link still applies.
+- Physical sleep and wake on 0.5 remain unverified. Earlier hardware observations belong to their original versions below.
 
 ## [0.4 beta](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.4) · 2026-12-18
 

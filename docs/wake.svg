@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" role="img" aria-label="GO Reconnect. Android 17 killed your keyboard’s auto-reconnect? Wake it up. A light travels from the switch to a sleeping key, waking it up.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" role="img" aria-label="GO Reconnect. Keyboard won't reconnect after sleep? Wake it up. A light travels from the switch to a sleeping key, waking it up.">
 <!-- Four five-second passes. Resume 30 seconds after the last one ends.
      Switch from 30 to 60 seconds between starts after minute five. -->
 <g opacity="0"><animate id="minute" attributeName="opacity" from="0" to="0" dur="60s" begin="350s;minute.end"/></g>
@@ -133,7 +133,7 @@
  <g transform="translate(64 37)" stroke="#19ffeb" stroke-width="3" stroke-linecap="round" fill="none"><rect x="0" y="0" width="45" height="28" rx="5"/><path d="M8 9h2m6 0h2m6 0h2m6 0h2m-23 10h20"/></g>
  <text x="129" y="59" fill="#acf5fa" font-size="20" font-weight="bold" letter-spacing="4">ANDROID 17  /  JLAB GO KEYS</text>
  <text x="57" y="168" fill="#f3f7ff" font-size="105" font-weight="bold" letter-spacing="-6"><tspan fill="url(#title)">GO</tspan> Reconnect</text>
- <text x="64" y="226" fill="#e5edff" font-size="31" letter-spacing="-.65">Android 17 killed your keyboard’s auto-reconnect?</text>
+ <text x="64" y="226" fill="#e5edff" font-size="31" letter-spacing="-.65">Keyboard won't reconnect after sleep?</text>
  <g font-size="47" font-weight="bold" font-style="italic" letter-spacing="-1.4">
  <text x="64" y="285" fill="#9cabbe">Wake it up</text>
  <g opacity="0"><animate attributeName="opacity" dur="5s" begin="0s;5s;10s;15s;50s;80s;110s;140s;170s;200s;230s;260s;290s;minute.begin" keyTimes="0;.535;.585;.85;.95;1" values="0;0;1;1;0;0"/>

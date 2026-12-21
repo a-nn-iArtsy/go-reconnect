@@ -42,7 +42,10 @@ final class Policy {
         return next != NO_REQUEST && now >= next;
     }
 
-    void requested(long now) {
+    // An explicit request while offline is not an attempt on the next live link.
+    // Keep any existing cooldown from a previous live link.
+    void requested(long now, boolean linked) {
+        if (!linked) return;
         next = NO_REQUEST;
         allowedAfter = now + 60000;
     }
