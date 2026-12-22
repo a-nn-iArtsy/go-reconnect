@@ -44,32 +44,8 @@ main{min-width:0}
 #platform-alert{width:min(92%,490px);padding:clamp(16px,4vw,28px);border-color:#38706d;overflow-wrap:anywhere}
 #platform-alert h2{color:#81fff0}
 #platform-alert p{margin:12px 0;color:#d0ddef}
-#platform-alert strong{color:white}
-#platform-alert .url-row{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;border:1px solid #30535d;background:#0a1922}
-#platform-alert .address{flex:1;min-width:0;font-size:15px;font-weight:600;user-select:all;color:#81fff0}
-#copy-url{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;padding:0;border:1px solid #39857e;border-radius:9px;background:#113736;color:#81fff0}
-#copy-url:hover,#copy-url:focus-visible{background:#1a4d48;color:white}
-#copy-url svg{width:22px;height:22px}
-#copy-url .tooltip{position:absolute;bottom:calc(100% + 8px);right:0;display:none;white-space:nowrap;border-radius:6px;padding:5px 10px;background:#8affec;color:#062327;font-size:14px;font-weight:650;pointer-events:none}
-#copy-url:is(:hover,:focus-visible) .tooltip{display:block}
-#platform-alert #copy-status{margin:8px 0 16px;font-size:14px}
-#platform-alert #copy-status[data-state="ok"]{color:#81fff0}
-#platform-alert #copy-status[data-state="manual"]{color:#ffdb92}
 #platform-alert form button{background:#70ffeb;color:#001a1b;border-radius:10px;font-weight:700;width:100%;margin-top:20px}
-#platform-alert.sharing form button{margin-top:8px;background:transparent;color:#c7d2e5;width:auto}
-#share-link,#download.sharing{background:#1858c7;color:white}
-#share-link{width:100%;margin:18px 0 10px;border-radius:10px;min-height:52px;font-weight:700}
-#share-link:hover,#download.sharing:hover{background:#2166dd}
-#share-link:disabled{opacity:.7;cursor:wait}
-#platform-alert #share-status{font-size:15px;margin:0 0 12px}
-#platform-alert #share-status:empty{display:none}
-#alternatives{border-top:1px solid #2a3e52;margin-top:16px}
-#alternatives[open]{padding:0}
-#platform-alert #chrome-send{margin:0 0 16px;font-size:15px}
-#platform-alert .scan{display:flex;gap:18px;align-items:center}
-#platform-alert img{border-radius:8px;width:136px;height:auto}
-#platform-alert .scan p{font-size:14px}
-@media(max-width:410px){#platform-alert .scan{flex-direction:column;gap:2px;text-align:center}.actions .download{width:100%}}
+@media(max-width:410px){.actions .download{width:100%}}
 .step{position:relative;counter-increment:step;margin-top:24px;padding:22px 0 0 48px;border-top:1px solid #233149}
 .step:before{content:counter(step);position:absolute;left:0;top:20px;border-radius:50%;width:32px;line-height:32px;text-align:center;font-weight:700;background:#123331;color:#81fff0}
 .actions{margin:16px 0}
@@ -93,7 +69,6 @@ dialog{border:1px solid #44647b;background:#080b12;padding:10px;color:white;bord
 dialog::backdrop{background:#000c}
 dialog img{max-width:87vw;max-height:78dvh;display:block;object-fit:contain}
 dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;padding:7px 14px}
-dialog [hidden]{display:none}
 .shots a{cursor:zoom-in}
 #checksum code{display:block;margin-top:10px;overflow-wrap:anywhere;user-select:all}
 #install,#keyboard{scroll-margin-top:12px}
@@ -259,7 +234,7 @@ dialog [hidden]{display:none}
 <p>For Bluetooth keyboards on <strong>Android 17 or newer</strong>.</p>
 <div class="step" id="install">
 <h3>Get the app on Android</h3>
-<p id="install-note">Open this page on the phone or tablet you use with your keyboard.</p>
+<p>Open this page on the phone or tablet you use with your keyboard.</p>
 <div class="actions"><button id="download" class="download" type="button" aria-haspopup="dialog" disabled>Download for Android · 0.5</button></div>
 <noscript><p>JavaScript is off. Open this page in your Android browser with JavaScript enabled to check your device.</p></noscript>
 <p><strong>Already using 0.5?</strong> No update needed. <a href="#keyboard">Go to keyboard setup</a>.</p>
@@ -319,107 +294,14 @@ dialog [hidden]{display:none}
 </main>
 <dialog aria-label="Enlarged screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
 <dialog id="platform-alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-body">
-<h2 id="alert-title">Android device required</h2>
-<p id="alert-body">No file was downloaded. Open this page on the Android 17 phone or tablet paired with your keyboard.</p>
-<button id="share-link" type="button" hidden>Share to Android</button>
-<p id="share-status" role="status"></p>
-<details id="alternatives">
-<summary>Device missing? Try another way</summary>
-<p id="desktop-hint" hidden>Already on Android? In Chrome, tap ⋮, turn off <strong>Desktop site</strong> for this page and reload.</p>
-<p id="chrome-send">Signed in to Chrome with the same Google account on both devices? Right-click this tab, choose <strong>Send to your devices</strong> and pick your phone or tablet.</p>
-<div id="handoff">
-<div class="url-row">
-<span class="address" id="setup-url" dir="ltr">https://a-nn-iartsy.github.io/go-reconnect/?start=5#install</span>
-<button type="button" id="copy-url" aria-label="Copy URL">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-<rect x="8" y="8" width="13" height="14" rx="2.5"/>
-<path d="M5 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke-linecap="round"/>
-</svg>
-<span class="tooltip" aria-hidden="true">Copy URL</span>
-</button>
-</div>
-<p id="copy-status" role="status">Paste in your Android browser if you share a clipboard.</p>
-<div class="scan"><img src="setup/open-on-android.png?start=5" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Scan with your Android camera or type <strong>a-nn-iartsy.github.io/go-reconnect</strong> in your Android browser.</p></div>
-</div>
-</details>
-<form method="dialog"><button autofocus type="submit">Got it</button></form>
+<h2 id="alert-title">Android 17 or newer required</h2>
+<p id="alert-body">Sorry, this APK is only for phones and tablets running Android 17 or newer. Please return to this GitHub repository on your Android device and try again.</p>
+<form method="dialog"><button autofocus type="submit">OK</button></form>
 </dialog>
 <script>
 // Only request a version for Android. No browser information is stored or sent.
 const download = document.getElementById('download');
 const warning = document.getElementById('platform-alert');
-const note = document.getElementById('install-note');
-
-const copyButton = document.getElementById('copy-url');
-const setupUrl = document.getElementById('setup-url');
-const shareButton = document.getElementById('share-link');
-const shareStatus = document.getElementById('share-status');
-const alternatives = document.getElementById('alternatives');
-const shareData = {url: setupUrl.textContent};
-const copyStatus = document.getElementById('copy-status');
-const copyHint = copyStatus.textContent;
-let actionId = 0;
-
-function canShareLink() {
-  try {
-    return typeof navigator.share === 'function' &&
-      (!navigator.canShare || navigator.canShare(shareData));
-  } catch {
-    return false;
-  }
-}
-
-// The browser can open a picker without confirming delivery or listing recipients.
-async function shareLink() {
-  if (shareButton.disabled) return;
-  if (!canShareLink()) {
-    shareButton.hidden = true;
-    shareStatus.textContent = 'This browser can’t open the share menu. Try one of these options.';
-    alternatives.open = true;
-    alternatives.querySelector('summary').focus();
-    warning.scrollTop = 0;
-    return;
-  }
-  shareButton.disabled = true;
-  shareStatus.textContent = '';
-  const attempt = ++actionId;
-  try {
-    await navigator.share(shareData);
-    if (attempt === actionId && warning.open) {
-      shareStatus.textContent = 'After sharing, tap the link on Android, then tap Download for Android.';
-    }
-  } catch (error) {
-    if (attempt !== actionId || !warning.open) return;
-    if (error.name !== 'AbortError') {
-      shareStatus.textContent = 'Sharing isn’t available here. Try one of these options.';
-    }
-    alternatives.open = true;
-  } finally {
-    shareButton.disabled = false;
-  }
-}
-shareButton.addEventListener('click', shareLink);
-
-copyButton.addEventListener('click', async () => {
-  const attempt = ++actionId;
-  shareStatus.textContent = '';
-  // Plain text only. Never read the clipboard or write on page load.
-  try {
-    await navigator.clipboard.writeText(setupUrl.textContent);
-    if (attempt !== actionId) return;
-    copyStatus.dataset.state = 'ok';
-    copyStatus.textContent = 'Copied on this device. Paste in your Android browser if you share a clipboard.';
-  } catch {
-    if (attempt !== actionId) return;
-    copyStatus.dataset.state = 'manual';
-    copyStatus.textContent = 'Copy the selected link with Ctrl+C or your device’s Copy command.';
-    const range = document.createRange();
-    range.selectNodeContents(setupUrl);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-});
 
 function deviceType() {
   const hints = navigator.userAgentData && navigator.userAgentData.platform;
@@ -450,57 +332,36 @@ async function androidVersion() {
   return version ? Number(version[1]) : 0;
 }
 
-function showWarning(type, shareNow = false) {
-  actionId++;
-  copyStatus.textContent = copyHint;
-  copyStatus.removeAttribute('data-state');
-  const share = type !== 'hidden' && type !== 'older';
-  warning.classList.toggle('sharing', share);
-  shareButton.hidden = !share;
-  shareStatus.textContent = '';
-  alternatives.hidden = !share;
-  alternatives.open = false;
-  document.getElementById('desktop-hint').hidden = type !== 'desktop';
-  let title = 'Open GO Reconnect on Android';
-  let message = 'Choose your phone or tablet if listed, or send yourself the setup link through an app.';
+const alertBody = document.getElementById('alert-body');
+const desktopMessage = alertBody.textContent;
+
+function showWarning(type) {
+  let message = desktopMessage;
   if (type === 'hidden') {
-    title = 'Open in Chrome on Android';
-    message = 'Use an Android 17 or newer device. Already on your tablet? Tap ⋮ in Chrome, turn off Desktop site for this page, then reload.';
+    message = 'We couldn’t verify your Android version. Open this page in Chrome on Android, turn off Desktop site for this page and try again.';
   } else if (type === 'older') {
-    title = 'Android 17 or newer required';
-    message = 'Open this page on a supported phone or tablet. You can check the version in Settings under About phone or About tablet.';
+    message = 'This device reports an older Android version. The Bluetooth reconnect feature this app uses requires Android 17 or newer.';
   }
-  document.getElementById('alert-title').textContent = title;
-  document.getElementById('alert-body').textContent = message;
-  if (typeof warning.showModal === 'function') {
-    warning.showModal();
-    if (share) {
-      shareButton.focus();
-      if (shareNow) shareLink();
-    }
-    warning.scrollTop = 0;
-  }
-  else window.alert(title + '\n' + message);
+  alertBody.textContent = message;
+  if (typeof warning.showModal === 'function') warning.showModal();
+  else window.alert(message);
 }
 
 if (deviceType() === 'android') {
   document.getElementById('android-steps').hidden = false;
-} else {
-  download.textContent = 'Share to Android';
-  download.classList.add('sharing');
-  note.textContent = 'Send the setup link to your Android 17 or newer phone or tablet.';
-  if (new URLSearchParams(location.search).get('open') === 'android') showWarning(deviceType());
+} else if (new URLSearchParams(location.search).get('open') === 'android') {
+  showWarning();
 }
+
 download.addEventListener('click', async () => {
-  const device = deviceType();
-  if (device !== 'android') return showWarning(device, true);
+  if (deviceType() !== 'android') return showWarning();
   if (download.getAttribute('aria-busy') === 'true') return;
   download.setAttribute('aria-busy', 'true');
   const label = download.textContent;
   download.textContent = 'Checking Android…';
   try {
     const version = await androidVersion();
-    if (deviceType() !== 'android') return showWarning(deviceType());
+    if (deviceType() !== 'android') return showWarning();
     if (!version) return showWarning('hidden');
     if (version < 17) return showWarning('older');
     window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk');

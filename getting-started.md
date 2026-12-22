@@ -2,13 +2,13 @@
 
 Use this if your paired keyboard stops typing after sleep and you keep having to reconnect it in Bluetooth settings. Install it on the **Android device paired with the keyboard**.
 
-**Using a computer or Shadow PC?** Click [Open on Android](https://a-nn-iartsy.github.io/go-reconnect/?open=android#install), then **Share to Android**. Choose your device or send yourself the link through an app. Open the link on Android. If your device is missing, click **Device missing? Try another way**. [Chrome can send the tab](https://support.google.com/chrome/answer/10051760?co=GENIE.Platform%3DDesktop&hl=en) when you’re signed in to the same Google account on both devices.
+**Using a computer or Shadow PC?** Return to [the GitHub repository](https://github.com/a-nn-iArtsy/go-reconnect) in the browser on your Android 17 or newer phone or tablet.
 
 ## Install the APK
 
 **Already using 0.5?** Skip installation and go to [keyboard setup](#set-up-your-keyboard).
 
-1. Open the [setup page](https://a-nn-iartsy.github.io/go-reconnect/?start=5#install) in Chrome on Android 17 or newer and tap **Download for Android · 0.5**.
+1. Open the [setup page](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=5#install) in Chrome on Android 17 or newer and tap **Download for Android · 0.5**.
 2. Open **Downloads** (on Galaxy, **My Files → Downloads**) and tap `go-reconnect-0-5.apk`. Choose **Install** or **Update**, then **Open**. If you tried **0.4 Preview**, stop monitoring in that separate app. [Help with installation](#if-you-get-stuck).
 
 ## Set up your keyboard

@@ -2,7 +2,7 @@
 
 # GO Reconnect
 
-**[Open on Android · GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/?open=android#install)**
+**[Download GO Reconnect 0.5 for Android 17 or newer](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=5#install)**
 
 A small Android 17 app that helps a paired Bluetooth keyboard reconnect after sleep.
 
@@ -13,8 +13,6 @@ Turns out, I was meant to help make one, too.
 I still don’t know why my keyboard stopped reconnecting. But the same update introduced [<code>BluetoothDevice.connect()</code>](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#connect()), the very feature I used to get it working again. Go figure, right?
 
 ## Setup
-
-On a computer, click **Open on Android** above, then **Share to Android**. Choose your device or send yourself the link through an app. Open the link on Android.
 
 On your Android 17 or newer device, tap **Download for Android** and install the app. Open it and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
 
@@ -28,7 +26,7 @@ After sleep, press **Shift** once, wait a moment and type in a note. If you need
 
 ## Download
 
-Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?start=5#install) in Chrome on the Android 17 or newer device you use with your keyboard. If Chrome is showing a desktop view, turn off **Desktop site** and reload. The button checks the Android version reported by your browser. Android enforces the minimum version during installation. Direct GitHub assets remain public.
+Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=5#install) in Chrome on the Android 17 or newer device you use with your keyboard. If Chrome is showing a desktop view, turn off **Desktop site** and reload. The button checks the Android version reported by your browser. Android enforces the minimum version during installation. Direct GitHub assets remain public.
 
 [APK checksum](https://a-nn-iartsy.github.io/go-reconnect/?start=5#checksum) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
 

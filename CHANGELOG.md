@@ -2,6 +2,10 @@
 
 [Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?start=5#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
 
+## Website update | Android-only download notice
+
+Computer users now see a single notice directing them back to the repository on Android 17 or newer. The website no longer opens a sharing menu. The APK remains at 0.5.
+
 ## Website update | Open on Android
 
 On computers, including Shadow PC, **Share to Android** opens the system share menu when supported. If sharing is unavailable, the page shows other ways to open the setup link. The app stays at 0.5.
