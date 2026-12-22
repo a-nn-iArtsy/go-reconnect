@@ -29,7 +29,9 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
     static final String START = "start";
     static final String RETRY = "retry";
     static boolean running;
-    static String message = "Monitoring is off";
+    enum Connection { CHECKING, OFF, WAITING, READY }
+    static Connection connection = Connection.CHECKING;
+    static String message = "Auto-reconnect is off";
     private static final String CHANNEL = "keyboard";
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Policy policy = new Policy();
@@ -60,7 +62,7 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
 
     @Override public int onStartCommand(Intent intent, int flags, int id) {
         if (intent != null && "stop".equals(intent.getAction())) {
-            finishMonitoring("Monitoring stopped");
+            finishMonitoring("Auto-reconnect stopped");
             return START_NOT_STICKY;
         }
         if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
@@ -93,7 +95,7 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
             }
             checkConnection(intent != null && RETRY.equals(intent.getAction()));
         } catch (RuntimeException failure) {
-            finishMonitoring("Monitoring could not start. Check Bluetooth and choose your keyboard again.");
+            finishMonitoring("Auto-reconnect could not start. Check Bluetooth and choose your keyboard again.");
         }
         return stopped ? START_NOT_STICKY : START_STICKY;
     }
@@ -111,7 +113,8 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
             .addAction(new Notification.Action.Builder(null, "Stop", stop).build()).build();
     }
 
-    private void show(String detail) {
+    private void show(Connection state, String detail) {
+        connection = state;
         message = target == null ? detail : target.label + "\n" + detail;
         if (!detail.equals(lastNotice)) {
             getSystemService(NotificationManager.class).notify(1, notice(detail));
@@ -139,7 +142,7 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
                 releaseClient();
                 listenerAttempted = false;
                 policy.observe(SystemClock.elapsedRealtime(), false, false);
-                show("Bluetooth is off. Waiting for you to turn it on.");
+                show(Connection.OFF, "Bluetooth is off. Turn it on in Bluetooth settings.");
                 schedule(5000);
                 return;
             }
@@ -169,29 +172,27 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
                 }
                 policy.requested(now, linked);
                 int result = target.device.connect();
-                show(result == BluetoothStatusCodes.SUCCESS
-                    ? "Request sent · Waiting for keyboard"
-                    : "Could not connect (" + result + ") · Tap Reconnect now to try again");
+                show(result == BluetoothStatusCodes.SUCCESS ? Connection.CHECKING : Connection.WAITING,
+                    result == BluetoothStatusCodes.SUCCESS
+                    ? "Connection requested. Waiting for your keyboard…"
+                    : "Couldn’t connect. Press Shift, then try again.");
                 schedule(2000);
                 return;
             }
             if (!linked) {
-                show(passive != null ? "Waiting for your keyboard. Press Shift once to wake it."
-                    : target.route == Keyboard.Route.CLASSIC
-                        ? "Press Shift. If typing fails, tap Reconnect now."
-                        : "Press Shift, then tap Reconnect now.");
+                show(Connection.WAITING, "Press Shift to wake your keyboard. Give it a moment to reconnect.");
             } else if (input == Keyboard.Input.MATCH) {
-                show("Android sees your keyboard. Try typing in a note.");
+                show(Connection.READY, "Connected");
             } else if (input == Keyboard.Input.UNVERIFIED) {
-                show("Bluetooth is connected. Test in a note to check which keyboard is active.");
+                show(Connection.WAITING, "Bluetooth is connected. Android can’t identify the keyboard. Check for a second keyboard.");
             } else {
-                show("Bluetooth is connected. Waiting for Android to enable typing.");
+                show(Connection.WAITING, "Bluetooth is connected. Waiting for Android to enable typing.");
             }
             schedule(policy.delay(now));
         } catch (SecurityException ex) {
             finishMonitoring("Bluetooth access lost. Check Nearby devices and choose your keyboard again.");
         } catch (RuntimeException failure) {
-            show("Bluetooth temporarily unavailable. Retrying.");
+            show(Connection.CHECKING, "Bluetooth temporarily unavailable. Retrying.");
             schedule(10000);
         }
     }
@@ -242,9 +243,10 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
     }
 
     @Override public void onDestroy() {
-        if (!stopped) message = "Monitoring stopped";
+        if (!stopped) message = "Auto-reconnect stopped";
         stopped = true;
         running = false;
+        connection = Connection.CHECKING;
         main.removeCallbacksAndMessages(null);
         if (watching) unregisterReceiver(changes);
         getSystemService(InputManager.class).unregisterInputDeviceListener(this);

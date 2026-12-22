@@ -92,7 +92,7 @@ public class ReadySetupTest {
         shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(1100));
     }
     private void noButton() {
-        assertNull(find(a.findViewById(android.R.id.content),"Start monitoring"));
+        assertNull(find(a.findViewById(android.R.id.content),"Turn on auto-reconnect"));
         noStart();
     }
     private android.companion.CompanionDeviceManager cdm() {
@@ -117,7 +117,7 @@ public class ReadySetupTest {
         a.onPause();
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,true);
         addInput(7,"GO Keys");a.onResume();
-        see("Start monitoring");see("JLab GO Keys");noStart();shot("ready");
+        see("Turn on auto-reconnect");see("JLab GO Keys");noStart();shot("ready");
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,false);
         tick(); noButton();
     }
@@ -130,7 +130,7 @@ public class ReadySetupTest {
     @Test public void approvalCannotRaceDisconnect() {
         configure(true);
         addInput(7,"GO Keys");
-        launch(); tap("Start monitoring");
+        launch(); tap("Turn on auto-reconnect");
         shadowOf(cdm()).addAssociation(addr);
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,false);
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(
@@ -143,7 +143,7 @@ public class ReadySetupTest {
         addInput(7,"GO Keys");
         launch(); shadowOf(cdm()).addAssociation(addr);
         noStart();
-        tap("Start monitoring");
+        tap("Turn on auto-reconnect");
         assertEquals(addr,Target.savedAddress(a));
         assertEquals(Monitor.START,shadowOf(app).getNextStartedService().getAction());
     }
@@ -151,7 +151,7 @@ public class ReadySetupTest {
     @Test public void wrongApproval() {
         configure(true);
         addInput(7,"GO Keys");
-        launch(); tap("Start monitoring");
+        launch(); tap("Turn on auto-reconnect");
         shadowOf(cdm()).addAssociation("02:00:00:00:11:33");
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(
                 android.companion.CompanionDeviceManager.EXTRA_ASSOCIATION,cdm().getMyAssociations().get(0)));
@@ -161,8 +161,8 @@ public class ReadySetupTest {
     @Test public void canceledApproval() {
         configure(true);
         addInput(7,"GO Keys");
-        launch(); tap("Start monitoring");
-        a.onActivityResult(3,Activity.RESULT_CANCELED,null);noStart();see("Start monitoring");
+        launch(); tap("Turn on auto-reconnect");
+        a.onActivityResult(3,Activity.RESULT_CANCELED,null);noStart();see("Turn on auto-reconnect");
     }
 
     @Test public void conflict() {
@@ -181,14 +181,14 @@ public class ReadySetupTest {
         shadowOf(adapter).setBondedDevices(new java.util.LinkedHashSet<>(java.util.Arrays.asList(first,second)));
         launch();see("Which keyboard");noStart();
         shadowOf(cdm()).addAssociation(second.getAddress());
-        tap("Monitor Desk Keys");
+        tap("Use Desk Keys");
         assertEquals(second.getAddress(),Target.savedAddress(a));
     }
 
     @Test public void linkedButInputRemoved() {
         configure(true);
         addInput(7,"GO Keys");
-        launch();see("Start monitoring");
+        launch();see("Turn on auto-reconnect");
         shadowOf(app.getSystemService(android.hardware.input.InputManager.class)).removeInputDevice(7);
         tick();noButton();
     }
@@ -199,14 +199,14 @@ public class ReadySetupTest {
         launch();
         shadowOf(cdm()).addAssociation(addr);
         shadowOf(app.getSystemService(android.hardware.input.InputManager.class)).removeInputDevice(7);
-        tap("Start monitoring");noButton();
+        tap("Turn on auto-reconnect");noButton();
     }
 
     @Test public void inputLostDuringApproval() {
         configure(true);
         addInput(7,"GO Keys");
         launch();
-        tap("Start monitoring");
+        tap("Turn on auto-reconnect");
         shadowOf(cdm()).addAssociation(addr);
         shadowOf(app.getSystemService(android.hardware.input.InputManager.class)).removeInputDevice(7);
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(
@@ -217,7 +217,7 @@ public class ReadySetupTest {
     @Test public void inputAppearsWhileVisible() {
         configure(true);
         launch();noButton();
-        addInput(7,"GO Keys");tick();see("Start monitoring");noStart();
+        addInput(7,"GO Keys");tick();see("Turn on auto-reconnect");noStart();
     }
 
     @Test public void bluetoothOff() {
@@ -230,7 +230,7 @@ public class ReadySetupTest {
     @Test public void revokedAccess() {
         configure(true);
         addInput(7,"GO Keys");
-        launch();see("Start monitoring");
+        launch();see("Turn on auto-reconnect");
         shadowOf(app).denyPermissions(bt);tick();see("Check my keyboard");noButton();
     }
 
@@ -239,18 +239,80 @@ public class ReadySetupTest {
         addInput(7,"GO Keys");
         launch();
         shadowOf(cdm()).addAssociation(addr);
-        tap("Start monitoring");
+        tap("Turn on auto-reconnect");
         Target t=Target.selected(a);
         assertTrue(t.readyToStart(a));
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,false);
         assertFalse(t.readyToStart(a));
     }
 
+    private void activeScreen() {
+        configure(true);
+        addInput(7,"GO Keys");
+        app.getSharedPreferences("keyboard", 0).edit().putString("descriptor","keyboard-7").apply();
+        Monitor.running=true;
+        Monitor.connection=Monitor.Connection.READY;
+        Monitor.message="JLab GO Keys\nConnected";
+        launch();
+    }
+    @After public void finishTest() {
+        Monitor.running=false;
+        Monitor.connection=Monitor.Connection.CHECKING;
+        Monitor.message="Auto-reconnect is off";
+    }
+    private void type(String letters, int id) {
+        for(char c : letters.toCharArray()) {
+            int code = KeyEvent.KEYCODE_A + c - 'a';
+            long t=SystemClock.uptimeMillis();
+            KeyEvent k = new KeyEvent(t,t,KeyEvent.ACTION_DOWN,code,0,0,id,0,0,InputDevice.SOURCE_KEYBOARD);
+            assertTrue(a.dispatchKeyEvent(k));
+            a.dispatchKeyEvent(KeyEvent.changeAction(k,KeyEvent.ACTION_UP));
+        }
+    }
+    private void hidden(String label) {
+        assertNull(label,find(a.findViewById(android.R.id.content),label));
+    }
+    @Test public void activeTestDoesNotLoseProgressOnRefresh() throws Exception {
+        activeScreen();
+        see("Auto-reconnect is on");
+        hidden("Try reconnecting"); hidden("Turn off auto-reconnect"); hidden("Bluetooth settings");
+        hidden("Allow notifications");
+        see("Type “hello” here");shot("typing");
+        type("he",7);tick();see("he＿");
+        type("llo",7);see("Typing works!");shot("success");
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(8));
+        hidden("Typing works!");
+        assertNull(shadowOf(app).getNextStartedService());
+    }
+    @Test public void wrongKeyboardAndTypingMistakesCannotPass() {
+        activeScreen();
+        addInput(8,"Second keyboard");
+        type("hello",8);see("Use the selected keyboard");hidden("Typing works!");
+        type("hxllo",7);hidden("Typing works!");see("Try “hello” again");
+        type("he",7);a.onPause();a.onResume();type("llo",7);hidden("Typing works!");
+        type("hello",7);see("Typing works!");
+        Monitor.connection=Monitor.Connection.WAITING;tick();hidden("Typing works!");
+        Monitor.connection=Monitor.Connection.READY;tick();see("Type “hello” here");hidden("Typing works!");
+    }
+    @Test public void optionalActionsHaveHelpAndOneShotRetry() throws Exception {
+        activeScreen();
+        tap("Help & options");
+        see("Ask Android to connect once");see("Your keyboard stays paired");
+        see("Allow notifications");see("Bluetooth settings");hidden("Type “hello” here");shot("options");
+        tap("Try reconnecting");
+        assertEquals(Monitor.RETRY,shadowOf(app).getNextStartedService().getAction());
+        assertNull(shadowOf(app).getNextStartedService());
+        see("Type “hello” here");
+        tap("Help & options");tap("Close options");see("Type “hello” here");
+        Monitor.connection=Monitor.Connection.OFF;tick();see("Bluetooth settings");hidden("Try reconnecting");
+        Monitor.connection=Monitor.Connection.WAITING;tick();see("Try reconnecting");hidden("Bluetooth settings");
+    }
+
     @Test public void successfulAndroidApproval() {
         configure(true);
         addInput(7,"GO Keys");
         launch();
-        tap("Start monitoring");
+        tap("Turn on auto-reconnect");
         noStart();
         shadowOf(cdm()).addAssociation(addr);
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(

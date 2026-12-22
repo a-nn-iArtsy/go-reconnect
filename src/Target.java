@@ -20,7 +20,7 @@ final class Target {
     private Target(BluetoothDevice device, Keyboard.Route route, String descriptor) {
         this.device = device;
         this.route = route;
-        this.label = label(device);
+        this.label = displayName(device);
         this.descriptor = descriptor;
     }
 

@@ -36,11 +36,14 @@ public final class MainActivity extends Activity {
     private final ArrayList<String> displayed = new ArrayList<>();
     private boolean starting;
     private static final String READY_HINT =
-            "Want to double-check? Type “hello” in a blank note with this keyboard.";
+            "After sleep, press Shift. The app helps Android reconnect this keyboard in the background.";
     private boolean permissionsBlocked;
     private String problem;
     private static final String NEARBY = "In App info, tap Permissions and allow Nearby devices. Then return here.";
-    private Button retry;
+    private Button retry, options;
+    private TextView retryHelp, settingsHelp, noticeHelp, stopHelp, privacy;
+    private TypingCheck check;
+    private boolean expanded;
     private boolean waiting;
     private String pendingAddress;
     private Object pendingAttempt;
@@ -74,7 +77,7 @@ public final class MainActivity extends Activity {
         content.setGravity(Gravity.CENTER);
         content.setPadding(dp(26), dp(36), dp(26), dp(36));
         page.addView(content);
-        text(content, "GO RECONNECT   /   0.6 PREVIEW", 15, 0xff68ffda).setLetterSpacing(0.08f);
+        text(content, "GO RECONNECT   /   0.6.1 PREVIEW", 15, 0xff68ffda).setLetterSpacing(0.08f);
         icon = new KeyboardIcon(this);
         content.addView(icon, dp(98), dp(78));
         heading = text(content, "", 28, 0xffffffff);
@@ -91,18 +94,35 @@ public final class MainActivity extends Activity {
         actions.setGravity(Gravity.CENTER);
         content.addView(actions);
         hint = text(content, "", 16, 0xffb7c7df);
-        retry = button(content, "Reconnect now", 0xff212d44, 0xffffffff);
-        retry.setOnClickListener(v -> {
-            if (Monitor.running) start(Monitor.RETRY);
+        check = new TypingCheck(this);
+        content.addView(check, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        privacy = text(content, "", 14, 0xffb7c7df);
+        options = button(content, "Help & options", 0xff212d44, 0xffffffff);
+        options.setOnClickListener(v -> {
+            expanded = !expanded;
+            render();
         });
+        retryHelp = text(content, "Shift didn’t help? Ask Android to connect once.", 16, 0xffd9e2fc);
+        retry = button(content, "Try reconnecting", 0xff212d44, 0xffffffff);
+        retry.setOnClickListener(v -> {
+            if (Monitor.running) {
+                expanded = false;
+                start(Monitor.RETRY);
+                render();
+            }
+        });
+        settingsHelp = text(content, "", 16, 0xffd9e2fc);
         settings = button(content, "Bluetooth settings", 0xff212d44, 0xffffffff);
         settings.setOnClickListener(v -> openSettings(false));
+        noticeHelp = text(content, "Optional. Show the status and a Stop button in notifications.", 16, 0xffd9e2fc);
         notices = button(content, "Allow notifications", 0xff212d44, 0xffffffff);
         notices.setOnClickListener(v -> requestPermissions(
                 new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2));
-        stop = button(content, "Stop monitoring", 0xff172233, 0xffd9e2fc);
+        stopHelp = text(content, "Stop background help. Your keyboard stays paired.", 16, 0xffd9e2fc);
+        stop = button(content, "Turn off auto-reconnect", 0xff172233, 0xffd9e2fc);
         stop.setOnClickListener(v -> stopService(new Intent(this, Monitor.class)));
-        text(content, "Your typing stays private. This app never reads keystrokes.", 14, 0xff9cb3cc);
+
         setContentView(page);
     }
 
@@ -157,6 +177,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onPause() {
         timer.removeCallbacks(refresh);
+        check.reset();
         super.onPause();
     }
 
@@ -198,19 +219,38 @@ public final class MainActivity extends Activity {
         icon.setVisibility(setup ? View.VISIBLE : View.GONE);
         if (!allowed) icon.setReady(false);
         enable.setVisibility(setup && !allowed ? View.VISIBLE : View.GONE);
-        settings.setVisibility(active || (setup && allowed) ? View.VISIBLE : View.GONE);
-        retry.setVisibility(active ? View.VISIBLE : View.GONE);
-        stop.setVisibility(active ? View.VISIBLE : View.GONE);
-        notices.setVisibility(active && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+        if (!active) expanded = false;
+        boolean off = Monitor.connection == Monitor.Connection.OFF;
+        boolean ready = active && Monitor.connection == Monitor.Connection.READY;
+        boolean help = active && expanded;
+        boolean canRetry = active && (Monitor.connection == Monitor.Connection.WAITING || (ready && expanded));
+        boolean showSettings = active && (off || help);
+        check.showTest(ready && !expanded);
+        options.setVisibility(active ? View.VISIBLE : View.GONE);
+        update(options, expanded ? "Close options" : "Help & options");
+        settings.setVisibility(showSettings || (setup && allowed) ? View.VISIBLE : View.GONE);
+        settingsHelp.setVisibility(showSettings ? View.VISIBLE : View.GONE);
+        update(settingsHelp, off ? "Turn Bluetooth back on here." : "Still stuck? Connect manually in Android.");
+        retry.setVisibility(canRetry ? View.VISIBLE : View.GONE);
+        retryHelp.setVisibility(retry.getVisibility());
+        stop.setVisibility(help ? View.VISIBLE : View.GONE);
+        stopHelp.setVisibility(stop.getVisibility());
+        notices.setVisibility(help && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED ? View.VISIBLE : View.GONE);
+        noticeHelp.setVisibility(notices.getVisibility());
+        privacy.setVisibility(active && (help || !ready) ? View.GONE : View.VISIBLE);
+        update(privacy, ready ? "This test only checks for “hello” in the box. The app never saves or sends your typing."
+                : "Auto-reconnect checks the connection. It can’t see what you type in other apps.");
         if (!setup || !allowed) clearActions();
         if (!allowed && !waiting) problem = null;
         if (active) {
-            update(heading, "Monitoring is on");
+            update(heading, "Auto-reconnect is on");
             update(status, Monitor.message);
-            update(hint, "After sleep, press Shift, wait a moment and type. If needed, tap Reconnect now.");
+            update(hint, ready && !expanded
+                    ? "After sleep, press Shift. We’ll help Android reconnect in the background."
+                    : "The app checks the Bluetooth connection. It can’t see your typing in other apps.");
         } else if (waiting || starting) {
-            update(heading, starting ? "Starting monitoring" : "Approve your keyboard");
+            update(heading, starting ? "Turning on auto-reconnect" : "Approve your keyboard");
             update(status, starting ? "Checking the connection…" : problem);
             update(hint, starting ? "" : "Check the keyboard name before you approve.");
         } else if (!allowed) {
@@ -218,7 +258,7 @@ public final class MainActivity extends Activity {
             update(status, permissionsBlocked ? NEARBY :
                     "Allow Nearby devices to check which Bluetooth keyboard is connected.");
             update(enable, permissionsBlocked ? "Open App info" : "Check my keyboard");
-            update(hint, "You’ll choose when monitoring starts.");
+            update(hint, "You choose which keyboard to reconnect.");
         } else {
             showKeyboards();
         }
@@ -252,14 +292,14 @@ public final class MainActivity extends Activity {
                                 + "Press Shift. If two keyboards have the same name, switch one off." :
                         "In Bluetooth settings, tap your keyboard so it says Connected. "
                                 + "If you unpaired it, pair it again first.");
-                update(hint, enabled ? "Try typing hello in a note. Return here for an automatic check." :
+                update(hint, enabled ? "Return here when it says Connected. We’ll check again automatically." :
                         "Return here after connecting your keyboard.");
                 return;
             }
             ready.sort((a, b) -> a.getAddress().compareTo(b.getAddress()));
             boolean single = ready.size() == 1;
             update(heading, single ? "Keyboard connected" : "Which keyboard?");
-            update(status, single ? Target.displayName(ready.get(0)) : "Only the keyboard you select will be monitored.");
+            update(status, single ? Target.displayName(ready.get(0)) : "Choose the keyboard you want to reconnect after sleep.");
             update(hint, problem == null ? (single ? READY_HINT : "Other devices can stay connected.") : problem);
             ArrayList<String> next = new ArrayList<>();
             for (BluetoothDevice d : ready) next.add(d.getAddress() + Target.label(d));
@@ -267,7 +307,7 @@ public final class MainActivity extends Activity {
             clearActions();
             icon.setReady(true);
             for (BluetoothDevice d : ready) {
-                Button action = button(actions, single ? "Start monitoring" : "Monitor " + Target.label(d),
+                Button action = button(actions, single ? "Turn on auto-reconnect" : "Use " + Target.label(d),
                         0xff68ffda, 0xff001e19);
                 action.setOnClickListener(v -> authorize(d));
             }
@@ -365,14 +405,14 @@ public final class MainActivity extends Activity {
         try {
             if (!Monitor.running && pendingAddress != null
                     && Target.select(this, pendingAddress, approved)) {
-                Monitor.message = "Monitoring is off";
+                Monitor.message = "Auto-reconnect is off";
                 starting = true;
                 report(null);
                 start(Monitor.START);
                 timer.postDelayed(() -> {
                     if (starting && !Monitor.running) {
                         starting = false;
-                        report("Monitoring didn’t start. Check Bluetooth and try again.");
+                        report("Auto-reconnect didn’t start. Check Bluetooth and try again.");
                     }
                 }, 5000);
                 return;
@@ -388,7 +428,7 @@ public final class MainActivity extends Activity {
             startForegroundService(new Intent(this, Monitor.class).setAction(action));
         } catch (RuntimeException failure) {
             starting = false;
-            report("Android blocked monitoring. Open the app and check Nearby devices permission.");
+            report("Android blocked auto-reconnect. Open the app and check Nearby devices permission.");
         }
     }
 }

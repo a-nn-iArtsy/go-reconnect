@@ -1,6 +1,10 @@
 # Changelog
 
-[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?guide=6#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?guide=61#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
+## 0.6.1 Preview
+
+GO Ready Test now calls background connection help **Auto-reconnect**. Type **hello** in the app to test your physical keyboard. **Help & options** explains when to retry once, connect manually, enable notifications or switch off background help. The test keeps only a temporary count of matched letters. No new permissions are required.
 
 ## 0.6 Preview
 

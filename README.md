@@ -2,9 +2,9 @@
 
 # GO Reconnect
 
-**[Download GO Reconnect 0.6 Preview for Android 17 or newer](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=6#install)**
+**[Download GO Reconnect 0.6.1 Preview for Android 17 or newer](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=61#install)**
 
-The preview installs as **GO Ready Test** alongside [0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5). Stop monitoring in any older version first.
+This updates 0.6 in place. The preview installs as **GO Ready Test** alongside [0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5). Stop monitoring in any older version first.
 
 A small Android 17 app that helps a paired Bluetooth keyboard reconnect after sleep.
 
@@ -17,24 +17,24 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 ## Setup
 
 1. Open **GO Ready Test**. Tap **Check my keyboard** and allow **Nearby devices**.
-2. If your keyboard is missing, tap **Bluetooth settings**. Pair it again only if you unpaired it. Connect it, check that it says **Connected** and type **hello** in a note. Return to the app for an automatic check.
-3. Check the name, tap **Start monitoring** or select **Monitor** beside your keyboard. Approve it if Android asks. Look for **Monitoring is on**.
+2. If your keyboard is missing, tap **Bluetooth settings**. Pair it again only if you unpaired it. Connect it and check that it says **Connected**. Return to the app for an automatic check.
+3. Check the name, tap **Turn on auto-reconnect** or select **Use** beside your keyboard. Approve it if Android asks. Look for **Auto-reconnect is on**.
 
-After sleep, press **Shift** once, wait a moment and type in a note. [Troubleshooting](getting-started.md#if-you-get-stuck) · [Restart instructions](getting-started.md#background-and-restart)
+Type **hello** in the test box. Look for **Typing works!** After sleep, press **Shift** once, wait a moment and repeat the test. [Troubleshooting](getting-started.md#if-you-get-stuck) · [Restart instructions](getting-started.md#background-and-restart)
 
-<img src="docs/preview/connect.png" width="32%" alt="Connect your keyboard."> <img src="docs/preview/ready.png" width="32%" alt="Keyboard connected with the Start monitoring button.">
+<img src="docs/preview/connect.png" width="32%" alt="Connect your keyboard."> <img src="docs/preview/ready.png" width="32%" alt="Keyboard connected with the Turn on auto-reconnect button.">
 
-*0.6 preview screens rendered in an Android 17 simulation.*
+*0.6.1 preview screens rendered in an Android 17 simulation.*
 
 ## Download
 
-Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=6#install) in Chrome on the Android 17 or newer device you use with your keyboard. If Chrome is showing a desktop view, turn off **Desktop site** and reload. The button checks the Android version reported by your browser. Android enforces the minimum version during installation. Direct GitHub assets remain public.
+Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=61#install) in Chrome on the Android 17 or newer device you use with your keyboard. If Chrome is showing a desktop view, turn off **Desktop site** and reload. The button checks the Android version reported by your browser. Android enforces the minimum version during installation. Direct GitHub assets remain public.
 
-[APK checksum](https://a-nn-iartsy.github.io/go-reconnect/?guide=6#checksum) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
+[APK checksum](https://a-nn-iartsy.github.io/go-reconnect/?guide=61#checksum) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
 
 ## Test results
 
-**0.6 Preview needs a physical keyboard wake test.** All 17 simulated Android 17 setup cases passed. They cover permission recovery, selection, simulated approval and losing the input connection during setup. [Preview test details](PREVIEW.md)
+**0.6.1 Preview needs a physical keyboard wake test.** All 20 simulated Android 17 setup cases passed. They cover permission recovery, selection, simulated approval and losing the input connection during setup. [Preview test details](PREVIEW.md)
 
 These earlier results are for JLab GO Keys on a Galaxy Tab S9 FE running Android 17.
 
@@ -47,9 +47,9 @@ Other keyboards, including Classic and dual-mode devices, still need testing. [T
 
 ## How it works
 
-GO Reconnect uses Android 17’s [<code>BluetoothDevice.connect()</code>](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#connect()) to request a connection for a paired device you approve. It waits for the Bluetooth link to return. If Android still hasn’t registered the keyboard after 750 milliseconds, the app can request a connection once. During monitoring, a request on a live link suppresses new automatic attempts for 60 seconds. An offline manual request does not start that cooldown. Android may make its own attempts. If the link stays down, check Bluetooth settings before retrying.
+GO Reconnect uses Android 17’s [<code>BluetoothDevice.connect()</code>](https://developer.android.com/reference/android/bluetooth/BluetoothDevice#connect()) to request a connection for a paired device you approve. It waits for the Bluetooth link to return. If Android still hasn’t registered the keyboard after 750 milliseconds, the app can request a connection once. While auto-reconnect is on, a request on a live link suppresses new automatic attempts for 60 seconds. An offline manual request does not start that cooldown. Android may make its own attempts. If the link stays down, check Bluetooth settings before retrying.
 
-The app requires Android companion device support. It checks Bluetooth and keyboard registration without reading keystrokes or requesting internet access. Battery impact hasn’t been measured.
+The app requires Android companion device support. Its background service checks Bluetooth and keyboard registration. Only the focused test box checks for “hello”. It keeps a temporary count of matched letters. No typed text is saved or sent. The app has no internet permission. Battery impact hasn’t been measured.
 
 ## License and credits
 
