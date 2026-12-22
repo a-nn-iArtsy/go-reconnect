@@ -12,7 +12,7 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 ## Setup
 
-**[Start here with GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/?tablet=1#start)**
+**[Start here with GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/?start=5#start)**
 
 Use the browser on your Android 17 phone or tablet. If you use Shadow PC, go to the tablet’s Home screen and open the guide in Samsung Internet or Chrome outside Shadow. Tap **Download for Android** and install the app. Open it and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
 
@@ -26,9 +26,9 @@ After sleep, press **Shift** once, wait a moment and type in a note. If you need
 
 ## Download
 
-Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?tablet=1#install). The app checks for connected keyboards after installation. Windows stays blocked. In tablet desktop mode, you may see **I’m on Android — download**. This confirms your device for one download without changing Chrome settings. If you still see a warning, turn off **Desktop site** for this page and reload. Android checks the minimum OS version during installation. Direct GitHub release assets are public and bypass the website check.
+Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?start=5#install) in Chrome on the Android 17 or newer device you use with your keyboard. If Chrome is showing a desktop view, turn off **Desktop site** and reload. The button checks the Android version reported by your browser. Android enforces the minimum version during installation. Direct GitHub assets remain public.
 
-[APK checksum](https://a-nn-iartsy.github.io/go-reconnect/?tablet=1#checksum) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
+[APK checksum](https://a-nn-iartsy.github.io/go-reconnect/?start=5#checksum) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
 
 ## Test results
 

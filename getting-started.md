@@ -8,7 +8,7 @@ Use this if your paired keyboard stops typing after sleep and you keep having to
 
 **Already using 0.5?** Skip installation and go to [keyboard setup](#set-up-your-keyboard).
 
-1. Open the [setup page](https://a-nn-iartsy.github.io/go-reconnect/?tablet=1#install) in your Android browser and tap **Download for Android · 0.5**. If Chrome shows a desktop view, confirm **I’m on Android — download**.
+1. Open the [setup page](https://a-nn-iartsy.github.io/go-reconnect/?start=5#install) in Chrome on Android 17 or newer and tap **Download for Android · 0.5**.
 2. Open **Downloads** (on Galaxy, **My Files → Downloads**) and tap `go-reconnect-0-5.apk`. Choose **Install** or **Update**, then **Open**. If you tried **0.4 Preview**, stop monitoring in that separate app. [Help with installation](#if-you-get-stuck).
 
 ## Set up your keyboard
@@ -27,11 +27,11 @@ If typing works on the tablet but fails inside a remote desktop, check the remot
 
 **The download button shows an Android warning**
 
-On Windows or Shadow PC, dismiss the warning. Open the [setup page](https://a-nn-iartsy.github.io/go-reconnect/?tablet=1#install) in the browser on your Android device. If asked, tap **I’m on Android — download** in the browser on your Android device. You can leave Chrome’s desktop setting as it is. If Chrome still shows a warning, open the three-dot menu, turn off **Desktop site** for this page and reload. [Chrome desktop site settings](https://support.google.com/chrome/answer/13514529?hl=en). Allow JavaScript for this page if the button is disabled. Check that your device is running Android 17 or later.
+Use Chrome on the Android 17 or newer device paired with the keyboard. Leave Shadow PC first. Already on the tablet? Open Chrome's three-dot menu, turn off **Desktop site** for this page and reload. The website needs a reported Android version to start the download. [Chrome desktop site settings](https://support.google.com/chrome/answer/13514529?hl=en).
 
 **Install blocked**
 
-Only install a download you trust. Check the [file name and checksum](https://a-nn-iartsy.github.io/go-reconnect/?tablet=1#checksum). If Android offers **Settings** for the browser or file manager that opened the file, you can allow **Install unknown apps → Allow from this source** for just that app. Return to install, then search Settings for **Install unknown apps** and turn that permission back off. Keep Play Protect on. If Samsung Auto Blocker, administrator policy, or developer verification prevents installation, stop and check [Samsung’s guidance](https://www.samsung.com/us/support/troubleshoot/TSG10001914/) or [Android Help](https://support.google.com/android/answer/17588095?hl=en). Don’t bypass a safety warning.
+Only install a download you trust. Check the [file name and checksum](https://a-nn-iartsy.github.io/go-reconnect/?start=5#checksum). If Android offers **Settings** for the browser or file manager that opened the file, you can allow **Install unknown apps → Allow from this source** for just that app. Return to install, then search Settings for **Install unknown apps** and turn that permission back off. Keep Play Protect on. If Samsung Auto Blocker, administrator policy, or developer verification prevents installation, stop and check [Samsung’s guidance](https://www.samsung.com/us/support/troubleshoot/TSG10001914/) or [Android Help](https://support.google.com/android/answer/17588095?hl=en). Don’t bypass a safety warning.
 
 **Nearby devices denied**
 

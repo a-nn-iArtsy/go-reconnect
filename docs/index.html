@@ -77,12 +77,6 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 .shots a{cursor:zoom-in}
 #checksum code{display:block;margin-top:10px;overflow-wrap:anywhere;user-select:all}
 #install,#keyboard{scroll-margin-top:12px}
-#desktop-check{position:fixed;width:min(92%,450px);padding:clamp(18px,4vw,28px);border-color:#38706d;overflow-wrap:anywhere}
-#desktop-check .eyebrow{color:#81fff0;font-size:12px;font-weight:700;letter-spacing:.1em;padding-right:36px}
-#desktop-check h2{margin:14px 0}
-#desktop-check p{color:#d0ddef}
-#desktop-check .close-dialog{position:absolute;top:6px;right:6px;width:44px;font-size:26px;line-height:1}
-#continue-android{margin-top:18px;min-height:48px;width:100%;border-radius:10px;color:#001a1b;font-weight:700}
 </style>
 </head>
 <body>
@@ -242,10 +236,10 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </figure>
 <section class="walkthrough" id="start">
 <h2>Set up GO Reconnect</h2>
-<p>For Bluetooth keyboards paired with an <strong>Android 17 phone or tablet</strong>. This independent workaround still needs a physical wake test on 0.5.</p>
+<p>For Bluetooth keyboards on <strong>Android 17 or newer</strong>.</p>
 <div class="step" id="install">
 <h3>Get the app on Android</h3>
-<p id="install-note">Open this page on the device paired with your keyboard. You can install first. GO Reconnect checks for keyboards in the app.</p>
+<p id="install-note">Open this page on the phone or tablet you use with your keyboard.</p>
 <div class="actions"><button id="download" class="download" type="button" aria-haspopup="dialog" disabled>Download for Android · 0.5</button></div>
 <noscript><p>JavaScript is off. Open this page in your Android browser with JavaScript enabled to check your device.</p></noscript>
 <p><strong>Already using 0.5?</strong> No update needed. <a href="#keyboard">Go to keyboard setup</a>.</p>
@@ -284,6 +278,7 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <p>Press Shift, wait a moment, then tap <strong>Reconnect now</strong> once. If needed, use <strong>Bluetooth settings</strong> to connect manually. After an Android restart, reopen the app and tap <strong>Choose keyboard</strong> if monitoring is off.</p></details>
 </div>
 <p><a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md">Full setup and troubleshooting</a> · <a href="https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml">Report a keyboard result</a></p>
+<p>Independent workaround. Version 0.5 still needs a physical wake test.</p>
 </section>
 <footer>
 <span>Created by <a href="https://github.com/a-nn-iArtsy">A.nn.I</a></span>
@@ -303,81 +298,92 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </footer>
 </main>
 <dialog aria-label="Enlarged screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
-<dialog id="desktop-check" aria-labelledby="desktop-title" aria-describedby="desktop-detail">
-<form method="dialog">
-<button class="close-dialog" type="submit" aria-label="Cancel" autofocus>×</button>
-<p class="eyebrow">CHECK YOUR DEVICE</p>
-<h2 id="desktop-title">Are you on an Android tablet?</h2>
-<p id="desktop-detail">Your browser looks like it’s in desktop mode. Only download if you’re in the browser on your Android 17 phone or tablet, outside Shadow PC.</p>
-<button type="button" id="continue-android" class="download">I’m on Android — download</button>
-<details><summary>How to turn off Desktop site in Chrome</summary>
-<p>Tap <strong>⋮</strong> beside the address bar. Uncheck <strong>Desktop site</strong> for this page. If Chrome reloads, tap <strong>Download for Android</strong> again.</p></details>
-</form>
-</dialog>
-<dialog id="platform-alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-body switch-device">
+<dialog id="platform-alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-body">
 <h2 id="alert-title">Android device required</h2>
 <p id="alert-body">No file was downloaded. Open this page on the Android 17 phone or tablet paired with your keyboard.</p>
-<p id="switch-device"><strong>Using Shadow PC on your tablet?</strong> Go to the tablet’s Home screen. Open Samsung Internet or Chrome outside Shadow and type this address.</p>
-<p class="address" dir="ltr">https://a-nn-iartsy.github.io/go-reconnect/?tablet=1</p>
-<div class="scan"><img src="setup/open-on-android.png?tablet=1" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Reading this on a separate screen? Scan with your Android camera to open the setup guide.</p></div>
+<div id="handoff">
+<p class="address" dir="ltr">https://a-nn-iartsy.github.io/go-reconnect/?start=5</p>
+<div class="scan"><img src="setup/open-on-android.png?start=5" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Scan with your Android camera to open the guide.</p></div>
+</div>
 <form method="dialog"><button autofocus type="submit">Got it</button></form>
 </dialog>
 <script>
-// A Windows signal always wins,
-// including in a remote session with an Android-sized viewport.
+// Only request a version for Android. No browser information is stored or sent.
 const download = document.getElementById('download');
 const warning = document.getElementById('platform-alert');
-const desktop = document.getElementById('desktop-check');
 const note = document.getElementById('install-note');
+
 function deviceType() {
   const hints = navigator.userAgentData && navigator.userAgentData.platform;
-  const platform = navigator.platform || '';
   const ua = navigator.userAgent || '';
-  if (/^Win/i.test(hints || '') || /^Win/i.test(platform) || /Windows/i.test(ua)) return 'windows';
-  if (/Macintosh|iPad|iPhone|iPod|CrOS/i.test(ua) || /^(Mac|iOS|Chrome OS)/i.test(hints || '')) return 'unknown';
-  if (hints === 'Android' || ((!hints || hints === 'Linux') && /\bAndroid\b/i.test(ua))) return 'android';
-  // Tablet Chrome can report X11 Linux in desktop mode. Touch alone
-  // cannot identify Android, so require confirmation on every attempt.
-  const linux = hints === 'Linux' || (!hints && /\bLinux\b/i.test(ua));
-  if (linux && (navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches)) return 'tablet';
-  return 'unknown';
+  if (/^Win/i.test(hints || '') || /^Win/i.test(navigator.platform || '') || /Windows/i.test(ua)) return 'windows';
+  if (/Macintosh|iPad|iPhone|iPod|CrOS/i.test(ua)) return 'other';
+  if (hints === 'Android' || (!hints && /\bAndroid\b/i.test(ua))) return 'android';
+  return hints === 'Linux' || /\bLinux\b/i.test(ua) ? 'desktop' : 'other';
 }
-function showWarning() {
-  const win = deviceType() === 'windows';
-  document.getElementById('alert-title').textContent = win
-    ? 'Windows can’t install this app' : 'Open this page on Android';
-  document.getElementById('alert-body').textContent = win
-    ? 'No download started. If Windows asks which app should open an APK, press Esc. You need the browser on your Android 17 phone or tablet.'
-    : 'No download started. This browser didn’t identify as Android. On Android 17, turn off Desktop site in your browser menu, reload and try again.';
+
+async function androidVersion() {
+  // Chrome's reduced Android user agent can say "Android 10; K" on newer devices.
+  const data = navigator.userAgentData;
+  if (data && typeof data.getHighEntropyValues === 'function') {
+    try {
+      const info = await Promise.race([
+        data.getHighEntropyValues(['platformVersion']),
+        new Promise(resolve => setTimeout(() => resolve({}), 2000))
+      ]);
+      if (info.platform && info.platform !== 'Android') return 0;
+      const version = /^(\d+)(?:\.\d+)*$/.exec(info.platformVersion);
+      if (version) return Number(version[1]);
+    } catch { /* Use an explicit Android version if the browser supplies one. */ }
+  }
+  const ua = navigator.userAgent || '';
+  if (/Android 10;\s*K\b/i.test(ua)) return 0;
+  const version = /\bAndroid\s+(\d+)(?:\.\d+)*(?=[; )]|$)/i.exec(ua);
+  return version ? Number(version[1]) : 0;
+}
+
+function showWarning(type) {
+  let title = 'Open this page on Android';
+  let message = 'Use the Android 17 or newer phone or tablet paired with your keyboard.';
+  if (type === 'windows') {
+    title = 'Windows can’t install this app';
+    message = 'Go to your Android 17 or newer device. If you use Shadow PC, leave Shadow and open Chrome on your tablet.';
+  } else if (type === 'desktop' || type === 'hidden') {
+    title = 'Open in Chrome on Android';
+    message = 'Use an Android 17 or newer device. Already on your tablet? Tap ⋮ in Chrome, turn off Desktop site for this page, then reload.';
+  } else if (type === 'older') {
+    title = 'Android 17 or newer required';
+    message = 'Open this page on a supported phone or tablet. You can check the version in Settings under About phone or About tablet.';
+  }
+  document.getElementById('alert-title').textContent = title;
+  document.getElementById('alert-body').textContent = message;
+  document.getElementById('handoff').hidden = type === 'hidden' || type === 'older';
   if (typeof warning.showModal === 'function') warning.showModal();
-  else window.alert(warning.textContent);
+  else window.alert(title + '\n' + message);
 }
-if (deviceType() === 'android') download.removeAttribute('aria-haspopup');
-if (deviceType() === 'android' || deviceType() === 'tablet') {
+
+if (deviceType() === 'android') {
   document.getElementById('android-steps').hidden = false;
 } else if (deviceType() === 'windows') {
-  note.textContent = 'You’re in Windows. Select the button to see how to continue on your Android phone or tablet.';
+  note.textContent = 'Using Windows? Tap below to open the guide on your Android device.';
 }
-function startDownload(confirmedTablet) {
-  // Never send the browser to GitHub if it reports Windows or the device changed.
+download.addEventListener('click', async () => {
   const device = deviceType();
-  if (device !== 'android' && !(device === 'tablet' && confirmedTablet)) return showWarning();
-  window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk');
-}
-download.addEventListener('click', () => {
-  const device = deviceType();
-  if (device === 'android') return startDownload(false);
-  if (device === 'tablet' && typeof desktop.showModal === 'function') {
-    desktop.showModal();
-    desktop.scrollTop = 0;
-    return;
+  if (device !== 'android') return showWarning(device);
+  if (download.getAttribute('aria-busy') === 'true') return;
+  download.setAttribute('aria-busy', 'true');
+  const label = download.textContent;
+  download.textContent = 'Checking Android…';
+  try {
+    const version = await androidVersion();
+    if (deviceType() !== 'android') return showWarning(deviceType());
+    if (!version) return showWarning('hidden');
+    if (version < 17) return showWarning('older');
+    window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk');
+  } finally {
+    download.textContent = label;
+    download.removeAttribute('aria-busy');
   }
-  showWarning();
-});
-document.getElementById('continue-android').addEventListener('click', () => {
-  if (!desktop.open) return;
-  desktop.close();
-  startDownload(true);
 });
 download.disabled = false;
 const zoom = document.querySelector('dialog[aria-label="Enlarged screenshot"]');
