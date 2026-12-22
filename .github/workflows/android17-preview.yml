@@ -28,7 +28,16 @@ jobs:
           echo "$image"
           sdkmanager "emulator" "$image" > sdk.log || { tail -c 500 sdk.log; exit 1; }
           grep -i 'not accepted' sdk.log && exit 1 || true
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | avdmanager create avd --name ready --package "$image" --device pixel_tablet
+          if [[ ! -f "$ANDROID_AVD_HOME/ready.ini" ]]; then
+            ini=$(find "$HOME" "$RUNNER_TEMP" -type f -name ready.ini -print -quit)
+            test -n "$ini"
+            export ANDROID_AVD_HOME="$(dirname "$ini")"
+          fi
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -x ready
       - name: Install, check permission and test Bluetooth settings round trip
         run: |
           "$ANDROID_HOME/emulator/emulator" -avd ready -no-window -gpu swiftshader -no-audio -no-boot-anim -no-snapshot -no-metrics -accel on -cores 2 -memory 3072 > emulator.log 2>&1 &
@@ -44,6 +53,7 @@ jobs:
           test "$(adb shell getprop ro.build.version.sdk)" = 37
           adb shell getprop ro.build.version.release
           adb shell wm dismiss-keyguard
+          adb shell settings put system screen_off_timeout 600000
           adb install ready.apk
           adb shell dumpsys package local.shadow.goreconnect.readycheck | grep 'versionName=0.6-preview'
           adb shell am start -W -n local.shadow.goreconnect.readycheck/local.shadow.goreconnect.MainActivity
@@ -67,6 +77,7 @@ jobs:
                           shell("input","tap",str((x+r)//2),str((y+b)//2))
                       return nodes
               print(shell("dumpsys","window","displays").split("mCurrentFocus=")[-1][:130])
+              print([(n["package"],n["text"][:60]) for n in nodes if n["text"]][:15])
               raise RuntimeError((labels,package))
           wait("check my keyboard",package=app,tap=True)
           wait("permission_allow_button","allow",tap=True)
