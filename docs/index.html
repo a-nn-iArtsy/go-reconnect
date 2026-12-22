@@ -75,6 +75,17 @@ dialog::backdrop{background:#000c}
 dialog img{max-width:87vw;max-height:78dvh;display:block;object-fit:contain}
 dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;padding:7px 14px}
 .shots a{cursor:zoom-in}
+#keyboard-check{position:fixed;width:min(92%,460px);padding:clamp(18px,4vw,28px);border-color:#38706d;overflow-wrap:anywhere}
+#keyboard-check .eyebrow{color:#81fff0;font-size:12px;font-weight:700;letter-spacing:.1em;padding-right:30px}
+#keyboard-check h2{margin:14px 0}
+#keyboard-check ol{padding-left:1.4em;color:#d0ddef}
+#keyboard-check li+li{margin-top:10px}
+#keyboard-check li::marker{color:#81fff0;font-weight:750}
+#keyboard-check strong{color:#fff}
+#cancel-check{position:absolute;top:6px;right:6px;width:44px;font-size:26px;line-height:1}
+#get-apk{margin-top:16px;min-height:48px;width:100%;border-radius:10px;color:#001a1b;font-weight:700}
+#checksum code{display:block;margin-top:10px;overflow-wrap:anywhere;user-select:all}
+#install,#keyboard{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -234,27 +245,29 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </figure>
 <section class="walkthrough" id="start">
 <h2>Set up GO Reconnect</h2>
-<p>Use the <strong>Android 17 phone or tablet</strong> paired with your Bluetooth keyboard. No computer needed. This is an independent workaround. Version 0.5 still needs testing with a physical keyboard.</p>
-<div class="step">
-<h3>Connect your keyboard</h3>
-<p>Press Shift to wake it. On a Galaxy, open <strong>Settings → Connections → Bluetooth</strong>. Tap the keyboard’s name. Once it says <strong>Connected</strong>, check that you can type in a note.</p>
-</div>
+<p>For Bluetooth keyboards paired with an <strong>Android 17 phone or tablet</strong>. This independent workaround still needs a physical wake test on 0.5.</p>
 <div class="step" id="install">
-<h3>Install the app</h3>
-<p><strong>Already using 0.5?</strong> Skip this step. No app update is needed.</p>
-<p id="install-note">Download on the <strong>Android 17 phone or tablet</strong> paired with the keyboard. If you use Shadow PC, open this page in the tablet’s own browser.</p>
-<div class="actions"><button id="download" class="download" type="button" disabled>Download for Android · 0.5</button></div>
-<noscript><p>JavaScript is off. Enable it in your Android browser to check this device and download the app.</p></noscript>
+<h3>Get the app on Android</h3>
+<p id="install-note">Open this page on the device paired with your keyboard. The next screen walks you through connecting it.</p>
+<div class="actions"><button id="download" class="download" type="button" aria-haspopup="dialog" disabled>Download for Android · 0.5</button></div>
+<noscript><p>JavaScript is off. Open this page in your Android browser with JavaScript enabled to check your device.</p></noscript>
+<p><strong>Already using 0.5?</strong> No update needed. <a href="#keyboard">Go to keyboard setup</a>.</p>
 <div id="android-steps" hidden>
-<p>Open <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>). Tap <b>go-reconnect-0-5.apk</b>, then <strong>Install</strong> or <strong>Update</strong>. Tap <strong>Open</strong>.</p>
+<p>After downloading, open <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>). Tap <b>go-reconnect-0-5.apk</b>, then <strong>Install</strong> or <strong>Update</strong>. Tap <strong>Open</strong>.</p>
 <p>Updating from 0.3? Choose <strong>Update</strong>. If you tried <strong>0.4 Preview</strong>, stop monitoring in that separate app first.</p>
 </div>
+<details id="checksum"><summary>Check the file before installing</summary>
+<p>GO Reconnect 0.5 · <b>go-reconnect-0-5.apk</b></p>
+<p>Compare the file’s SHA-256 checksum with this value. If it differs, don’t install it.</p>
+<code>81b891fcf5481148fcefacccc48f39b92ba62477215a37fbf49da80632d508fa</code>
+</details>
 <details><summary>Android blocked installation</summary>
-<p>Check the <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5">release and checksum</a> first. If you trust this file and Android offers <strong>Settings</strong>, allow installation for just the browser or file manager you used. Return to install. Search Settings for <strong>Install unknown apps</strong> and turn that permission back off.</p>
+<p>Check the file details above before installing. If you trust this file and Android offers <strong>Settings</strong>, allow installation for just the browser or file manager you used. Return to install. Search Settings for <strong>Install unknown apps</strong> and turn that permission back off.</p>
 <p>Keep Play Protect on. If another security warning appears, stop and <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck">check the installation guidance</a>.</p></details>
 </div>
 <div class="step" id="keyboard">
 <h3>Choose your keyboard</h3>
+<p>Press Shift. In Bluetooth settings, tap the keyboard and check it says <strong>Connected</strong>. Return to GO Reconnect.</p>
 <p>Tap <strong>Choose keyboard</strong>. Allow <strong>Nearby devices</strong>. Notifications are optional.</p>
 <p>Tap your keyboard’s name. If Android asks for approval, check the name and approve it. You may skip straight to the next screen if you’ve approved it before.</p>
 <details><summary>See the start and finish screens</summary>
@@ -285,7 +298,7 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#background-and-restart">Background and restart</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck">Troubleshooting</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#build-from-source">Build from source</a>
-<a href="https://github.com/a-nn-iArtsy/go-reconnect/releases">Releases and checksums</a>
+<a href="#checksum">APK checksum</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/CHANGELOG.md">Changelog</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/commits/main/docs/">Website history</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect#license-and-credits">Source and credits</a>
@@ -295,40 +308,77 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </footer>
 </main>
 <dialog aria-label="Enlarged screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+<dialog id="keyboard-check" aria-labelledby="connect-title" aria-describedby="connect-steps">
+<form method="dialog" id="connect-form">
+<button type="button" id="cancel-check" aria-label="Cancel download">×</button>
+<p class="eyebrow">ANDROID 17 ONLY</p>
+<h2 id="connect-title">Set up your keyboard</h2>
+<p>You can install the app now. Before choosing your keyboard in the app, make sure it’s connected.</p>
+<ol id="connect-steps">
+<li>Wake the keyboard by pressing <strong>Shift</strong>.</li>
+<li>Open <strong>Settings → Bluetooth</strong>. On Samsung, open <strong>Settings → Connections → Bluetooth</strong>.</li>
+<li>Tap the keyboard’s name. Check it says <strong>Connected</strong>, then return to GO Reconnect and tap <strong>Choose keyboard</strong>.</li>
+</ol>
+<button class="download" id="get-apk" type="submit" disabled>Download on this Android device</button>
+</form>
+</dialog>
 <dialog id="platform-alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-body switch-device">
 <h2 id="alert-title">Android device required</h2>
 <p id="alert-body">No file was downloaded. Open this page on the Android 17 phone or tablet paired with your keyboard.</p>
 <p id="switch-device"><strong>Using Shadow PC on your tablet?</strong> Go to the tablet’s Home screen. Open Samsung Internet or Chrome outside Shadow and type this address.</p>
 <p class="address" dir="ltr">a-nn-iartsy.github.io/go-reconnect/</p>
-<div class="scan"><img src="setup/open-on-android.png" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Reading this on a separate screen? Scan with your Android camera to open the setup guide.</p></div>
+<div class="scan"><img src="setup/open-on-android.png?setup=keyboard" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Reading this on a separate screen? Scan with your Android camera to open the setup guide.</p></div>
 <form method="dialog"><button autofocus type="submit">Got it</button></form>
 </dialog>
 <script>
-// Never infer the OS from screen dimensions. A tablet can be showing a Windows desktop.
+// The first click only opens a dialog. A Windows signal always wins,
+// including in a remote session with an Android-sized viewport.
 const download = document.getElementById('download');
 const warning = document.getElementById('platform-alert');
-const hints = navigator.userAgentData && navigator.userAgentData.platform;
-const platform = hints || navigator.platform || '';
-const ua = navigator.userAgent || '';
-const windows = /^Win/i.test(platform) || /Windows/i.test(ua);
-const android = !windows && (hints ? hints === 'Android' : /\bAndroid\b/i.test(ua));
+const check = document.getElementById('keyboard-check');
+const getApk = document.getElementById('get-apk');
 const note = document.getElementById('install-note');
-if (android) {
+function deviceType() {
+  const hints = navigator.userAgentData && navigator.userAgentData.platform;
+  const platform = navigator.platform || '';
+  const ua = navigator.userAgent || '';
+  if (/^Win/i.test(hints || '') || /^Win/i.test(platform) || /Windows/i.test(ua)) return 'windows';
+  if (hints) return hints === 'Android' ? 'android' : 'unknown';
+  return /\bAndroid\b/i.test(ua) ? 'android' : 'unknown';
+}
+function showWarning() {
+  const win = deviceType() === 'windows';
+  document.getElementById('alert-title').textContent = win
+    ? 'Windows can’t install this app' : 'Open this page on Android';
+  document.getElementById('alert-body').textContent = win
+    ? 'No download started. If Windows asks which app should open an APK, press Esc. You need the browser on your Android 17 phone or tablet.'
+    : 'No download started. This browser didn’t identify as Android. On Android 17, turn off Desktop site in your browser menu, reload and try again.';
+  if (typeof warning.showModal === 'function') warning.showModal();
+  else window.alert(warning.textContent);
+}
+if (deviceType() === 'android') {
   document.getElementById('android-steps').hidden = false;
-  note.textContent = 'Requires Android 17. Check Settings → About phone or About tablet if you’re unsure.';
-} else if (windows) {
-  note.textContent = 'You’re in Windows. GO Reconnect installs on Android 17. Select Download to see how to open this page on your tablet or phone.';
-  document.getElementById('alert-title').textContent = 'Windows can’t install this app';
-  document.getElementById('alert-body').textContent = 'Download stopped. If Windows asks which app should open an APK, press Esc. None of those apps can install it.';
-} else {
-  document.getElementById('alert-body').textContent = 'Download stopped. This browser didn’t identify as Android. On an Android 17 phone or tablet, turn off Desktop site in your browser menu, reload and try again.';
+} else if (deviceType() === 'windows') {
+  note.textContent = 'You’re in Windows. Select the button to see how to continue on your Android phone or tablet.';
 }
 download.addEventListener('click', () => {
-  if (!android) {
-    if (typeof warning.showModal === 'function') warning.showModal();
-    else window.alert(warning.innerText || warning.textContent);
+  if (deviceType() !== 'android') return showWarning();
+  if (typeof check.showModal !== 'function') {
+    window.alert('Open this page in an up-to-date Android browser to continue. No download started.');
     return;
   }
+  getApk.disabled = false;
+  check.showModal();
+  check.scrollTop = 0;
+});
+document.getElementById('cancel-check').addEventListener('click', () => check.close());
+check.addEventListener('close', () => { getApk.disabled = true; });
+document.getElementById('connect-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!check.open || getApk.disabled) return;
+  getApk.disabled = true;
+  check.close();
+  if (deviceType() !== 'android') return showWarning();
   window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk');
 });
 download.disabled = false;

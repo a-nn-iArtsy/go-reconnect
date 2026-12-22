@@ -1,6 +1,12 @@
 # Changelog
 
-[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?setup=keyboard#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
+## Website update | Keyboard check before download
+
+The first click opens a dialog. Windows users get instructions for switching to Android. On Android, the download dialog shows how to connect the keyboard. You can install first and connect during setup. The site checks the platform again before requesting the APK. The guide now shows the checksum directly.
+
+The app remains at 0.5. [Website history](https://github.com/a-nn-iArtsy/go-reconnect/commits/main/docs/)
 
 ## Website update | 2026-12-21
 

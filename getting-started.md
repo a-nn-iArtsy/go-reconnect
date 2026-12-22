@@ -8,11 +8,13 @@ Use this if your paired keyboard stops typing after sleep and you keep having to
 
 **Already using 0.5?** Skip installation and go to [keyboard setup](#set-up-your-keyboard).
 
-1. Wake the keyboard. In **Settings → Bluetooth** (on Galaxy, **Settings → Connections → Bluetooth**), tap its name if needed. Check for **Connected**. Open a note and confirm you can type before you start.
-2. If you tried **GO Reconnect 0.4 Preview**, open it and tap **Stop monitoring** if shown. It’s a separate app. If updating from a published 0.3 build, choose **Update**.
-3. In the [setup guide](https://a-nn-iartsy.github.io/go-reconnect/#install) on Android, tap **Download for Android · 0.5**. Open **Downloads** (on Galaxy, **My Files → Downloads**) and tap `go-reconnect-0-5.apk`. Choose **Install** or **Update**, then **Open**. If Android blocks it, [check the installation instructions below](#if-you-get-stuck).
+1. On your Android 17 phone or tablet, open the [setup page](https://a-nn-iartsy.github.io/go-reconnect/?setup=keyboard#install) and tap **Download for Android · 0.5**. The first tap shows the keyboard instructions.
+2. Tap **Download on this Android device**. You can connect your keyboard after installation.
+3. Open **Downloads** (on Galaxy, **My Files → Downloads**) and tap `go-reconnect-0-5.apk`. Choose **Install** or **Update**, then **Open**. If you tried **0.4 Preview**, stop monitoring in that separate app. [Help with installation](#if-you-get-stuck).
 
 ## Set up your keyboard
+
+Press Shift. Open **Settings → Bluetooth** (on Galaxy, **Settings → Connections → Bluetooth**). Tap the keyboard’s name and check for **Connected**. Return to GO Reconnect.
 
 1. Tap **Choose keyboard**. Allow **Nearby devices** so Android can show the paired keyboard. Notifications are optional. They give you a shortcut back to the app.
 2. Tap your keyboard’s name. If Android asks for approval, check the name and approve only your keyboard. Android may skip prompts you’ve already accepted.
@@ -32,7 +34,7 @@ The website starts a download only when the browser reports Android. In Windows 
 
 **Install blocked**
 
-Only install a download you trust. Check the [release and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5). If Android offers **Settings** for the browser or file manager that opened the file, you can allow **Install unknown apps → Allow from this source** for just that app. Return to install, then search Settings for **Install unknown apps** and turn that permission back off. Keep Play Protect on. If Samsung Auto Blocker, administrator policy, or developer verification prevents installation, stop and check [Samsung’s guidance](https://www.samsung.com/us/support/troubleshoot/TSG10001914/) or [Android Help](https://support.google.com/android/answer/17588095?hl=en). Don’t bypass a safety warning.
+Only install a download you trust. Check the [file name and checksum](https://a-nn-iartsy.github.io/go-reconnect/?setup=keyboard#checksum). If Android offers **Settings** for the browser or file manager that opened the file, you can allow **Install unknown apps → Allow from this source** for just that app. Return to install, then search Settings for **Install unknown apps** and turn that permission back off. Keep Play Protect on. If Samsung Auto Blocker, administrator policy, or developer verification prevents installation, stop and check [Samsung’s guidance](https://www.samsung.com/us/support/troubleshoot/TSG10001914/) or [Android Help](https://support.google.com/android/answer/17588095?hl=en). Don’t bypass a safety warning.
 
 **Nearby devices denied**
 
