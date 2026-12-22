@@ -107,13 +107,46 @@ public class SetupTest {
   confirm("JLab GO Keys");noStart();
  }
  @Test public void offline() throws Exception {
-  configure(false);launch();
+  configure(false);
+  shadowOf(adapter).setBondedDevices(java.util.Collections.emptySet());launch();
   see("No keyboard found");shot("candidate-missing");noStart();
   tap("Bluetooth settings");assertEquals("android.settings.BLUETOOTH_SETTINGS",shadowOf(a).getNextStartedActivity().getAction());
-  a.onPause();shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,true);a.onResume();
+  a.onPause();shadowOf(adapter).setBondedDevices(java.util.Collections.singleton(first));
+  shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,true);a.onResume();
   confirm("JLab GO Keys");noStart();
   dialog().getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
   shadowOf(Looper.getMainLooper()).idle();noStart();
+ }
+ @Test public void pairedAndOffline() throws Exception {
+  configure(false);launch();
+  assertEquals("Connect",dialog().getButton(AlertDialog.BUTTON_POSITIVE).getText().toString());
+  dialogShot("candidate-offline");
+  assertEquals(0,shadowOf(first).getConnectCount());
+  approve();
+  assertEquals(0,shadowOf(first).getConnectCount());noStart();
+  android.companion.CompanionDeviceManager cdm=a.getSystemService(android.companion.CompanionDeviceManager.class);
+  shadowOf(cdm).addAssociation(addr);
+  a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(android.companion.CompanionDeviceManager.EXTRA_ASSOCIATION,cdm.getMyAssociations().get(0)));
+  assertEquals(1,shadowOf(first).getConnectCount());noStart();
+  shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,true);
+  shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+  assertEquals(addr,Target.savedAddress(a));
+  assertEquals(Monitor.START,shadowOf(app).getNextStartedService().getAction());
+  assertEquals(1,shadowOf(first).getConnectCount());
+ }
+ @Test public void pairedTimeout() {
+  configure(false);launch();
+  shadowOf(a.getSystemService(android.companion.CompanionDeviceManager.class)).addAssociation(addr);
+  approve();assertEquals(1,shadowOf(first).getConnectCount());
+  shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(14));
+  assertEquals(1,shadowOf(first).getConnectCount());noStart();see("No response");
+ }
+ @Test public void wrongOfflineApproval() {
+  configure(false);launch();approve();
+  android.companion.CompanionDeviceManager cdm=a.getSystemService(android.companion.CompanionDeviceManager.class);
+  shadowOf(cdm).addAssociation("02:00:00:00:88:99");
+  a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(android.companion.CompanionDeviceManager.EXTRA_ASSOCIATION,cdm.getMyAssociations().get(0)));
+  noStart();assertEquals(0,shadowOf(first).getConnectCount());
  }
  @Test public void lostConnection() {
   configure(true);launch();confirm("JLab GO Keys");
