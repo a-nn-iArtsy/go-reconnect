@@ -75,8 +75,10 @@ public final class Monitor extends Service implements InputManager.InputDeviceLi
             lastNotice = null;
             if (!running) {
                 target = Target.selected(this);
-                if (target == null || !Target.associated(this, target.device)) {
-                    finishMonitoring("Connect your keyboard and choose it again.");
+                // Only gate a new session. A restarted monitor must survive normal sleep.
+                if (target == null || !Target.associated(this, target.device)
+                        || (intent != null && START.equals(intent.getAction()) && !target.readyToStart(this))) {
+                    finishMonitoring("Check your keyboard connection and try again.");
                     return START_NOT_STICKY;
                 }
                 IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_ACL_CONNECTED);

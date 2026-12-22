@@ -68,6 +68,16 @@ final class Target {
         return Keyboard.eligible(kind, name, true, inputs(context, name).binding(false) != null);
     }
 
+    // A live Bluetooth link alone is insufficient. Require an unambiguous,
+    // enabled external typing device too. Neither signal proves a key was pressed.
+    static String readyDescriptor(Context context, BluetoothDevice device) {
+        if (device.getBondState() != BluetoothDevice.BOND_BONDED || !connected(device)
+                || kind(device) == Keyboard.Kind.OTHER || route(device) == Keyboard.Route.UNRESOLVED) {
+            return null;
+        }
+        return inputs(context, device.getName()).binding(conflictingPeer(context, device));
+    }
+
     static boolean connected(BluetoothDevice device) {
         int type = device.getType();
         return (type != BluetoothDevice.DEVICE_TYPE_CLASSIC
@@ -89,12 +99,15 @@ final class Target {
                 ? BluetoothDevice.TRANSPORT_LE : BluetoothDevice.TRANSPORT_BREDR);
     }
 
-    static String label(BluetoothDevice device) {
+    static String displayName(BluetoothDevice device) {
         String name = device.getName();
         if (name == null || name.trim().isEmpty()) name = "Keyboard";
+        return name.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
+    }
+
+    static String label(BluetoothDevice device) {
         String address = device.getAddress();
-        return name.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim() + " · "
-                + address.substring(address.length() - 5);
+        return displayName(device) + " · " + address.substring(address.length() - 5);
     }
 
     private static Keyboard.Inputs inputs(Context context, String name) {
@@ -133,18 +146,20 @@ final class Target {
     static boolean select(Context context, String address, String approved) {
         BluetoothDevice device = bonded(context, address);
         if (device == null || !Keyboard.authorized(address, device.getAddress(), approved)
-                || !associated(context, device) || !candidate(context, device)) return false;
+                || !associated(context, device)) return false;
+        String descriptor = readyDescriptor(context, device);
+        if (descriptor == null) return false;
         Keyboard.Route route = route(device);
         if (!connected(device) || route == Keyboard.Route.UNRESOLVED) return false;
         SharedPreferences prefs = context.getSharedPreferences("keyboard", 0);
-        String descriptor = connected(device)
-                ? inputs(context, device.getName()).binding(conflictingPeer(context, device)) : null;
-        if (descriptor == null && address.equals(savedAddress(context))) {
-            descriptor = prefs.getString("descriptor", null);
-        }
         prefs.edit().putString("selected", address).putString("descriptor", descriptor)
                 .putString("route", route.name()).apply();
         return true;
+    }
+
+    boolean readyToStart(Context context) {
+        return descriptor != null && descriptor.equals(readyDescriptor(context, device))
+                && route == route(device);
     }
 
     static Target selected(Context context) {

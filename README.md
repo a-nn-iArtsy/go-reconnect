@@ -2,6 +2,8 @@
 
 # GO Reconnect
 
+**This branch contains the [0.6 setup preview](PREVIEW.md).** It builds as **GO Ready Test**, a separate app for testing the connection check. The instructions and public download below are for 0.5.
+
 **[Download GO Reconnect 0.5 for Android 17 or newer](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=5#install)**
 
 A small Android 17 app that helps a paired Bluetooth keyboard reconnect after sleep.

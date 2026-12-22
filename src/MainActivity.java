@@ -2,7 +2,6 @@ package local.shadow.goreconnect;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothManager;
@@ -21,7 +20,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -32,10 +30,16 @@ public final class MainActivity extends Activity {
     private final Handler timer = new Handler(Looper.getMainLooper());
     private TextView status;
     private TextView heading, hint;
-    private Button enable, settings, stop;
+    private Button enable, settings, stop, notices;
+    private LinearLayout actions;
+    private KeyboardIcon icon;
+    private final ArrayList<String> displayed = new ArrayList<>();
+    private boolean starting;
+    private static final String READY_HINT =
+            "Want to double-check? Type “hello” in a blank note with this keyboard.";
     private boolean permissionsBlocked;
     private String problem;
-    private static final String NEARBY = "Open App info, tap Permissions, then allow Nearby devices. Return here to choose your keyboard.";
+    private static final String NEARBY = "In App info, tap Permissions and allow Nearby devices. Then return here.";
     private Button retry;
     private boolean waiting;
     private String pendingAddress;
@@ -70,16 +74,22 @@ public final class MainActivity extends Activity {
         content.setGravity(Gravity.CENTER);
         content.setPadding(dp(26), dp(36), dp(26), dp(36));
         page.addView(content);
-        text(content, "GO Reconnect  /  0.5", 15, 0xff68ffda).setLetterSpacing(0.08f);
+        text(content, "GO RECONNECT   /   0.6 PREVIEW", 15, 0xff68ffda).setLetterSpacing(0.08f);
+        icon = new KeyboardIcon(this);
+        content.addView(icon, dp(98), dp(78));
         heading = text(content, "", 28, 0xffffffff);
         heading.setTypeface(Typeface.DEFAULT_BOLD);
         heading.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         status = text(content, "", 18, 0xffd9e2fc);
-        enable = button(content, "Choose keyboard", 0xff68ffda, 0xff001e19);
+        enable = button(content, "Check my keyboard", 0xff68ffda, 0xff001e19);
         enable.setOnClickListener(v -> {
             if (permissionsBlocked) openSettings(true);
-            else if (!Monitor.running && !waiting) begin();
+            else requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT}, 1);
         });
+        actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.VERTICAL);
+        actions.setGravity(Gravity.CENTER);
+        content.addView(actions);
         hint = text(content, "", 16, 0xffb7c7df);
         retry = button(content, "Reconnect now", 0xff212d44, 0xffffffff);
         retry.setOnClickListener(v -> {
@@ -87,10 +97,12 @@ public final class MainActivity extends Activity {
         });
         settings = button(content, "Bluetooth settings", 0xff212d44, 0xffffffff);
         settings.setOnClickListener(v -> openSettings(false));
+        notices = button(content, "Allow notifications", 0xff212d44, 0xffffffff);
+        notices.setOnClickListener(v -> requestPermissions(
+                new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2));
         stop = button(content, "Stop monitoring", 0xff172233, 0xffd9e2fc);
         stop.setOnClickListener(v -> stopService(new Intent(this, Monitor.class)));
         text(content, "Your typing stays private. This app never reads keystrokes.", 14, 0xff9cb3cc);
-        render();
         setContentView(page);
     }
 
@@ -148,7 +160,13 @@ public final class MainActivity extends Activity {
         super.onPause();
     }
 
+    @Override protected void onDestroy() {
+        timer.removeCallbacksAndMessages(null);
+        super.onDestroy();
+    }
+
     private void openSettings(boolean appInfo) {
+        problem = null;
         try {
             startActivity(appInfo ? new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     android.net.Uri.fromParts("package", getPackageName(), null))
@@ -169,28 +187,97 @@ public final class MainActivity extends Activity {
 
     private void render() {
         boolean active = Monitor.running;
-        if (active || (permissionsBlocked && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
-                == PackageManager.PERMISSION_GRANTED)) {
-            permissionsBlocked = false;
+        boolean allowed = checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
+                == PackageManager.PERMISSION_GRANTED;
+        if (allowed) permissionsBlocked = false;
+        if (active) {
+            starting = false;
             problem = null;
         }
-        String detail = problem;
-        if (detail == null && !Monitor.message.equals("Monitoring is off")
-                && !Monitor.message.equals("Monitoring stopped")) detail = Monitor.message;
-        update(heading, active ? "Monitoring is on" : waiting ? "Approve your keyboard"
-                : permissionsBlocked ? "Allow Nearby devices"
-                : detail != null ? "Setup paused" : "Connect your keyboard");
-        update(status, active ? Monitor.message : detail != null ? detail
-                : "In Bluetooth settings, check that your keyboard says Connected. Then choose it here.");
-        update(enable, permissionsBlocked ? "Open App info" : "Choose keyboard");
-        enable.setVisibility(active || waiting ? View.GONE : View.VISIBLE);
-        settings.setVisibility(waiting || permissionsBlocked ? View.GONE : View.VISIBLE);
+        boolean setup = !active && !waiting && !starting;
+        icon.setVisibility(setup ? View.VISIBLE : View.GONE);
+        if (!allowed) icon.setReady(false);
+        enable.setVisibility(setup && !allowed ? View.VISIBLE : View.GONE);
+        settings.setVisibility(active || (setup && allowed) ? View.VISIBLE : View.GONE);
         retry.setVisibility(active ? View.VISIBLE : View.GONE);
         stop.setVisibility(active ? View.VISIBLE : View.GONE);
-        update(hint, active ? "You can leave the app. After sleep, press Shift once, wait a moment, then type. If that fails, tap Reconnect now."
-                : waiting ? "Check the name before you approve. Cancel to choose again."
-                : permissionsBlocked ? "Nearby devices lets the app find your paired keyboard."
-                : "Allow Nearby devices when asked. Notifications are optional. Choose your keyboard and approve it if Android asks.");
+        notices.setVisibility(active && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED ? View.VISIBLE : View.GONE);
+        if (!setup || !allowed) clearActions();
+        if (!allowed && !waiting) problem = null;
+        if (active) {
+            update(heading, "Monitoring is on");
+            update(status, Monitor.message);
+            update(hint, "After sleep, press Shift, wait a moment and type. If needed, tap Reconnect now.");
+        } else if (waiting || starting) {
+            update(heading, starting ? "Starting monitoring" : "Approve your keyboard");
+            update(status, starting ? "Checking the connection…" : problem);
+            update(hint, starting ? "" : "Check the keyboard name before you approve.");
+        } else if (!allowed) {
+            update(heading, permissionsBlocked ? "Allow Nearby devices" : "Check your keyboard");
+            update(status, permissionsBlocked ? NEARBY :
+                    "Allow Nearby devices to check which Bluetooth keyboard is connected.");
+            update(enable, permissionsBlocked ? "Open App info" : "Check my keyboard");
+            update(hint, "You’ll choose when monitoring starts.");
+        } else {
+            showKeyboards();
+        }
+    }
+
+    private void clearActions() {
+        icon.setReady(false);
+        if (actions.getChildCount() != 0) actions.removeAllViews();
+        displayed.clear();
+    }
+
+    private void showKeyboards() {
+        try {
+            BluetoothAdapter adapter = getSystemService(BluetoothManager.class).getAdapter();
+            ArrayList<BluetoothDevice> ready = new ArrayList<>();
+            boolean enabled = adapter != null && adapter.isEnabled();
+            boolean linked = false;
+            if (enabled) {
+                for (BluetoothDevice d : adapter.getBondedDevices()) {
+                    if (!Target.connected(d)) continue;
+                    if (Target.readyDescriptor(this, d) != null) ready.add(d);
+                    else if (Target.candidate(this, d)) linked = true;
+                }
+            }
+            if (ready.isEmpty()) {
+                clearActions();
+                update(heading, !enabled ? "Turn on Bluetooth" :
+                        linked ? "Check your keyboard" : "Connect your keyboard");
+                update(status, !enabled ? "Open Bluetooth settings and turn Bluetooth on." :
+                        linked ? "Bluetooth is connected, but Android hasn’t reported a unique matching keyboard. "
+                                + "Press Shift. If two keyboards have the same name, switch one off." :
+                        "In Bluetooth settings, tap your keyboard so it says Connected. "
+                                + "If you unpaired it, pair it again first.");
+                update(hint, enabled ? "Try typing hello in a note. Return here for an automatic check." :
+                        "Return here after connecting your keyboard.");
+                return;
+            }
+            ready.sort((a, b) -> a.getAddress().compareTo(b.getAddress()));
+            boolean single = ready.size() == 1;
+            update(heading, single ? "Keyboard connected" : "Which keyboard?");
+            update(status, single ? Target.displayName(ready.get(0)) : "Only the keyboard you select will be monitored.");
+            update(hint, problem == null ? (single ? READY_HINT : "Other devices can stay connected.") : problem);
+            ArrayList<String> next = new ArrayList<>();
+            for (BluetoothDevice d : ready) next.add(d.getAddress() + Target.label(d));
+            if (displayed.equals(next)) return;
+            clearActions();
+            icon.setReady(true);
+            for (BluetoothDevice d : ready) {
+                Button action = button(actions, single ? "Start monitoring" : "Monitor " + Target.label(d),
+                        0xff68ffda, 0xff001e19);
+                action.setOnClickListener(v -> authorize(d));
+            }
+            displayed.addAll(next);
+        } catch (RuntimeException failure) {
+            clearActions();
+            update(heading, "Can’t check Bluetooth");
+            update(status, "Check Bluetooth and Nearby devices access.");
+            update(hint, "Return here to check again.");
+        }
     }
 
     private void report(String value) {
@@ -201,81 +288,20 @@ public final class MainActivity extends Activity {
         render();
     }
 
-    private void begin() {
-        if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT}, 1);
-        } else if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED && !getPreferences(0).getBoolean("asked", false)) {
-            getPreferences(0).edit().putBoolean("asked", true).apply();
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
-        } else {
-            chooseKeyboard();
-        }
-    }
-
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
         super.onRequestPermissionsResult(code, names, results);
-        if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
-                != PackageManager.PERMISSION_GRANTED) {
-            permissionsBlocked = true;
-            report(NEARBY);
-            return;
+        if (code == 1) {
+            permissionsBlocked = checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
+                    != PackageManager.PERMISSION_GRANTED;
         }
-        begin();
-    }
-
-    private void chooseKeyboard() {
-        try {
-            BluetoothAdapter adapter = getSystemService(BluetoothManager.class).getAdapter();
-            if (adapter == null || !adapter.isEnabled()) {
-                report("Turn on Bluetooth in settings. Connect your keyboard, then come back and tap Choose keyboard.");
-                return;
-            }
-            ArrayList<BluetoothDevice> choices = new ArrayList<>();
-            for (BluetoothDevice device : adapter.getBondedDevices()) {
-                if (Target.connected(device) && Target.route(device) != Keyboard.Route.UNRESOLVED
-                        && Target.candidate(this, device)) choices.add(device);
-            }
-            if (choices.isEmpty()) {
-                report("No connected keyboard found. Press Shift, connect it in Bluetooth settings, "
-                        + "then tap Choose keyboard again. Some models may not appear.");
-                return;
-            }
-            String saved = Target.savedAddress(this);
-            String[] labels = new String[choices.size()];
-            for (int i = 0; i < choices.size(); i++) {
-                BluetoothDevice option = choices.get(i);
-                labels[i] = Target.label(option) + "\nConnected"
-                        + (option.getAddress().equals(saved) ? " · Last selected" : "");
-            }
-            // Default dialog rows can truncate the address and transport on small screens.
-            ArrayAdapter<String> rows = new ArrayAdapter<String>(
-                    this, android.R.layout.simple_list_item_1, labels) {
-                @Override public View getView(int position, View recycled, ViewGroup parent) {
-                    TextView row = (TextView) super.getView(position, recycled, parent);
-                    row.setSingleLine(false);
-                    row.setEllipsize(null);
-                    row.setPadding(dp(22), dp(12), dp(22), dp(12));
-                    row.setLayoutParams(new android.widget.AbsListView.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-                    return row;
-                }
-            };
-            new AlertDialog.Builder(this).setTitle("Choose keyboard")
-                .setAdapter(rows, (dialog, i) -> authorize(choices.get(i)))
-                .setNeutralButton("Bluetooth settings", (dialog, i) -> openSettings(false))
-                .setNegativeButton("Cancel", null).show();
-        } catch (RuntimeException failure) {
-            report("Bluetooth unavailable. Check Nearby devices permission and try again.");
-        }
+        render();
     }
 
     private void authorize(BluetoothDevice device) {
         try {
-            if (Monitor.running || waiting) return;
-            if (!Target.connected(device) || Target.route(device) == Keyboard.Route.UNRESOLVED) {
-                report("Connect your keyboard in Bluetooth settings, then tap Choose keyboard again.");
+            if (Monitor.running || waiting || starting) return;
+            if (Target.readyDescriptor(this, device) == null) {
+                report("The keyboard disconnected. Check Bluetooth settings.");
                 return;
             }
             pendingAddress = device.getAddress();
@@ -288,12 +314,12 @@ public final class MainActivity extends Activity {
             AssociationRequest request = new AssociationRequest.Builder().setSingleDevice(true)
                 .addDeviceFilter(filter).build();
             waiting = true;
-            problem = "Confirm " + Target.label(device) + " in the Android prompt.";
+            problem = "Confirm " + Target.displayName(device) + " in the Android prompt.";
             render();
             Object attempt = pendingAttempt = new Object();
             timer.postDelayed(() -> {
                 if (!isDestroyed() && !dialogLaunched && attempt == pendingAttempt) {
-                    report("No prompt appeared. Check Bluetooth and Location, then tap Choose keyboard.");
+                    report("No prompt appeared. Check Bluetooth and Location, then try again.");
                 }
             }, 45000);
             getSystemService(CompanionDeviceManager.class).associate(request, getMainExecutor(),
@@ -304,7 +330,7 @@ public final class MainActivity extends Activity {
                             startIntentSenderForResult(dialog, 3, null, 0, 0, 0);
                             dialogLaunched = true;
                         } catch (IntentSender.SendIntentException e) {
-                            report("Android could not show the prompt. Tap Choose keyboard to retry.");
+                            report("Android could not show the prompt. Try again.");
                         }
                     }
 
@@ -314,7 +340,7 @@ public final class MainActivity extends Activity {
 
                     @Override public void onFailure(CharSequence reason) {
                         if (!isDestroyed() && !isFinishing() && attempt == pendingAttempt) {
-                            report("Wake your keyboard and tap Choose keyboard again.");
+                            report("Press Shift to wake your keyboard, then try again.");
                         }
                     }
                 });
@@ -325,9 +351,9 @@ public final class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request != 3) return;
+        if (request != 3 || !waiting) return;
         if (result != RESULT_OK || data == null) {
-            report("Setup canceled. Tap Choose keyboard to try again.");
+            report("Setup canceled. You can try again when you’re ready.");
             return;
         }
         AssociationInfo info = data.getParcelableExtra(CompanionDeviceManager.EXTRA_ASSOCIATION,
@@ -340,13 +366,20 @@ public final class MainActivity extends Activity {
             if (!Monitor.running && pendingAddress != null
                     && Target.select(this, pendingAddress, approved)) {
                 Monitor.message = "Monitoring is off";
+                starting = true;
                 report(null);
                 start(Monitor.START);
+                timer.postDelayed(() -> {
+                    if (starting && !Monitor.running) {
+                        starting = false;
+                        report("Monitoring didn’t start. Check Bluetooth and try again.");
+                    }
+                }, 5000);
                 return;
             }
-            report("Keyboard approval could not be verified. Reconnect it and tap Choose keyboard.");
+            report("Keyboard approval could not be verified. Check the name and try again.");
         } catch (RuntimeException failure) {
-            report("Unable to verify Bluetooth access. Tap Choose keyboard to try again.");
+            report("Unable to verify Bluetooth access. Try again.");
         }
     }
 
@@ -354,6 +387,7 @@ public final class MainActivity extends Activity {
         try {
             startForegroundService(new Intent(this, Monitor.class).setAction(action));
         } catch (RuntimeException failure) {
+            starting = false;
             report("Android blocked monitoring. Open the app and check Nearby devices permission.");
         }
     }
