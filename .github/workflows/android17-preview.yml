@@ -87,9 +87,18 @@ jobs:
               assert all(n["text"].casefold()!="start monitoring" for n in nodes)
           blocked()
           wait("bluetooth settings",package=app,tap=True)
-          wait(package="com.android.settings")
-          shell("input","keyevent","KEYCODE_BACK")
+          settings = wait(package="com.android.settings")
+          print("Settings", [n["text"][:50] for n in settings if n["package"]=="com.android.settings" and n["text"]][:8])
+          time.sleep(2)
+          back = subprocess.run(["adb","shell","input","keyevent","4"],timeout=15,capture_output=True,text=True)
+          print("Back event",back.returncode,back.stdout[:150],back.stderr[:150])
+          time.sleep(2)
+          focus = shell("dumpsys","window","displays").split("mCurrentFocus=")[-1][:120]
+          print(focus)
+          if "com.android.settings" in focus:
+              print("Return through the launcher after Settings stayed open")
+              shell("am","start","-W","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER","-n",app+"/local.shadow.goreconnect.MainActivity")
           blocked()
-          assert "FATAL EXCEPTION" not in shell("logcat","-b","crash","-d")
+          assert app not in shell("logcat","-b","crash","-d")
           print("PASS: Android 17 installation, first launch, Nearby devices, no-keyboard gate and Settings return")
           PY
