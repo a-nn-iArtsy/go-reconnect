@@ -1,6 +1,10 @@
 # Changelog
 
-[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?setup=keyboard#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?tablet=1#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
+## Website update | Android tablet desktop mode
+
+[Chrome can report Linux on an Android tablet](https://developer.chrome.com/blog/desktop-mode). When a Linux browser also reports touch support, the site asks you to confirm that you are using Android. Windows still gets the warning without a download. Android users can install 0.5 without a keyboard checklist. The app checks for connected keyboards when you tap **Choose keyboard**.
 
 ## Website update | Keyboard check before download
 
