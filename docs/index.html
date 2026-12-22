@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>GO Reconnect 0.6.1 Preview · Bluetooth keyboards on Android 17</title>
-<meta name="description" content="Reconnect a Bluetooth keyboard after sleep on Android 17. Set up GO Reconnect 0.6.1 Preview on a phone or tablet.">
+<title>GO Reconnect 0.7 Preview · Bluetooth keyboards on Android 17</title>
+<meta name="description" content="Reconnect a Bluetooth keyboard after sleep on Android 17. Set up GO Reconnect 0.7 Preview on a phone or tablet.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;align-items:center;background:#030407;color:#f2f6ff;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
@@ -63,7 +63,7 @@ details+details{margin-top:0}
 .check-example span{color:#73f6df;font-size:15px}
 .check-example .sample{font:20px/1.5 system-ui,sans-serif;color:#fff;letter-spacing:.02em}
 .sample::after{content:"";border-right:2px solid #73f6df;margin-left:3px}
-.walkthrough .shots{display:flex;gap:12px;justify-content:center;margin:16px auto}
+.walkthrough .shots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px auto}
 .shots a{width:min(46%,215px);border-radius:12px;overflow:hidden;border:1px solid #354761;display:block}
 .shots img{vertical-align:middle;width:100%;height:auto}
 @media(max-width:400px){.step{padding-left:0}.step h3{padding-left:42px;min-height:32px}.step:before{top:21px}}
@@ -78,13 +78,14 @@ dialog img{max-width:87vw;max-height:78dvh;display:block;object-fit:contain}
 dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;padding:7px 14px}
 .shots a{cursor:zoom-in}
 #checksum code{display:block;margin-top:10px;overflow-wrap:anywhere;user-select:all}
-#install,#keyboard{scroll-margin-top:12px}
+#keyboard{scroll-margin-top:12px}
+#install{scroll-margin-top:min(47svh,calc(34vw + 135px))}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>GO Reconnect <span>· 0.6.1 Preview · Android 17+</span></h1>
+<h1>GO Reconnect <span>· 0.7 Preview · Android 17+</span></h1>
 <nav aria-label="App information">
 <a href="#start">Start here</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect#test-results">Test results</a>
@@ -240,57 +241,65 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <h2>Set up GO Reconnect</h2>
 <p>For Bluetooth keyboards on <strong>Android 17 or newer</strong>.</p>
 <div class="step" id="install">
-<h3>Get GO Reconnect 0.6.1 Preview</h3>
+<h3>Get GO Reconnect 0.7 Preview</h3>
 <p>Install on your Android phone or tablet. This preview appears as <strong>GO Ready Test</strong> and installs separately from 0.5.</p>
-<div class="actions"><button id="download" class="download" type="button" aria-haspopup="dialog" disabled>Download for Android · 0.6.1 Preview</button></div>
+<div class="actions"><button id="download" class="download" type="button" aria-haspopup="dialog" disabled>Download for Android · 0.7 Preview</button></div>
 <noscript><p>JavaScript is off. Open this page in your Android browser with JavaScript enabled to check your device.</p></noscript>
-<p>Already using GO Reconnect? Tap <strong>Stop monitoring</strong> in the older app before testing. This updates 0.6 in place. You can keep 0.5 installed.</p>
+<p>Already using GO Reconnect? In 0.6.1, tap <strong>Help &amp; options → Turn off auto-reconnect</strong>. In 0.5 or 0.6, tap <strong>Stop monitoring</strong>. This updates 0.6 and 0.6.1 in place. You can keep 0.5 installed.</p>
 <div id="android-steps" hidden>
-<p>In <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>), tap <b>go-reconnect-0-6-1-preview.apk</b>. Choose <strong>Package Installer</strong> if asked. Tap <strong>Install</strong> or <strong>Update</strong>, then <strong>Open</strong>.</p>
+<p>In <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>), tap <b>go-reconnect-0-7-preview.apk</b>. Choose <strong>Package Installer</strong> if asked. Tap <strong>Install</strong> or <strong>Update</strong>, then <strong>Open</strong>.</p>
 <p>If Settings closes the installer, reopen the same APK in Downloads. If Play Protect offers a scan, let it finish. Stop if it flags a threat.</p>
 </div>
 <details id="checksum"><summary>Check the file before installing</summary>
-<p>GO Reconnect 0.6.1 Preview · <b>go-reconnect-0-6-1-preview.apk</b></p>
+<p>GO Reconnect 0.7 Preview · <b>go-reconnect-0-7-preview.apk</b></p>
 <p>Compare the file’s SHA-256 checksum with this value. If it differs, don’t install it.</p>
-<code>8dad6b8aab941aab8dcf92ee933d4602c724ded1dc22eba10ac7e78b99daea74</code>
+<code>67437a323f2dc31362d64399280938ad74285b6b1a7bb962daefd9b36a8fa7a8</code>
 </details>
 <details><summary>Android blocked installation</summary>
 <p>Check the file details above before installing. If you trust this file and Android offers <strong>Settings</strong>, allow installation for just the browser or file manager you used. Return to install. Search Settings for <strong>Install unknown apps</strong> and turn that permission back off.</p>
 <p>Keep Play Protect on. If another security warning appears, stop and <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck">check the installation guidance</a>.</p></details>
 </div>
 <div class="step" id="keyboard">
-<h3>Check your keyboard</h3>
-<p>Open <strong>GO Ready Test</strong>. Tap <strong>Check my keyboard</strong> and allow <strong>Nearby devices</strong>. If your keyboard’s name appears with <strong>Turn on auto-reconnect</strong>, you’re ready for the next step.</p>
-<p>Otherwise, tap <strong>Bluetooth settings</strong>. If you unpaired your keyboard, pair it again. Tap its name if needed and look for <strong>Connected</strong>. Return to the app. It checks again automatically.</p>
+<h3>Set up your keyboard</h3>
+<p>Open <strong>GO Ready Test</strong>. Tap <strong>Set up auto-reconnect</strong> if shown and allow <strong>Nearby devices</strong>. With one ready keyboard, setup continues automatically after permission.</p>
+<p>If you see <strong>Use</strong>, tap your keyboard’s name. Approve the matching keyboard if Android asks. If it’s missing, tap <strong>Bluetooth settings</strong>, connect the keyboard, then return here. Pair again only if you unpaired it.</p>
 </div>
 <div class="step">
-<h3>Turn on auto-reconnect</h3>
-<p>Check the keyboard name. Tap <strong>Turn on auto-reconnect</strong>, or choose <strong>Use</strong> beside your keyboard if several are listed. Approve the matching keyboard if Android asks. Notifications are optional.</p>
+<h3>Type “hello” in the app</h3>
+<p>Once <strong>Auto-reconnect is on</strong>, type <strong>hello</strong> with your physical keyboard. Look for <strong>Typing works!</strong> The test box keeps only a temporary count of matching letters. No typing is saved or sent.</p>
 <details><summary>See the setup and typing screens</summary>
 <p>Android 17 simulation with an example keyboard. Tap an image to enlarge it.</p>
 <div class="shots">
 <a href="preview/connect.png"><img src="preview/connect.png" alt="Connect your keyboard using Bluetooth settings."></a>
-<a href="preview/ready.png"><img src="preview/ready.png" alt="Keyboard connected with the Turn on auto-reconnect button."></a>
+<a href="preview/ready.png"><img src="preview/ready.png" alt="Keyboard connected with the Use button."></a>
 <a href="preview/typing.png"><img src="preview/typing.png" alt="Type hello in the test box."></a>
 <a href="preview/success.png"><img src="preview/success.png" alt="Typing works after entering hello."></a>
 </div></details>
-<details><summary>Turn on auto-reconnect is missing</summary>
+<details><summary>My keyboard is missing</summary>
 <p>Press Shift. Check that the keyboard says <strong>Connected</strong> in Bluetooth settings. If two keyboards have similar names, switch one off and return to GO Ready Test. Some models report different names for Bluetooth and typing, so the app may be unable to match them.</p></details>
 <details><summary>I denied Nearby devices</summary>
 <p>Tap <strong>Open App info → Permissions → Nearby devices → Allow</strong>. Return to GO Ready Test.</p></details>
 </div>
 <div class="finish">
-<h3>Type “hello” in the app</h3>
-<p>When you see <strong>Auto-reconnect is on</strong>, use your physical keyboard to type <strong>hello</strong> in the box. Look for <strong>Typing works!</strong> You can leave the app now.</p>
-<p>The app checks the Bluetooth connection in the background. Only the test box checks for “hello”. No typing is saved or sent.</p>
-<p><strong>After sleep</strong>, press Shift once, wait a moment and try the box again.</p>
+<h3>Try the optional 5-minute wake test</h3>
+<p>Tap <strong>No thanks</strong> for <strong>Setup complete!</strong> Auto-reconnect is already on. You can close the app.</p>
+<p>Or tap <strong>Start 5-minute test</strong>. The screen stays on. Leave this screen open and don’t touch your keyboard. If you press a key or leave, you can reset the timer or finish setup.</p>
+<p>When time’s up, press <strong>Shift</strong> once, wait a moment and type <strong>hello</strong> again. Five minutes may be shorter than your keyboard’s sleep delay. This checks typing after a pause and can’t prove the keyboard slept.</p>
+<details><summary>See the timer and finish screens</summary>
+<div class="shots">
+<a href="preview/timer.png"><img src="preview/timer.png" alt="Five-minute countdown"></a>
+<a href="preview/reset.png"><img src="preview/reset.png" alt="Reset the timer or finish setup"></a>
+<a href="preview/wake.png"><img src="preview/wake.png" alt="Press Shift and type hello"></a>
+<a href="preview/finish.png"><img src="preview/finish.png" alt="Setup complete with help and feedback"></a>
+</div></details>
+<p>To repeat, open <strong>Help &amp; options → Test my keyboard</strong>. <a href="https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=feedback.yml">Rate the app or share public feedback</a> · <a href="https://github.com/a-nn-iArtsy/go-reconnect">Read or fork the code</a></p>
 <details><summary>It still won’t type</summary>
 <p>Tap <strong>Try reconnecting</strong> to ask Android to connect once. If the button is hidden, open <strong>Help &amp; options</strong>. Still stuck? Use <strong>Bluetooth settings</strong> to connect manually.</p></details>
 <details><summary>How do I switch it off?</summary>
 <p>Tap <strong>Help &amp; options → Turn off auto-reconnect</strong>. Your keyboard stays paired.</p></details>
 </div>
 <p><a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md">Full setup and troubleshooting</a> · <a href="https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml">Report a keyboard result</a></p>
-<p>Independent workaround. 0.6.1 Preview still needs a physical keyboard wake test.</p>
+<p>Independent workaround. 0.7 Preview still needs a physical keyboard wake test.</p>
 </section>
 <footer>
 <span>Created by <a href="https://github.com/a-nn-iArtsy">A.nn.I</a></span>
@@ -381,7 +390,7 @@ download.addEventListener('click', async () => {
     if (deviceType() !== 'android') return showWarning();
     if (!version) return showWarning('hidden');
     if (version < 17) return showWarning('older');
-    window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.6.1-preview/go-reconnect-0-6-1-preview.apk');
+    window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.7-preview/go-reconnect-0-7-preview.apk');
   } finally {
     download.textContent = label;
     download.removeAttribute('aria-busy');

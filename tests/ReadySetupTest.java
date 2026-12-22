@@ -24,6 +24,10 @@ public class ReadySetupTest {
     final String bt = Manifest.permission.BLUETOOTH_CONNECT;
     void launch() {
         app = RuntimeEnvironment.getApplication();
+        // Load the same packaged artwork Android sees. Build the APK before these tests.
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(app.getAssets(), "addAssetPath",
+                org.robolectric.util.ReflectionHelpers.ClassParameter.from(String.class,
+                    new java.io.File("build/GO-Reconnect.apk").getAbsolutePath()));
         a = Robolectric.buildActivity(MainActivity.class).setup().get();
     }
 
@@ -92,7 +96,7 @@ public class ReadySetupTest {
         shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(1100));
     }
     private void noButton() {
-        assertNull(find(a.findViewById(android.R.id.content),"Turn on auto-reconnect"));
+        assertNull(find(a.findViewById(android.R.id.content),"Use JLab GO Keys"));
         noStart();
     }
     private android.companion.CompanionDeviceManager cdm() {
@@ -100,8 +104,8 @@ public class ReadySetupTest {
     }
 
     @Test public void needsPermission() throws Exception {
-        launch(); see("Check my keyboard"); noButton();
-        tap("Check my keyboard");
+        launch(); see("Set up auto-reconnect"); noButton();
+        tap("Set up auto-reconnect");
         assertEquals(bt,shadowOf(a).getLastRequestedPermission().requestedPermissions[0]);
         a.onRequestPermissionsResult(1,new String[]{bt},new int[]{-1});
         tap("Open App info");
@@ -117,7 +121,7 @@ public class ReadySetupTest {
         a.onPause();
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,true);
         addInput(7,"GO Keys");a.onResume();
-        see("Turn on auto-reconnect");see("JLab GO Keys");noStart();shot("ready");
+        see("Use JLab GO Keys");see("JLab GO Keys");noStart();shot("ready");
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,false);
         tick(); noButton();
     }
@@ -130,7 +134,7 @@ public class ReadySetupTest {
     @Test public void approvalCannotRaceDisconnect() {
         configure(true);
         addInput(7,"GO Keys");
-        launch(); tap("Turn on auto-reconnect");
+        launch(); tap("Use JLab GO Keys");
         shadowOf(cdm()).addAssociation(addr);
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,false);
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(
@@ -143,7 +147,7 @@ public class ReadySetupTest {
         addInput(7,"GO Keys");
         launch(); shadowOf(cdm()).addAssociation(addr);
         noStart();
-        tap("Turn on auto-reconnect");
+        tap("Use JLab GO Keys");
         assertEquals(addr,Target.savedAddress(a));
         assertEquals(Monitor.START,shadowOf(app).getNextStartedService().getAction());
     }
@@ -151,7 +155,7 @@ public class ReadySetupTest {
     @Test public void wrongApproval() {
         configure(true);
         addInput(7,"GO Keys");
-        launch(); tap("Turn on auto-reconnect");
+        launch(); tap("Use JLab GO Keys");
         shadowOf(cdm()).addAssociation("02:00:00:00:11:33");
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(
                 android.companion.CompanionDeviceManager.EXTRA_ASSOCIATION,cdm().getMyAssociations().get(0)));
@@ -161,8 +165,8 @@ public class ReadySetupTest {
     @Test public void canceledApproval() {
         configure(true);
         addInput(7,"GO Keys");
-        launch(); tap("Turn on auto-reconnect");
-        a.onActivityResult(3,Activity.RESULT_CANCELED,null);noStart();see("Turn on auto-reconnect");
+        launch(); tap("Use JLab GO Keys");
+        a.onActivityResult(3,Activity.RESULT_CANCELED,null);noStart();see("Use JLab GO Keys");
     }
 
     @Test public void conflict() {
@@ -188,7 +192,7 @@ public class ReadySetupTest {
     @Test public void linkedButInputRemoved() {
         configure(true);
         addInput(7,"GO Keys");
-        launch();see("Turn on auto-reconnect");
+        launch();see("Use JLab GO Keys");
         shadowOf(app.getSystemService(android.hardware.input.InputManager.class)).removeInputDevice(7);
         tick();noButton();
     }
@@ -199,14 +203,14 @@ public class ReadySetupTest {
         launch();
         shadowOf(cdm()).addAssociation(addr);
         shadowOf(app.getSystemService(android.hardware.input.InputManager.class)).removeInputDevice(7);
-        tap("Turn on auto-reconnect");noButton();
+        tap("Use JLab GO Keys");noButton();
     }
 
     @Test public void inputLostDuringApproval() {
         configure(true);
         addInput(7,"GO Keys");
         launch();
-        tap("Turn on auto-reconnect");
+        tap("Use JLab GO Keys");
         shadowOf(cdm()).addAssociation(addr);
         shadowOf(app.getSystemService(android.hardware.input.InputManager.class)).removeInputDevice(7);
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(
@@ -217,7 +221,7 @@ public class ReadySetupTest {
     @Test public void inputAppearsWhileVisible() {
         configure(true);
         launch();noButton();
-        addInput(7,"GO Keys");tick();see("Turn on auto-reconnect");noStart();
+        addInput(7,"GO Keys");tick();see("Use JLab GO Keys");noStart();
     }
 
     @Test public void bluetoothOff() {
@@ -230,8 +234,8 @@ public class ReadySetupTest {
     @Test public void revokedAccess() {
         configure(true);
         addInput(7,"GO Keys");
-        launch();see("Turn on auto-reconnect");
-        shadowOf(app).denyPermissions(bt);tick();see("Check my keyboard");noButton();
+        launch();see("Use JLab GO Keys");
+        shadowOf(app).denyPermissions(bt);tick();see("Set up auto-reconnect");noButton();
     }
 
     @Test public void serviceChecksBeforeStarting() {
@@ -239,7 +243,7 @@ public class ReadySetupTest {
         addInput(7,"GO Keys");
         launch();
         shadowOf(cdm()).addAssociation(addr);
-        tap("Turn on auto-reconnect");
+        tap("Use JLab GO Keys");
         Target t=Target.selected(a);
         assertTrue(t.readyToStart(a));
         shadowOf(first).setConnected(BluetoothDevice.TRANSPORT_LE,false);
@@ -308,11 +312,79 @@ public class ReadySetupTest {
         Monitor.connection=Monitor.Connection.WAITING;tick();see("Try reconnecting");hidden("Bluetooth settings");
     }
 
+    @Test public void firstSetupContinuesForOneKeyboardOnly() {
+        configure(true);addInput(7,"GO Keys");
+        shadowOf(app).denyPermissions(bt);
+        launch();shadowOf(cdm()).addAssociation(addr);
+        tap("Set up auto-reconnect");
+        shadowOf(app).grantPermissions(bt);
+        a.onRequestPermissionsResult(1,new String[]{bt},new int[]{0});
+        assertEquals(Monitor.START,shadowOf(app).getNextStartedService().getAction());
+        assertNull(shadowOf(app).getNextStartedService());
+    }
+    @Test public void appHasPackagedBrandAnimation() {
+        launch();
+        android.graphics.drawable.AnimatedImageDrawable brand =
+                org.robolectric.util.ReflectionHelpers.getField(a, "animation");
+        assertNotNull("Packaged animation", brand);
+        assertEquals(0,brand.getRepeatCount());
+    }
+    @Test public void firstSetupWithMultipleDevicesDoesNotSelectOne() {
+        configure(true);addInput(7,"GO Keys");addInput(9,"Desk Keys");
+        BluetoothDevice second=keyboard("02:00:00:00:33:44","Desk Keys",true);
+        shadowOf(adapter).setBondedDevices(java.util.Set.of(first,second));
+        shadowOf(app).denyPermissions(bt);
+        launch();tap("Set up auto-reconnect");
+        shadowOf(app).grantPermissions(bt);
+        a.onRequestPermissionsResult(1,new String[]{bt},new int[]{0});
+        see("Which keyboard?");noStart();
+    }
+    @Test public void skipAndProjectLinks() throws Exception {
+        activeScreen();tap("No thanks");
+        see("Setup complete!");see("Auto-reconnect is on");shot("finish");
+        hidden("Start 5-minute test");
+        tap("Official GitHub repository");
+        assertEquals("https://github.com/a-nn-iArtsy/go-reconnect",shadowOf(a).getNextStartedActivity().getDataString());
+        tap("Send feedback on GitHub");
+        assertEquals("https://github.com/a-nn-iArtsy/go-reconnect/issues/new/choose",shadowOf(a).getNextStartedActivity().getDataString());
+        tap("Help & options");tap("Test my keyboard");see("Start 5-minute test");
+    }
+    @Test public void countFiveMinutesAndCheckTyping() throws Exception {
+        activeScreen();tap("Start 5-minute test");see("5:00");shot("timer");
+        hidden("Try reconnecting");hidden("Type “hello” here");
+        Monitor.connection=Monitor.Connection.WAITING;
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(299));
+        see("0:01");hidden("Try reconnecting");hidden("Five minutes are up");
+        tick();see("Five minutes are up");hidden("Typing works!");
+        Monitor.connection=Monitor.Connection.READY;tick();shot("wake");
+        type("hello",7);see("Typing works!");see("Official GitHub repository");
+        assertNull(shadowOf(app).getNextStartedService());
+    }
+    @Test public void interruptOnlySelectedKeyboardAndResetOrFinish() throws Exception {
+        activeScreen();addInput(8,"Desk Keys");tap("Start 5-minute test");
+        long now = SystemClock.uptimeMillis();
+        a.dispatchKeyEvent(new KeyEvent(now,now,KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_X,0,0,8,0,0,InputDevice.SOURCE_KEYBOARD));
+        tick();see("4:59");
+        type("x",7);see("Reset the timer?");shot("reset");
+        tap("Yes, reset timer");see("5:00");
+        a.onPause();a.onResume();see("Wake test interrupted");
+        tap("No, finish setup");see("Setup complete!");hidden("5:00");
+        assertTrue(Monitor.running);
+    }
+    @Test public void stopReleasesCountdownAndBluetoothOffDoesNotPass() {
+        activeScreen();tap("Start 5-minute test");
+        assertTrue(see("5:00").getKeepScreenOn());
+        Monitor.connection=Monitor.Connection.OFF;tick();
+        see("Wake test interrupted");hidden("Five minutes are up");
+        tap("No, finish setup");see("Bluetooth settings");
+        Monitor.running=false;tick();hidden("Reset the timer?");hidden("Setup complete!");
+    }
+
     @Test public void successfulAndroidApproval() {
         configure(true);
         addInput(7,"GO Keys");
         launch();
-        tap("Turn on auto-reconnect");
+        tap("Use JLab GO Keys");
         noStart();
         shadowOf(cdm()).addAssociation(addr);
         a.onActivityResult(3,Activity.RESULT_OK,new Intent().putExtra(

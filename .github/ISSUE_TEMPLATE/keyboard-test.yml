@@ -33,7 +33,7 @@ body:
     id: version
     attributes:
       label: GO Reconnect version
-      value: "0.6.1 Preview"
+      value: "0.7 Preview"
     validations:
       required: true
   - type: dropdown

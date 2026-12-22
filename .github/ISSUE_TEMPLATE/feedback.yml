@@ -1,0 +1,24 @@
+name: Rate GO Reconnect or share feedback
+description: Tell me how easy the app was to use or what could work better.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Please leave out personal information, device addresses, screenshots and anything you typed during the test.
+  - type: dropdown
+    id: rating
+    attributes:
+      label: How was your experience?
+      options:
+        - "5 stars"
+        - "4 stars"
+        - "3 stars"
+        - "2 stars"
+        - "1 star"
+        - "No rating"
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What worked or what should I change?
+      placeholder: A short comment is enough.

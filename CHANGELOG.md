@@ -1,6 +1,13 @@
 # Changelog
 
-[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?guide=61#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?guide=7#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
+## 0.7 Preview
+
+- The original animated switch and key now play in GO Ready Test.
+- One ready keyboard can proceed directly after the first setup tap and Nearby devices permission. Android may still ask you to confirm. Multiple keyboards get a choice.
+- An optional five-minute wake test offers a reset if interrupted. Skip it to finish setup immediately. Auto-reconnect stays on either way.
+- Help, feedback and the official GitHub project are available from the finish screen.
 
 ## 0.6.1 Preview
 

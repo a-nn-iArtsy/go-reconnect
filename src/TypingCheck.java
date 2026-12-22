@@ -11,6 +11,7 @@ import android.widget.TextView;
 final class TypingCheck extends TextView {
     private static final String WORD = "hello";
     private int progress;
+    Runnable onSuccess;
     private final Runnable clear = this::reset;
 
     TypingCheck(Context context) {
@@ -58,6 +59,15 @@ final class TypingCheck extends TextView {
         setText(prompt + "\n" + prefix + "＿".repeat(WORD.length() - progress));
     }
 
+    static boolean selectedKeyboard(Context context, KeyEvent event) {
+        if (!event.isFromSource(InputDevice.SOURCE_KEYBOARD)) return false;
+        InputDevice input = context.getSystemService(android.hardware.input.InputManager.class)
+                .getInputDevice(event.getDeviceId());
+        String expected = context.getSharedPreferences("keyboard", 0).getString("descriptor", "");
+        return input != null && input.isExternal() && !input.isVirtual() && input.isEnabled()
+                && !expected.isEmpty() && expected.equals(input.getDescriptor());
+    }
+
     @Override public boolean onKeyDown(int code, KeyEvent event) {
         if (!isFocused() || !isShown() || !Monitor.running
                 || Monitor.connection != Monitor.Connection.READY
@@ -66,12 +76,7 @@ final class TypingCheck extends TextView {
             return super.onKeyDown(code, event);
         }
         if (event.getRepeatCount() != 0) return true;
-        InputDevice input = getContext().getSystemService(android.hardware.input.InputManager.class)
-                .getInputDevice(event.getDeviceId());
-        String expected = getContext().getSharedPreferences("keyboard", 0).getString("descriptor", "");
-        if (input == null || !input.isExternal() || input.isVirtual() || !input.isEnabled()
-                || !event.isFromSource(InputDevice.SOURCE_KEYBOARD) || expected.isEmpty()
-                || !expected.equals(input.getDescriptor())) {
+        if (!selectedKeyboard(getContext(), event)) {
             reset();
             display("Use the selected keyboard");
             return true;
@@ -93,6 +98,7 @@ final class TypingCheck extends TextView {
         boolean done = progress == WORD.length();
         display(done ? "✓ Typing works!" : "Type “hello” here");
         postDelayed(clear, done ? 7000 : 12000);
+        if (done && onSuccess != null) onSuccess.run();
         return true;
     }
 

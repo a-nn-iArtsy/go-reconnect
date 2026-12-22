@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 PAGE = sys.argv[1] if len(sys.argv) > 1 else (Path(__file__).resolve().parents[1] / "docs/index.html").as_uri()
-APK = "https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.6.1-preview/go-reconnect-0-6-1-preview.apk"
+APK = "https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.7-preview/go-reconnect-0-7-preview.apk"
 CASES = [
     # Browser description, OS hint, version hint, user agent, expected result
     ("Windows", "Windows", "17", "Windows NT 10.0", False),
@@ -67,16 +67,18 @@ def test_case(browser, name, os, version, ua, allowed):
     button = page.locator("#download")
     warning = page.locator("#platform-alert")
     is_android = allowed or name in ("Older Android", "Explicit older", "Version withheld", "Version denied")
-    for suffix in ("#install", "?open=android&guide=61#install", "?start=5#install"):
+    for suffix in ("#install", "?open=android&guide=7#install", "?start=5#install"):
         requests.clear()
         page.goto(PAGE.split("?")[0] + suffix, timeout=40000)
         assert button.is_visible() and not requests
-        assert button.inner_text() == "Download for Android · 0.6.1 Preview"
+        assert button.inner_text() == "Download for Android · 0.7 Preview"
         assert APK.split("/")[-1] in page.locator("#android-steps").text_content()
-        assert "Type “hello” in the app" in page.locator(".finish").text_content()
+        assert "Type “hello” in the app" in page.locator(".walkthrough").text_content()
+        assert "Start 5-minute test" in page.locator(".finish").text_content()
+        assert "No thanks" in page.locator(".finish").text_content()
         assert "GO Ready Test" in page.locator("#install").text_content()
-        assert page.locator("#checksum code").text_content() == "8dad6b8aab941aab8dcf92ee933d4602c724ded1dc22eba10ac7e78b99daea74"
-        assert page.locator(".shots img").evaluate_all("imgs => imgs.length === 4 && imgs.every(i => i.naturalWidth > 0)")
+        assert page.locator("#checksum code").text_content() == "67437a323f2dc31362d64399280938ad74285b6b1a7bb962daefd9b36a8fa7a8"
+        assert page.locator(".shots img").evaluate_all("imgs => imgs.length === 8 && imgs.every(i => i.naturalWidth > 0)")
         assert not page.locator('a[href$=".apk"],a[href*="/releases"],#share-link,#copy-url').count()
         assert "Share to Android" not in page.locator("body").inner_text()
         if name == "NoJS":
