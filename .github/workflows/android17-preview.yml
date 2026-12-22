@@ -20,9 +20,9 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           sdkmanager --list > available.txt
-          image=$(awk '/system-images;android-37(\.0)?;default;x86_64 / {print $1; exit}' available.txt)
+          image=$(awk '/system-images;android-37(\.0)?;google_apis;x86_64 / {print $1; exit}' available.txt)
           if [[ -z "$image" ]]; then
-            image=$(awk '/system-images;android-37(\.0)?;google_apis;x86_64 / {print $1; exit}' available.txt)
+            image=$(awk '/system-images;android-37(\.0)?;default;x86_64 / {print $1; exit}' available.txt)
           fi
           test -n "$image" || { grep 'system-images;android-37' available.txt; exit 1; }
           echo "$image"
@@ -52,6 +52,7 @@ jobs:
           test "$(adb shell getprop sys.boot_completed)" = 1
           test "$(adb shell getprop ro.build.version.sdk)" = 37
           adb shell getprop ro.build.version.release
+          sleep 15
           adb shell wm dismiss-keyguard
           adb shell settings put system screen_off_timeout 600000
           adb install ready.apk
@@ -65,9 +66,9 @@ jobs:
           def wait(*labels, package=None, tap=False):
               for _ in range(6):
                   time.sleep(1)
-                  xml = shell("uiautomator","dump","/sdcard/ready.xml")
+                  xml = shell("uiautomator","dump","/data/local/tmp/ready.xml")
                   if "dumped" not in xml: continue
-                  nodes = [n.attrib for n in ET.fromstring(shell("cat","/sdcard/ready.xml")).iter("node")]
+                  nodes = [n.attrib for n in ET.fromstring(shell("cat","/data/local/tmp/ready.xml")).iter("node")]
                   for n in nodes:
                       if package and n["package"] != package: continue
                       if labels and n["text"].casefold() not in labels and n["resource-id"].split("/")[-1] not in labels: continue
@@ -86,6 +87,7 @@ jobs:
               nodes=wait("connect your keyboard","turn on bluetooth",package=app)
               assert all(n["text"].casefold()!="start monitoring" for n in nodes)
           blocked()
+          before = shell("pidof",app).strip()
           wait("bluetooth settings",package=app,tap=True)
           settings = wait(package="com.android.settings")
           print("Settings", [n["text"][:50] for n in settings if n["package"]=="com.android.settings" and n["text"]][:8])
@@ -99,6 +101,7 @@ jobs:
               print("Return through the launcher after Settings stayed open")
               shell("am","start","-W","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER","-n",app+"/local.shadow.goreconnect.MainActivity")
           blocked()
+          print("App PID before and after:", before, shell("pidof",app).strip())
           assert app not in shell("logcat","-b","crash","-d")
           print("PASS: Android 17 installation, first launch, Nearby devices, no-keyboard gate and Settings return")
           PY
