@@ -45,8 +45,17 @@ main{min-width:0}
 #platform-alert h2{color:#81fff0}
 #platform-alert p{margin:12px 0;color:#d0ddef}
 #platform-alert strong{color:white}
-#platform-alert .address{font-weight:650;user-select:all;color:#81fff0}
-#platform-alert button{background:#70ffeb;color:#001a1b;border-radius:10px;font-weight:700;width:100%;margin-top:20px}
+#platform-alert .url-row{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;border:1px solid #30535d;background:#0a1922}
+#platform-alert .address{flex:1;min-width:0;font-size:15px;font-weight:600;user-select:all;color:#81fff0}
+#copy-url{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;padding:0;border:1px solid #39857e;border-radius:9px;background:#113736;color:#81fff0}
+#copy-url:hover,#copy-url:focus-visible{background:#1a4d48;color:white}
+#copy-url svg{width:22px;height:22px}
+#copy-url .tooltip{position:absolute;bottom:calc(100% + 8px);right:0;display:none;white-space:nowrap;border-radius:6px;padding:5px 10px;background:#8affec;color:#062327;font-size:14px;font-weight:650;pointer-events:none}
+#copy-url:is(:hover,:focus-visible) .tooltip{display:block}
+#platform-alert #copy-status{margin:8px 0 16px;font-size:14px}
+#platform-alert #copy-status[data-state="ok"]{color:#81fff0}
+#platform-alert #copy-status[data-state="manual"]{color:#ffdb92}
+#platform-alert form button{background:#70ffeb;color:#001a1b;border-radius:10px;font-weight:700;width:100%;margin-top:20px}
 #platform-alert .scan{display:flex;gap:18px;align-items:center}
 #platform-alert img{border-radius:8px;width:136px;height:auto}
 #platform-alert .scan p{font-size:14px}
@@ -302,7 +311,17 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <h2 id="alert-title">Android device required</h2>
 <p id="alert-body">No file was downloaded. Open this page on the Android 17 phone or tablet paired with your keyboard.</p>
 <div id="handoff">
-<p class="address" dir="ltr">https://a-nn-iartsy.github.io/go-reconnect/?start=5</p>
+<div class="url-row">
+<span class="address" id="setup-url" dir="ltr">https://a-nn-iartsy.github.io/go-reconnect/?start=5#install</span>
+<button type="button" id="copy-url" aria-label="Copy URL">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+<rect x="8" y="8" width="13" height="14" rx="2.5"/>
+<path d="M5 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke-linecap="round"/>
+</svg>
+<span class="tooltip" aria-hidden="true">Copy URL</span>
+</button>
+</div>
+<p id="copy-status" role="status">Paste the link into the browser’s address bar.</p>
 <div class="scan"><img src="setup/open-on-android.png?start=5" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Scan with your Android camera to open the guide.</p></div>
 </div>
 <form method="dialog"><button autofocus type="submit">Got it</button></form>
@@ -312,6 +331,32 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 const download = document.getElementById('download');
 const warning = document.getElementById('platform-alert');
 const note = document.getElementById('install-note');
+
+const copyButton = document.getElementById('copy-url');
+const setupUrl = document.getElementById('setup-url');
+const copyStatus = document.getElementById('copy-status');
+const copyHint = copyStatus.textContent;
+let copyAttempt = 0;
+
+copyButton.addEventListener('click', async () => {
+  const attempt = ++copyAttempt;
+  // Plain text only. Never read the clipboard or write on page load.
+  try {
+    await navigator.clipboard.writeText(setupUrl.textContent);
+    if (attempt !== copyAttempt) return;
+    copyStatus.dataset.state = 'ok';
+    copyStatus.textContent = 'Copied. Paste into the address bar on your Android device.';
+  } catch {
+    if (attempt !== copyAttempt) return;
+    copyStatus.dataset.state = 'manual';
+    copyStatus.textContent = 'Copy the selected link with Ctrl+C or your device’s Copy command.';
+    const range = document.createRange();
+    range.selectNodeContents(setupUrl);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+});
 
 function deviceType() {
   const hints = navigator.userAgentData && navigator.userAgentData.platform;
@@ -343,11 +388,14 @@ async function androidVersion() {
 }
 
 function showWarning(type) {
+  copyAttempt++;
+  copyStatus.textContent = copyHint;
+  copyStatus.removeAttribute('data-state');
   let title = 'Open this page on Android';
   let message = 'Use the Android 17 or newer phone or tablet paired with your keyboard.';
   if (type === 'windows') {
     title = 'Windows can’t install this app';
-    message = 'Go to your Android 17 or newer device. If you use Shadow PC, leave Shadow and open Chrome on your tablet.';
+    message = 'Copy the link below. Then leave Shadow PC and open Chrome or Samsung Internet on your Android 17 or newer device.';
   } else if (type === 'desktop' || type === 'hidden') {
     title = 'Open in Chrome on Android';
     message = 'Use an Android 17 or newer device. Already on your tablet? Tap ⋮ in Chrome, turn off Desktop site for this page, then reload.';

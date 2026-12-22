@@ -2,6 +2,10 @@
 
 [Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?start=5#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
 
+## Website update | Copy the setup link
+
+Use the two-page icon beside the address to copy the Android setup URL as plain text. If the browser blocks copying, the page selects the link for manual copying. The download rules and app version stay the same.
+
 ## Website update | Android version check
 
 Download starts with one tap if the browser reports Android 17 or newer. Other browsers see instructions. [Tablet Chrome may identify as Linux in desktop mode](https://developer.chrome.com/blog/desktop-mode). Turn off **Desktop site** on the Android device to retry. This replaces the earlier keyboard checklist. The APK stays at 0.5.

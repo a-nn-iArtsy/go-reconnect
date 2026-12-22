@@ -48,6 +48,16 @@ def test_case(browser, name, os, version, ua, allowed):
             Object.defineProperty(navigator, 'platform', {{value: '{legacy}'}});
             Object.defineProperty(navigator, 'userAgentData', {{value: {info}}});
         """)
+    # Isolate the test from the computer's actual clipboard, even on a live page.
+    page.add_init_script("""
+        window.testWrites = [];
+        Object.defineProperty(navigator, 'clipboard', {value: {
+            writeText: async text => {
+                window.testWrites.push(text);
+                if (window.rejectWrite) throw new Error('Clipboard permission denied');
+            }
+        }});
+    """)
     requests, errors = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
 
@@ -71,10 +81,30 @@ def test_case(browser, name, os, version, ua, allowed):
             if name == "Desktop mode":
                 assert "Desktop site" in warning.inner_text()
             assert warning.evaluate("e => e.scrollWidth <= e.clientWidth")
+            if name in ("Windows", "Shadow touch"):
+                url = "https://a-nn-iartsy.github.io/go-reconnect/?start=5#install"
+                copy = warning.get_by_role("button", name="Copy URL", exact=True)
+                assert page.evaluate("window.testWrites") == []
+                if name == "Windows":
+                    copy.hover()
+                    tip = copy.locator(".tooltip")
+                    assert tip.is_visible() and tip.inner_text() == "Copy URL"
+                    copy.click()
+                else:
+                    copy.tap()
+                assert page.evaluate("window.testWrites") == [url]
+                assert warning.locator("#copy-status").inner_text().startswith("Copied.")
+                assert warning.is_visible() and not requests
+                page.evaluate("window.rejectWrite = true")
+                copy.press("Enter")
+                assert page.evaluate("window.getSelection().toString()") == url
+                assert warning.locator("#copy-status").get_attribute("data-state") == "manual"
+                assert page.evaluate("window.testWrites") == [url, url]
             page.keyboard.press("Escape")
             assert not warning.is_visible()
             button.press("Enter")
-            warning.locator("button").click()
+            assert warning.locator("#copy-status").get_attribute("data-state") is None
+            warning.get_by_role("button", name="Got it").click()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert requests == ([APK] if allowed else []), (name, requests)
     assert not errors, errors
