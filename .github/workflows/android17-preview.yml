@@ -37,10 +37,14 @@ jobs:
             export ANDROID_AVD_HOME="$(dirname "$ini")"
           fi
           echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          config="$ANDROID_AVD_HOME/ready.avd/config.ini"
+          sed -i '/^disk.dataPartition.size[ =]/d' "$config"
+          echo 'disk.dataPartition.size=6G' >> "$config"
+          df -h "$ANDROID_AVD_HOME"
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -x ready
       - name: Install, check permission and test Bluetooth settings round trip
         run: |
-          "$ANDROID_HOME/emulator/emulator" -avd ready -no-window -gpu swiftshader -no-audio -no-boot-anim -no-snapshot -no-metrics -accel on -cores 2 -memory 3072 > emulator.log 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd ready -partition-size 6144 -no-window -gpu swiftshader -no-audio -no-boot-anim -no-snapshot -no-metrics -accel on -cores 2 -memory 3072 > emulator.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           adb start-server
@@ -53,6 +57,8 @@ jobs:
           test "$(adb shell getprop ro.build.version.sdk)" = 37
           adb shell getprop ro.build.version.release
           sleep 15
+          adb shell df -h /data
+          adb shell service check package
           adb shell wm dismiss-keyguard
           adb shell settings put system screen_off_timeout 600000
           adb install ready.apk
