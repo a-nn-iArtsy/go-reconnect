@@ -2,9 +2,9 @@
 
 # GO Reconnect
 
-**This branch contains the [0.6 setup preview](PREVIEW.md).** It builds as **GO Ready Test**, a separate app for testing the connection check. The instructions and public download below are for 0.5.
+**[Download GO Reconnect 0.6 Preview for Android 17 or newer](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=6#install)**
 
-**[Download GO Reconnect 0.5 for Android 17 or newer](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=5#install)**
+The preview installs as **GO Ready Test** alongside [0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5). Stop monitoring in any older version first.
 
 A small Android 17 app that helps a paired Bluetooth keyboard reconnect after sleep.
 
@@ -16,27 +16,25 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 ## Setup
 
-1. On Android 17 or newer, tap **Download for Android** and install the app.
-2. Already typing normally? Continue. Otherwise, open **Bluetooth settings**. If you unpaired the keyboard, pair it again. Connect it and look for **Connected**. Type **hello** in a blank note to check.
-3. Open GO Reconnect and tap **Choose keyboard**. Allow **Nearby devices**, select your keyboard and approve it if asked. Look for **Monitoring is on**.
+1. Open **GO Ready Test**. Tap **Check my keyboard** and allow **Nearby devices**.
+2. If your keyboard is missing, tap **Bluetooth settings**. Pair it again only if you unpaired it. Connect it, check that it says **Connected** and type **hello** in a note. Return to the app for an automatic check.
+3. Check the name, tap **Start monitoring** or select **Monitor** beside your keyboard. Approve it if Android asks. Look for **Monitoring is on**.
 
-Already using the separate 0.4 Preview? Stop its monitor first. The published 0.3 app updates in place.
+After sleep, press **Shift** once, wait a moment and type in a note. [Troubleshooting](getting-started.md#if-you-get-stuck) · [Restart instructions](getting-started.md#background-and-restart)
 
-After sleep, press **Shift** once, wait a moment and type in a note. If you need help, see [troubleshooting](getting-started.md#if-you-get-stuck) or [restart instructions](getting-started.md#background-and-restart).
+<img src="docs/preview/connect.png" width="32%" alt="Connect your keyboard."> <img src="docs/preview/ready.png" width="32%" alt="Keyboard connected with the Start monitoring button.">
 
-<img src="docs/setup/start05.png" width="32%" alt="Choose keyboard on the first screen."> <img src="docs/setup/ready05.png" width="32%" alt="Monitoring is on with an example keyboard.">
-
-*0.5 screens rendered in an Android 17 simulation. Desk Keys is an example.*
+*0.6 preview screens rendered in an Android 17 simulation.*
 
 ## Download
 
-Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=5#install) in Chrome on the Android 17 or newer device you use with your keyboard. If Chrome is showing a desktop view, turn off **Desktop site** and reload. The button checks the Android version reported by your browser. Android enforces the minimum version during installation. Direct GitHub assets remain public.
+Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=6#install) in Chrome on the Android 17 or newer device you use with your keyboard. If Chrome is showing a desktop view, turn off **Desktop site** and reload. The button checks the Android version reported by your browser. Android enforces the minimum version during installation. Direct GitHub assets remain public.
 
-[APK checksum](https://a-nn-iartsy.github.io/go-reconnect/?start=5#checksum) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
+[APK checksum](https://a-nn-iartsy.github.io/go-reconnect/?guide=6#checksum) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
 
 ## Test results
 
-**0.5 still needs a real keyboard wake test.** The Android 17 simulation covered permission recovery, cancellation, keyboard selection, simulated approval and monitor controls. The host tests checked device identity, wake timing and the offline retry fix.
+**0.6 Preview needs a physical keyboard wake test.** All 17 simulated Android 17 setup cases passed. They cover permission recovery, selection, simulated approval and losing the input connection during setup. [Preview test details](PREVIEW.md)
 
 These earlier results are for JLab GO Keys on a Galaxy Tab S9 FE running Android 17.
 

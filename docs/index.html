@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>GO Reconnect · Bluetooth keyboards on Android 17</title>
-<meta name="description" content="Reconnect a Bluetooth keyboard after sleep on Android 17. Set up GO Reconnect 0.5 on a phone or tablet.">
+<title>GO Reconnect 0.6 Preview · Bluetooth keyboards on Android 17</title>
+<meta name="description" content="Reconnect a Bluetooth keyboard after sleep on Android 17. Set up GO Reconnect 0.6 Preview on a phone or tablet.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;align-items:center;background:#030407;color:#f2f6ff;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
@@ -84,7 +84,7 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <body>
 <main>
 <header>
-<h1>GO Reconnect <span>· Android 17</span></h1>
+<h1>GO Reconnect <span>· 0.6 Preview · Android 17+</span></h1>
 <nav aria-label="App information">
 <a href="#start">Start here</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect#test-results">Test results</a>
@@ -240,58 +240,56 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <h2>Set up GO Reconnect</h2>
 <p>For Bluetooth keyboards on <strong>Android 17 or newer</strong>.</p>
 <div class="step" id="install">
-<h3>Get the app on Android</h3>
-<p>Open this page on the phone or tablet you use with your keyboard.</p>
-<div class="actions"><button id="download" class="download" type="button" aria-haspopup="dialog" disabled>Download for Android · 0.5</button></div>
+<h3>Get GO Reconnect 0.6 Preview</h3>
+<p>Install on your Android phone or tablet. This preview appears as <strong>GO Ready Test</strong> and installs separately from 0.5.</p>
+<div class="actions"><button id="download" class="download" type="button" aria-haspopup="dialog" disabled>Download for Android · 0.6 Preview</button></div>
 <noscript><p>JavaScript is off. Open this page in your Android browser with JavaScript enabled to check your device.</p></noscript>
-<p><strong>Already using 0.5?</strong> No update needed. <a href="#keyboard">Go to keyboard setup</a>.</p>
+<p>Already using GO Reconnect? Tap <strong>Stop monitoring</strong> in the older app before testing. Keep it installed if you want to switch back.</p>
 <div id="android-steps" hidden>
-<p>Open <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>). Tap <b>go-reconnect-0-5.apk</b> and choose <strong>Package Installer</strong> if asked. Tap <strong>Install</strong> or <strong>Update</strong>, then <strong>Open</strong>.</p>
+<p>In <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>), tap <b>go-reconnect-0-6-preview.apk</b>. Choose <strong>Package Installer</strong> if asked. Tap <strong>Install</strong>, then <strong>Open</strong>.</p>
 <p>If Settings closes the installer, reopen the same APK in Downloads. If Play Protect offers a scan, let it finish. Stop if it flags a threat.</p>
-<p>Updating from 0.3? Choose <strong>Update</strong>. If you tried <strong>0.4 Preview</strong>, stop monitoring in that separate app first.</p>
 </div>
 <details id="checksum"><summary>Check the file before installing</summary>
-<p>GO Reconnect 0.5 · <b>go-reconnect-0-5.apk</b></p>
+<p>GO Reconnect 0.6 Preview · <b>go-reconnect-0-6-preview.apk</b></p>
 <p>Compare the file’s SHA-256 checksum with this value. If it differs, don’t install it.</p>
-<code>81b891fcf5481148fcefacccc48f39b92ba62477215a37fbf49da80632d508fa</code>
+<code>cb65994fda8ba81030a94cf795e92bf5313e84fd6918844dcc4597030d354fd5</code>
 </details>
 <details><summary>Android blocked installation</summary>
 <p>Check the file details above before installing. If you trust this file and Android offers <strong>Settings</strong>, allow installation for just the browser or file manager you used. Return to install. Search Settings for <strong>Install unknown apps</strong> and turn that permission back off.</p>
 <p>Keep Play Protect on. If another security warning appears, stop and <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck">check the installation guidance</a>.</p></details>
 </div>
 <div class="step" id="keyboard">
-<h3>Check that your keyboard types</h3>
-<p>Already connected and typing normally? You’re ready for the next step.</p>
-<p>Otherwise, open <strong>Bluetooth settings</strong> on Android. If you unpaired the keyboard, pair it again. Tap its name if needed and look for <strong>Connected</strong>.</p>
-<p>Type <strong>hello</strong> in a blank note with the physical keyboard. If it appears, you’re ready.</p>
+<h3>Check your keyboard</h3>
+<p>Open <strong>GO Ready Test</strong>. Tap <strong>Check my keyboard</strong> and allow <strong>Nearby devices</strong>. If your keyboard’s name appears with <strong>Start monitoring</strong>, you’re ready for the next step.</p>
+<p>Otherwise, tap <strong>Bluetooth settings</strong>. If you unpaired your keyboard, pair it again. Tap its name if needed and look for <strong>Connected</strong>. Try typing <strong>hello</strong> in a blank note, then return to the app. It checks again automatically.</p>
 <div class="check-example" role="img" aria-label="Example only. JLab GO Keys shows Connected in Bluetooth settings and the word hello appears in a note.">
 <div><small>Bluetooth · Example</small><b>JLab GO Keys</b><span>✓ Connected</span></div>
 <div><small>Note · Example</small><span class="sample">hello</span></div>
 </div>
 </div>
 <div class="step">
-<h3>Choose your keyboard</h3>
-<p>Open GO Reconnect. Tap <strong>Choose keyboard</strong> and allow <strong>Nearby devices</strong>. The app looks for connected keyboards. Tap yours and approve it if asked. Notifications are optional.</p>
-<details><summary>See the start and finish screens</summary>
-<p>These are 0.5 screens from an Android 17 simulation. “Desk Keys” is an example. Tap either picture to enlarge it.</p>
+<h3>Start monitoring</h3>
+<p>Check the keyboard name. Tap <strong>Start monitoring</strong>, or choose <strong>Monitor</strong> beside your keyboard if several are listed. Approve the matching keyboard if Android asks. Notifications are optional.</p>
+<details><summary>See both keyboard screens</summary>
+<p>Android 17 simulation with an example keyboard. Tap either image to enlarge it.</p>
 <div class="shots">
-<a href="setup/start05.png"><img src="setup/start05.png" alt="First screen with the Choose keyboard button."></a>
-<a href="setup/ready05.png"><img src="setup/ready05.png" alt="Finished setup showing Monitoring is on and an example keyboard name."></a>
+<a href="preview/connect.png"><img src="preview/connect.png" alt="Connect your keyboard using Bluetooth settings."></a>
+<a href="preview/ready.png"><img src="preview/ready.png" alt="Keyboard connected with the Start monitoring button."></a>
 </div></details>
-<details><summary>I can’t find my keyboard</summary>
-<p>Press Shift. Tap <strong>Bluetooth settings</strong> and check it says <strong>Connected</strong>. Return and tap <strong>Choose keyboard</strong> again. If two names match, switch off the other keyboard first. Some models can’t be identified.</p></details>
+<details><summary>Start monitoring is missing</summary>
+<p>Press Shift. Check that the keyboard says <strong>Connected</strong> in Bluetooth settings and types in a note. If two keyboards have similar names, switch one off and return to GO Ready Test. Some models report different names for Bluetooth and typing, so the app may be unable to match them.</p></details>
 <details><summary>I denied Nearby devices</summary>
-<p>Tap <strong>Open App info → Permissions → Nearby devices → Allow</strong>. Return and tap <strong>Choose keyboard</strong>.</p></details>
+<p>Tap <strong>Open App info → Permissions → Nearby devices → Allow</strong>. Return to GO Ready Test.</p></details>
 </div>
 <div class="finish">
 <h3>Look for “Monitoring is on”</h3>
 <p>Check the name. That’s it. Leave the app and type as usual. <strong>Stop monitoring</strong> switches the helper off.</p>
 <p><strong>After sleep</strong>, press Shift once, wait a moment and type in a note. If the words appear without manual help, it worked.</p>
 <details><summary>It still won’t type</summary>
-<p>Press Shift, wait a moment, then tap <strong>Reconnect now</strong> once. If needed, use <strong>Bluetooth settings</strong> to connect manually. After an Android restart, reopen the app and tap <strong>Choose keyboard</strong> if monitoring is off.</p></details>
+<p>Press Shift, wait a moment, then tap <strong>Reconnect now</strong> once. If needed, use <strong>Bluetooth settings</strong> to connect manually. After an Android restart, reopen GO Ready Test and tap <strong>Start monitoring</strong> if monitoring is off.</p></details>
 </div>
 <p><a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md">Full setup and troubleshooting</a> · <a href="https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml">Report a keyboard result</a></p>
-<p>Independent workaround. Version 0.5 still needs a physical wake test.</p>
+<p>Independent workaround. 0.6 Preview still needs a physical keyboard wake test.</p>
 </section>
 <footer>
 <span>Created by <a href="https://github.com/a-nn-iArtsy">A.nn.I</a></span>
@@ -382,7 +380,7 @@ download.addEventListener('click', async () => {
     if (deviceType() !== 'android') return showWarning();
     if (!version) return showWarning('hidden');
     if (version < 17) return showWarning('older');
-    window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk');
+    window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.6-preview/go-reconnect-0-6-preview.apk');
   } finally {
     download.textContent = label;
     download.removeAttribute('aria-busy');

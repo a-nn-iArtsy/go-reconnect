@@ -1,8 +1,8 @@
 # Which keyboards wake up and type?
 
-[Set up GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/#start) | [Report a result](https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml)
+[Set up GO Reconnect 0.6 Preview](https://a-nn-iartsy.github.io/go-reconnect/?guide=6#start) | [Report a result](https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml)
 
-**0.5** has no confirmed physical wake tests yet.
+**0.6 Preview** has no confirmed physical wake tests yet.
 
 I count a wake as automatic when you can type in any app without tapping **Reconnect now** or opening Bluetooth settings. A Bluetooth status of “Connected” by itself doesn't count.
 
@@ -21,7 +21,7 @@ The original symptom came from everyday use. The test above was a single observe
 This test is optional. You don’t need to send a report to use the app.
 
 1. **Check the starting point.** Pair the keyboard in Android and type in any app. If possible, try one natural sleep with all reconnect helpers stopped. Record whether typing comes back on its own. If you skip this step, choose **Not tested** for the baseline.
-2. **[Set up 0.5](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard)** for that keyboard only. Leave any older reconnect app stopped. Keep the keyboard on the same Bluetooth channel and use the same app throughout.
+2. **[Set up 0.6 Preview](https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#set-up-your-keyboard)** for that keyboard only. Leave any older reconnect app stopped. Keep the keyboard on the same Bluetooth channel and use the same app throughout.
 3. **Leave the power switch on.** Wait for the keyboard to sleep on its own. Use the keyboard’s indicator or the app’s waiting status as a clue. If you’re unsure, choose **Could not confirm sleep**.
 4. **Press Shift once**, pause a moment, then type a few words. The first key may just wake the keyboard. Record whether you saw text before touching any reconnect controls. If you need a button or Bluetooth settings, record which one.
 5. Repeat until you have **three separate sleeps** if you can. [Send your result](https://github.com/a-nn-iArtsy/go-reconnect/issues/new?template=keyboard-test.yml) even if you only tried once or couldn't get through setup.

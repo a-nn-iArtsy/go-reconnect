@@ -1,6 +1,6 @@
 # GO Ready Test · 0.6 preview
 
-This branch builds a separate Android 17+ test app. The [public app](https://github.com/a-nn-iArtsy/go-reconnect) remains at 0.5. No new Android permissions are required. Stop monitoring in any other GO Reconnect build before testing this one.
+[Download 0.6 Preview](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=6#install) for Android 17 or newer. It installs as **GO Ready Test** separately from [0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5). No new Android permissions are required. Stop monitoring in any other GO Reconnect build before testing this one.
 
 ## Try it
 

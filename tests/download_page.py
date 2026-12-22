@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 PAGE = sys.argv[1] if len(sys.argv) > 1 else (Path(__file__).resolve().parents[1] / "docs/index.html").as_uri()
-APK = "https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk"
+APK = "https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.6-preview/go-reconnect-0-6-preview.apk"
 CASES = [
     # Browser description, OS hint, version hint, user agent, expected result
     ("Windows", "Windows", "17", "Windows NT 10.0", False),
@@ -67,10 +67,15 @@ def test_case(browser, name, os, version, ua, allowed):
     button = page.locator("#download")
     warning = page.locator("#platform-alert")
     is_android = allowed or name in ("Older Android", "Explicit older", "Version withheld", "Version denied")
-    for suffix in ("#install", "?open=android&guide=5#install", "?start=5#install"):
+    for suffix in ("#install", "?open=android&guide=6#install", "?start=5#install"):
         requests.clear()
         page.goto(PAGE.split("?")[0] + suffix, timeout=40000)
         assert button.is_visible() and not requests
+        assert button.inner_text() == "Download for Android · 0.6 Preview"
+        assert APK.split("/")[-1] in page.locator("#android-steps").text_content()
+        assert "GO Ready Test" in page.locator("#install").text_content()
+        assert page.locator("#checksum code").text_content() == "cb65994fda8ba81030a94cf795e92bf5313e84fd6918844dcc4597030d354fd5"
+        assert page.locator(".shots img").evaluate_all("imgs => imgs.length === 2 && imgs.every(i => i.naturalWidth > 0)")
         assert not page.locator('a[href$=".apk"],a[href*="/releases"],#share-link,#copy-url').count()
         assert "Share to Android" not in page.locator("body").inner_text()
         if name == "NoJS":

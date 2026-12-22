@@ -1,6 +1,10 @@
 # Changelog
 
-[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?start=5#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+[Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?guide=6#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
+
+## 0.6 Preview
+
+The website now offers **GO Ready Test**, a separate test install for Android 17 or newer. Setup checks the live Bluetooth connection and looks for a matching external keyboard input before offering monitoring. Stop any older monitor first. Version 0.5 remains available in Releases.
 
 ## Website update | Check the keyboard before setup
 
