@@ -9,9 +9,14 @@ Use this if your paired keyboard stops typing after sleep and you keep having to
 **Already using 0.5?** Skip installation and go to [keyboard setup](#set-up-your-keyboard).
 
 1. Open the [setup page](https://a-nn-iartsy.github.io/go-reconnect/?open=android&guide=5#install) in Chrome on Android 17 or newer and tap **Download for Android · 0.5**.
-2. Open **Downloads** (on Galaxy, **My Files → Downloads**) and tap `go-reconnect-0-5.apk`. Choose **Install** or **Update**, then **Open**. If you tried **0.4 Preview**, stop monitoring in that separate app. [Help with installation](#if-you-get-stuck).
+2. Open **Downloads** (on Galaxy, **My Files → Downloads**) and tap `go-reconnect-0-5.apk`. Choose **Package Installer** if asked. If Settings closes the installer, reopen the same file. If Play Protect offers a scan, let it finish. Stop if it flags a threat.
+3. Choose **Install** or **Update**, then **Open**. If you tried **0.4 Preview**, stop monitoring in that separate app. [Help with installation](#if-you-get-stuck).
 
 ## Set up your keyboard
+
+Already connected and typing normally? Go straight to **Choose keyboard**.
+
+Otherwise, open Android’s **Bluetooth settings**. If you unpaired the keyboard, pair it again. Tap its name if needed and look for **Connected**. Type **hello** in a blank note on Android with the physical keyboard. If it appears, you’re ready. [See the example](https://a-nn-iartsy.github.io/go-reconnect/#keyboard).
 
 Tap **Choose keyboard** and allow **Nearby devices**. GO Reconnect finds connected keyboards. Tap yours and approve it if asked. Notifications are optional. When you see **Monitoring is on** with the right name, you’re done.
 

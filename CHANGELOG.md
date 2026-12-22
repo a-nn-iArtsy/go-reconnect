@@ -2,6 +2,10 @@
 
 [Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?start=5#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
 
+## Website update | Check the keyboard before setup
+
+The guide shows what **Connected** looks like, how to check typing in a note and how to reopen the installer after visiting Settings. No app update is needed for these instructions.
+
 ## Website update | Android-only download notice
 
 Computer users now see a single notice directing them back to the repository on Android 17 or newer. The website no longer opens a sharing menu. The APK remains at 0.5.

@@ -14,7 +14,9 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 ## Setup
 
-On your Android 17 or newer device, tap **Download for Android** and install the app. Open it and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
+1. On Android 17 or newer, tap **Download for Android** and install the app.
+2. Already typing normally? Continue. Otherwise, open **Bluetooth settings**. If you unpaired the keyboard, pair it again. Connect it and look for **Connected**. Type **hello** in a blank note to check.
+3. Open GO Reconnect and tap **Choose keyboard**. Allow **Nearby devices**, select your keyboard and approve it if asked. Look for **Monitoring is on**.
 
 Already using the separate 0.4 Preview? Stop its monitor first. The published 0.3 app updates in place.
 

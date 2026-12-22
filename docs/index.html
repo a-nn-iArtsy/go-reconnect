@@ -56,6 +56,13 @@ details{margin-top:6px}
 details+details{margin-top:0}
 .finish{margin:24px 0;padding:20px clamp(14px,4vw,26px);border:1px solid #245153;border-radius:18px;background:#081718}
 .finish h3{color:#81fff0}
+.check-example{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.check-example div{flex:1 1 190px;padding:14px 18px;border-radius:12px;background:#0d1523;border:1px solid #293951}
+.check-example small{display:block;color:#afbed6;margin-bottom:6px}
+.check-example b{display:block;font-size:18px}
+.check-example span{color:#73f6df;font-size:15px}
+.check-example .sample{font:20px/1.5 system-ui,sans-serif;color:#fff;letter-spacing:.02em}
+.sample::after{content:"";border-right:2px solid #73f6df;margin-left:3px}
 .walkthrough .shots{display:flex;gap:12px;justify-content:center;margin:16px auto}
 .shots a{width:min(46%,215px);border-radius:12px;overflow:hidden;border:1px solid #354761;display:block}
 .shots img{vertical-align:middle;width:100%;height:auto}
@@ -239,7 +246,8 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <noscript><p>JavaScript is off. Open this page in your Android browser with JavaScript enabled to check your device.</p></noscript>
 <p><strong>Already using 0.5?</strong> No update needed. <a href="#keyboard">Go to keyboard setup</a>.</p>
 <div id="android-steps" hidden>
-<p>After downloading, open <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>). Tap <b>go-reconnect-0-5.apk</b>, then <strong>Install</strong> or <strong>Update</strong>. Tap <strong>Open</strong>.</p>
+<p>Open <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>). Tap <b>go-reconnect-0-5.apk</b> and choose <strong>Package Installer</strong> if asked. Tap <strong>Install</strong> or <strong>Update</strong>, then <strong>Open</strong>.</p>
+<p>If Settings closes the installer, reopen the same APK in Downloads. If Play Protect offers a scan, let it finish. Stop if it flags a threat.</p>
 <p>Updating from 0.3? Choose <strong>Update</strong>. If you tried <strong>0.4 Preview</strong>, stop monitoring in that separate app first.</p>
 </div>
 <details id="checksum"><summary>Check the file before installing</summary>
@@ -252,6 +260,16 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <p>Keep Play Protect on. If another security warning appears, stop and <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck">check the installation guidance</a>.</p></details>
 </div>
 <div class="step" id="keyboard">
+<h3>Check that your keyboard types</h3>
+<p>Already connected and typing normally? You’re ready for the next step.</p>
+<p>Otherwise, open <strong>Bluetooth settings</strong> on Android. If you unpaired the keyboard, pair it again. Tap its name if needed and look for <strong>Connected</strong>.</p>
+<p>Type <strong>hello</strong> in a blank note with the physical keyboard. If it appears, you’re ready.</p>
+<div class="check-example" role="img" aria-label="Example only. JLab GO Keys shows Connected in Bluetooth settings and the word hello appears in a note.">
+<div><small>Bluetooth · Example</small><b>JLab GO Keys</b><span>✓ Connected</span></div>
+<div><small>Note · Example</small><span class="sample">hello</span></div>
+</div>
+</div>
+<div class="step">
 <h3>Choose your keyboard</h3>
 <p>Open GO Reconnect. Tap <strong>Choose keyboard</strong> and allow <strong>Nearby devices</strong>. The app looks for connected keyboards. Tap yours and approve it if asked. Notifications are optional.</p>
 <details><summary>See the start and finish screens</summary>
