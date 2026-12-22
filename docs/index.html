@@ -39,6 +39,18 @@ main{min-width:0}
 .walkthrough strong,.walkthrough b{color:#f0f6ff}
 .walkthrough h2{margin-bottom:12px}
 .walkthrough h3{margin:0 0 10px;font-size:1.23rem;line-height:1.4;letter-spacing:-.02em}
+.actions .download{min-height:48px;text-align:center;padding:12px 18px;border-radius:10px;font-weight:700;max-width:100%}
+.download:disabled{cursor:default;opacity:.65}
+#platform-alert{width:min(92%,490px);padding:clamp(16px,4vw,28px);border-color:#38706d;overflow-wrap:anywhere}
+#platform-alert h2{color:#81fff0}
+#platform-alert p{margin:12px 0;color:#d0ddef}
+#platform-alert strong{color:white}
+#platform-alert .address{font-weight:650;user-select:all;color:#81fff0}
+#platform-alert button{background:#70ffeb;color:#001a1b;border-radius:10px;font-weight:700;width:100%;margin-top:20px}
+#platform-alert .scan{display:flex;gap:18px;align-items:center}
+#platform-alert img{border-radius:8px;width:136px;height:auto}
+#platform-alert .scan p{font-size:14px}
+@media(max-width:410px){#platform-alert .scan{flex-direction:column;gap:2px;text-align:center}.actions .download{width:100%}}
 .step{position:relative;counter-increment:step;margin-top:24px;padding:22px 0 0 48px;border-top:1px solid #233149}
 .step:before{content:counter(step);position:absolute;left:0;top:20px;border-radius:50%;width:32px;line-height:32px;text-align:center;font-weight:700;background:#123331;color:#81fff0}
 .actions{margin:16px 0}
@@ -229,9 +241,14 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </div>
 <div class="step" id="install">
 <h3>Install the app</h3>
-<p>Already have 0.3? Choose <strong>Update</strong> when prompted. If you tried <strong>0.4 Preview</strong>, stop monitoring in that separate app first.</p>
-<div class="actions"><a class="download" href="https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk">Download GO Reconnect 0.5</a></div>
-<p>Open <strong>Downloads</strong> and tap <b>go-reconnect-0-5.apk</b>. Tap <strong>Install</strong> or <strong>Update</strong>, then <strong>Open</strong>.</p>
+<p><strong>Already using 0.5?</strong> Skip this step. No app update is needed.</p>
+<p id="install-note">Download on the <strong>Android 17 phone or tablet</strong> paired with the keyboard. If you use Shadow PC, open this page in the tablet’s own browser.</p>
+<div class="actions"><button id="download" class="download" type="button" disabled>Download for Android · 0.5</button></div>
+<noscript><p>JavaScript is off. Enable it in your Android browser to check this device and download the app.</p></noscript>
+<div id="android-steps" hidden>
+<p>Open <strong>Downloads</strong> (on Galaxy, <strong>My Files → Downloads</strong>). Tap <b>go-reconnect-0-5.apk</b>, then <strong>Install</strong> or <strong>Update</strong>. Tap <strong>Open</strong>.</p>
+<p>Updating from 0.3? Choose <strong>Update</strong>. If you tried <strong>0.4 Preview</strong>, stop monitoring in that separate app first.</p>
+</div>
 <details><summary>Android blocked installation</summary>
 <p>Check the <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5">release and checksum</a> first. If you trust this file and Android offers <strong>Settings</strong>, allow installation for just the browser or file manager you used. Return to install. Search Settings for <strong>Install unknown apps</strong> and turn that permission back off.</p>
 <p>Keep Play Protect on. If another security warning appears, stop and <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#if-you-get-stuck">check the installation guidance</a>.</p></details>
@@ -270,6 +287,7 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/getting-started.md#build-from-source">Build from source</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/releases">Releases and checksums</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/CHANGELOG.md">Changelog</a>
+<a href="https://github.com/a-nn-iArtsy/go-reconnect/commits/main/docs/">Website history</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect#license-and-credits">Source and credits</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/issues">Issues</a>
 <a href="https://github.com/a-nn-iArtsy/go-reconnect/blob/main/LICENSE">Apache 2.0</a>
@@ -277,8 +295,44 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 </footer>
 </main>
 <dialog aria-label="Enlarged screenshot"><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+<dialog id="platform-alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-body switch-device">
+<h2 id="alert-title">Android device required</h2>
+<p id="alert-body">No file was downloaded. Open this page on the Android 17 phone or tablet paired with your keyboard.</p>
+<p id="switch-device"><strong>Using Shadow PC on your tablet?</strong> Go to the tablet’s Home screen. Open Samsung Internet or Chrome outside Shadow and type this address.</p>
+<p class="address" dir="ltr">a-nn-iartsy.github.io/go-reconnect/</p>
+<div class="scan"><img src="setup/open-on-android.png" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Reading this on a separate screen? Scan with your Android camera to open the setup guide.</p></div>
+<form method="dialog"><button autofocus type="submit">Got it</button></form>
+</dialog>
 <script>
-const zoom = document.querySelector('dialog');
+// Never infer the OS from screen dimensions. A tablet can be showing a Windows desktop.
+const download = document.getElementById('download');
+const warning = document.getElementById('platform-alert');
+const hints = navigator.userAgentData && navigator.userAgentData.platform;
+const platform = hints || navigator.platform || '';
+const ua = navigator.userAgent || '';
+const windows = /^Win/i.test(platform) || /Windows/i.test(ua);
+const android = !windows && (hints ? hints === 'Android' : /\bAndroid\b/i.test(ua));
+const note = document.getElementById('install-note');
+if (android) {
+  document.getElementById('android-steps').hidden = false;
+  note.textContent = 'Requires Android 17. Check Settings → About phone or About tablet if you’re unsure.';
+} else if (windows) {
+  note.textContent = 'You’re in Windows. GO Reconnect installs on Android 17. Select Download to see how to open this page on your tablet or phone.';
+  document.getElementById('alert-title').textContent = 'Windows can’t install this app';
+  document.getElementById('alert-body').textContent = 'Download stopped. If Windows asks which app should open an APK, press Esc. None of those apps can install it.';
+} else {
+  document.getElementById('alert-body').textContent = 'Download stopped. This browser didn’t identify as Android. On an Android 17 phone or tablet, turn off Desktop site in your browser menu, reload and try again.';
+}
+download.addEventListener('click', () => {
+  if (!android) {
+    if (typeof warning.showModal === 'function') warning.showModal();
+    else window.alert(warning.innerText || warning.textContent);
+    return;
+  }
+  window.location.assign('https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk');
+});
+download.disabled = false;
+const zoom = document.querySelector('dialog[aria-label="Enlarged screenshot"]');
 if (typeof zoom.showModal === 'function') {
   document.querySelectorAll('.shots a').forEach(link=>link.addEventListener('click', event=>{
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

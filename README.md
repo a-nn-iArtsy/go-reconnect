@@ -14,7 +14,7 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 **[Start here with GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/#start)**
 
-Use your Android 17 phone or tablet. Connect the keyboard in Bluetooth settings first. Install 0.5 and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
+Use the browser on your Android 17 phone or tablet. If you use Shadow PC, go to the tablet’s Home screen and open the guide in Samsung Internet or Chrome outside Shadow. Connect the keyboard in Bluetooth settings first. Install 0.5 and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
 
 Already using the separate 0.4 Preview? Stop its monitor first. The published 0.3 app updates in place.
 
@@ -26,7 +26,9 @@ After sleep, press **Shift** once, wait a moment and type in a note. If you need
 
 ## Download
 
-[Signed Android app and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
+Use the [Android download button](https://a-nn-iartsy.github.io/go-reconnect/#install). It checks which platform the browser reports. Windows and other non-Android browsers get instructions instead of a file. If your Android browser appears as a desktop, turn off **Desktop site** and reload. Android checks the minimum OS version during installation. Direct GitHub release assets are public and bypass the website check.
+
+[Release notes and checksum](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5) | [Build from source](getting-started.md#build-from-source) | [Changelog](CHANGELOG.md)
 
 ## Test results
 

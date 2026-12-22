@@ -1,12 +1,16 @@
 # GO Reconnect on Android 17
 
-Use this if your paired keyboard stops typing after sleep and you keep having to reconnect it in Bluetooth settings. Install it on the **Android device paired with the keyboard**. If you use Shadow PC, do this on the tablet.
+Use this if your paired keyboard stops typing after sleep and you keep having to reconnect it in Bluetooth settings. Install it on the **Android device paired with the keyboard**.
+
+**Using Shadow PC?** If Windows asks which app should open the APK, press **Esc**. Go to the tablet’s Home screen, open Samsung Internet or Chrome outside Shadow and type `a-nn-iartsy.github.io/go-reconnect/`. Windows can’t install this Android app.
 
 ## Install the APK
 
+**Already using 0.5?** Skip installation and go to [keyboard setup](#set-up-your-keyboard).
+
 1. Wake the keyboard. In **Settings → Bluetooth** (on Galaxy, **Settings → Connections → Bluetooth**), tap its name if needed. Check for **Connected**. Open a note and confirm you can type before you start.
-2. If you tried **GO Reconnect 0.4 Preview**, open it and tap **Stop monitoring** if shown. It’s a separate app. The published 0.3 app updates in place.
-3. [Download GO Reconnect 0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.5/go-reconnect-0-5.apk) on that Android device. Open **Downloads** and tap `go-reconnect-0-5.apk`. Choose **Install** or **Update**, then **Open**. If Android blocks it, [check the installation instructions below](#if-you-get-stuck).
+2. If you tried **GO Reconnect 0.4 Preview**, open it and tap **Stop monitoring** if shown. It’s a separate app. If updating from a published 0.3 build, choose **Update**.
+3. In the [setup guide](https://a-nn-iartsy.github.io/go-reconnect/#install) on Android, tap **Download for Android · 0.5**. Open **Downloads** (on Galaxy, **My Files → Downloads**) and tap `go-reconnect-0-5.apk`. Choose **Install** or **Update**, then **Open**. If Android blocks it, [check the installation instructions below](#if-you-get-stuck).
 
 ## Set up your keyboard
 
@@ -21,6 +25,10 @@ Leave the keyboard switched on. Let it fall asleep normally. Open a blank note, 
 If typing works on the tablet but fails inside a remote desktop, check the remote app’s keyboard handling. GO Reconnect works on the tablet’s Bluetooth connection.
 
 ## If you get stuck
+
+**The download button shows an Android warning**
+
+The website starts a download only when the browser reports Android. In Windows or Shadow PC, dismiss the message. Use the Android browser on the device paired with the keyboard. If you are already there, turn off **Desktop site** in the browser menu and reload. Allow JavaScript for this page if the button is disabled. Check that your device is running Android 17 or later.
 
 **Install blocked**
 

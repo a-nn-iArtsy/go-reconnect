@@ -2,6 +2,14 @@
 
 [Setup guide](https://a-nn-iartsy.github.io/go-reconnect/#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
 
+## Website update | 2026-12-21
+
+[Website code and history](https://github.com/a-nn-iArtsy/go-reconnect/commits/main/docs/) | [Android app 0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5)
+
+The setup page now checks the browser before downloading. Windows users get a warning, steps for leaving Shadow PC and a QR code to open the guide on Android. The button only starts a download when the browser reports Android. Direct GitHub assets remain public.
+
+The APK and its checksum are unchanged. Existing users can keep 0.5.
+
 ## [0.5](https://github.com/a-nn-iArtsy/go-reconnect/releases/tag/v0.5)
 
 - One download updates 0.3. Stop the separate 0.4 Preview monitor before setup.
