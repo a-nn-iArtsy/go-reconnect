@@ -50,6 +50,12 @@ def test_case(browser, name, os, version, ua, allowed):
         """)
     # Isolate the test from the computer's actual clipboard, even on a live page.
     page.add_init_script("""
+        window.testShares = [];
+        Object.defineProperty(navigator, 'canShare', {value: () => !window.noShare});
+        Object.defineProperty(navigator, 'share', {configurable: true, value: async data => {
+            window.testShares.push(data);
+            if (window.shareError) throw new DOMException('Share error', window.shareError);
+        }});
         window.testWrites = [];
         Object.defineProperty(navigator, 'clipboard', {value: {
             writeText: async text => {
@@ -78,11 +84,26 @@ def test_case(browser, name, os, version, ua, allowed):
         warning = page.locator("#platform-alert")
         assert warning.is_visible() == (not allowed), name
         if not allowed:
-            if name == "Desktop mode":
-                assert "Desktop site" in warning.inner_text()
             assert warning.evaluate("e => e.scrollWidth <= e.clientWidth")
-            if name in ("Windows", "Shadow touch"):
+            desktop = name not in ("Older Android", "Explicit older", "Version withheld", "Version denied")
+            if desktop:
                 url = "https://a-nn-iartsy.github.io/go-reconnect/?start=5#install"
+                share = warning.get_by_role("button", name="Share to Android")
+                assert share.is_visible() and not warning.locator("#copy-url").is_visible()
+                assert page.evaluate("window.testShares") == [{"url":url}]
+                assert "After sharing" in warning.locator("#share-status").inner_text()
+                warning.locator("summary").click()
+                assert warning.locator("#copy-url").is_visible()
+                warning.locator("summary").click()
+                page.evaluate("window.shareError = 'AbortError'")
+                share.click()
+                assert not warning.locator("#share-status").inner_text()
+                assert "Send to your devices" in warning.inner_text()
+                if name == "Desktop mode":
+                    assert "Desktop site" in warning.inner_text()
+                page.evaluate("window.shareError = 'NotAllowedError'")
+                share.click()
+                assert "Sharing isn’t available" in warning.inner_text()
                 copy = warning.get_by_role("button", name="Copy URL", exact=True)
                 assert page.evaluate("window.testWrites") == []
                 if name == "Windows":
@@ -93,19 +114,41 @@ def test_case(browser, name, os, version, ua, allowed):
                 else:
                     copy.tap()
                 assert page.evaluate("window.testWrites") == [url]
-                assert warning.locator("#copy-status").inner_text().startswith("Copied.")
+                assert warning.locator("#copy-status").inner_text().startswith("Copied on this device.")
                 assert warning.is_visible() and not requests
                 page.evaluate("window.rejectWrite = true")
                 copy.press("Enter")
                 assert page.evaluate("window.getSelection().toString()") == url
                 assert warning.locator("#copy-status").get_attribute("data-state") == "manual"
                 assert page.evaluate("window.testWrites") == [url, url]
+                if name == "Linux":
+                    page.evaluate("Object.defineProperty(navigator, 'share', {value: undefined})")
+                else:
+                    page.evaluate("window.noShare = true")
+            else:
+                assert not warning.locator("#share-link").is_visible()
+                assert page.evaluate("window.testShares") == []
             page.keyboard.press("Escape")
             assert not warning.is_visible()
             button.press("Enter")
+            if desktop:
+                assert not warning.locator("#share-link").is_visible()
+                assert warning.locator("#copy-url").is_visible()
+                assert "can’t open the share menu" in warning.inner_text()
             assert warning.locator("#copy-status").get_attribute("data-state") is None
             warning.get_by_role("button", name="Got it").click()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if name in ("Windows", "Linux", "Mac", "Android tablet"):
+        page.goto(PAGE.split("?")[0] + "?open=android#install", timeout=40000)
+        assert warning.is_visible() == (name != "Android tablet")
+        assert page.evaluate("window.testShares.length + window.testWrites.length") == 0
+        if name != "Android tablet":
+            assert warning.locator("#share-link").is_visible()
+            warning.locator("#share-link").click()
+            assert page.evaluate("window.testShares") == [{"url":url}]
+            assert not warning.locator("#copy-url").is_visible()
+        else:
+            assert button.is_enabled()
     assert requests == ([APK] if allowed else []), (name, requests)
     assert not errors, errors
     print(name, "PASS", len(requests), flush=True)

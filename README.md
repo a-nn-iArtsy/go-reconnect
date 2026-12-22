@@ -2,6 +2,8 @@
 
 # GO Reconnect
 
+**[Open on Android · GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/?open=android#install)**
+
 A small Android 17 app that helps a paired Bluetooth keyboard reconnect after sleep.
 
 I built this because I couldn’t find a fix after the Android 17 update. I’d pause just long enough to look at what I was making and end up back in Bluetooth settings. By what felt like my 50th manual reconnect on day one, I was fed up.
@@ -12,9 +14,9 @@ I still don’t know why my keyboard stopped reconnecting. But the same update i
 
 ## Setup
 
-**[Start here with GO Reconnect 0.5](https://a-nn-iartsy.github.io/go-reconnect/?start=5#start)**
+On a computer, click **Open on Android** above, then **Share to Android**. Choose your device or send yourself the link through an app. Open the link on Android.
 
-Use the browser on your Android 17 phone or tablet. If you use Shadow PC, go to the tablet’s Home screen and open the guide in Samsung Internet or Chrome outside Shadow. Tap **Download for Android** and install the app. Open it and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
+On your Android 17 or newer device, tap **Download for Android** and install the app. Open it and tap **Choose keyboard**. Allow **Nearby devices**, select the keyboard and approve it if asked. **Monitoring is on** means setup is complete.
 
 Already using the separate 0.4 Preview? Stop its monitor first. The published 0.3 app updates in place.
 

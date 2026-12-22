@@ -2,6 +2,10 @@
 
 [Setup guide](https://a-nn-iartsy.github.io/go-reconnect/?start=5#start) · [All downloads](https://github.com/a-nn-iArtsy/go-reconnect/releases)
 
+## Website update | Open on Android
+
+On computers, including Shadow PC, **Share to Android** opens the system share menu when supported. If sharing is unavailable, the page shows other ways to open the setup link. The app stays at 0.5.
+
 ## Website update | Copy the setup link
 
 Use the two-page icon beside the address to copy the Android setup URL as plain text. If the browser blocks copying, the page selects the link for manual copying. The download rules and app version stay the same.

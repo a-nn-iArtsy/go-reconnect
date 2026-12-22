@@ -2,7 +2,7 @@
 
 Use this if your paired keyboard stops typing after sleep and you keep having to reconnect it in Bluetooth settings. Install it on the **Android device paired with the keyboard**.
 
-**Using Shadow PC?** If Windows asks which app should open the APK, press **Esc**. Go to the tablet’s Home screen, open Samsung Internet or Chrome outside Shadow and type `a-nn-iartsy.github.io/go-reconnect/`. Windows can’t install this Android app.
+**Using a computer or Shadow PC?** Click [Open on Android](https://a-nn-iartsy.github.io/go-reconnect/?open=android#install), then **Share to Android**. Choose your device or send yourself the link through an app. Open the link on Android. If your device is missing, click **Device missing? Try another way**. [Chrome can send the tab](https://support.google.com/chrome/answer/10051760?co=GENIE.Platform%3DDesktop&hl=en) when you’re signed in to the same Google account on both devices.
 
 ## Install the APK
 

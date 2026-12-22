@@ -56,6 +56,16 @@ main{min-width:0}
 #platform-alert #copy-status[data-state="ok"]{color:#81fff0}
 #platform-alert #copy-status[data-state="manual"]{color:#ffdb92}
 #platform-alert form button{background:#70ffeb;color:#001a1b;border-radius:10px;font-weight:700;width:100%;margin-top:20px}
+#platform-alert.sharing form button{margin-top:8px;background:transparent;color:#c7d2e5;width:auto}
+#share-link,#download.sharing{background:#1858c7;color:white}
+#share-link{width:100%;margin:18px 0 10px;border-radius:10px;min-height:52px;font-weight:700}
+#share-link:hover,#download.sharing:hover{background:#2166dd}
+#share-link:disabled{opacity:.7;cursor:wait}
+#platform-alert #share-status{font-size:15px;margin:0 0 12px}
+#platform-alert #share-status:empty{display:none}
+#alternatives{border-top:1px solid #2a3e52;margin-top:16px}
+#alternatives[open]{padding:0}
+#platform-alert #chrome-send{margin:0 0 16px;font-size:15px}
 #platform-alert .scan{display:flex;gap:18px;align-items:center}
 #platform-alert img{border-radius:8px;width:136px;height:auto}
 #platform-alert .scan p{font-size:14px}
@@ -83,6 +93,7 @@ dialog{border:1px solid #44647b;background:#080b12;padding:10px;color:white;bord
 dialog::backdrop{background:#000c}
 dialog img{max-width:87vw;max-height:78dvh;display:block;object-fit:contain}
 dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;padding:7px 14px}
+dialog [hidden]{display:none}
 .shots a{cursor:zoom-in}
 #checksum code{display:block;margin-top:10px;overflow-wrap:anywhere;user-select:all}
 #install,#keyboard{scroll-margin-top:12px}
@@ -310,6 +321,12 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <dialog id="platform-alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-body">
 <h2 id="alert-title">Android device required</h2>
 <p id="alert-body">No file was downloaded. Open this page on the Android 17 phone or tablet paired with your keyboard.</p>
+<button id="share-link" type="button" hidden>Share to Android</button>
+<p id="share-status" role="status"></p>
+<details id="alternatives">
+<summary>Device missing? Try another way</summary>
+<p id="desktop-hint" hidden>Already on Android? In Chrome, tap ⋮, turn off <strong>Desktop site</strong> for this page and reload.</p>
+<p id="chrome-send">Signed in to Chrome with the same Google account on both devices? Right-click this tab, choose <strong>Send to your devices</strong> and pick your phone or tablet.</p>
 <div id="handoff">
 <div class="url-row">
 <span class="address" id="setup-url" dir="ltr">https://a-nn-iartsy.github.io/go-reconnect/?start=5#install</span>
@@ -321,9 +338,10 @@ dialog button{display:block;margin-left:auto;min-height:44px;color:#72fff2;paddi
 <span class="tooltip" aria-hidden="true">Copy URL</span>
 </button>
 </div>
-<p id="copy-status" role="status">Paste the link into the browser’s address bar.</p>
-<div class="scan"><img src="setup/open-on-android.png?start=5" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Scan with your Android camera to open the guide.</p></div>
+<p id="copy-status" role="status">Paste in your Android browser if you share a clipboard.</p>
+<div class="scan"><img src="setup/open-on-android.png?start=5" width="164" height="164" alt="QR code for the Android setup page at the address above."><p>Scan with your Android camera or type <strong>a-nn-iartsy.github.io/go-reconnect</strong> in your Android browser.</p></div>
 </div>
+</details>
 <form method="dialog"><button autofocus type="submit">Got it</button></form>
 </dialog>
 <script>
@@ -334,20 +352,65 @@ const note = document.getElementById('install-note');
 
 const copyButton = document.getElementById('copy-url');
 const setupUrl = document.getElementById('setup-url');
+const shareButton = document.getElementById('share-link');
+const shareStatus = document.getElementById('share-status');
+const alternatives = document.getElementById('alternatives');
+const shareData = {url: setupUrl.textContent};
 const copyStatus = document.getElementById('copy-status');
 const copyHint = copyStatus.textContent;
-let copyAttempt = 0;
+let actionId = 0;
+
+function canShareLink() {
+  try {
+    return typeof navigator.share === 'function' &&
+      (!navigator.canShare || navigator.canShare(shareData));
+  } catch {
+    return false;
+  }
+}
+
+// The browser can open a picker without confirming delivery or listing recipients.
+async function shareLink() {
+  if (shareButton.disabled) return;
+  if (!canShareLink()) {
+    shareButton.hidden = true;
+    shareStatus.textContent = 'This browser can’t open the share menu. Try one of these options.';
+    alternatives.open = true;
+    alternatives.querySelector('summary').focus();
+    warning.scrollTop = 0;
+    return;
+  }
+  shareButton.disabled = true;
+  shareStatus.textContent = '';
+  const attempt = ++actionId;
+  try {
+    await navigator.share(shareData);
+    if (attempt === actionId && warning.open) {
+      shareStatus.textContent = 'After sharing, tap the link on Android, then tap Download for Android.';
+    }
+  } catch (error) {
+    if (attempt !== actionId || !warning.open) return;
+    if (error.name !== 'AbortError') {
+      shareStatus.textContent = 'Sharing isn’t available here. Try one of these options.';
+    }
+    alternatives.open = true;
+  } finally {
+    shareButton.disabled = false;
+  }
+}
+shareButton.addEventListener('click', shareLink);
 
 copyButton.addEventListener('click', async () => {
-  const attempt = ++copyAttempt;
+  const attempt = ++actionId;
+  shareStatus.textContent = '';
   // Plain text only. Never read the clipboard or write on page load.
   try {
     await navigator.clipboard.writeText(setupUrl.textContent);
-    if (attempt !== copyAttempt) return;
+    if (attempt !== actionId) return;
     copyStatus.dataset.state = 'ok';
-    copyStatus.textContent = 'Copied. Paste into the address bar on your Android device.';
+    copyStatus.textContent = 'Copied on this device. Paste in your Android browser if you share a clipboard.';
   } catch {
-    if (attempt !== copyAttempt) return;
+    if (attempt !== actionId) return;
     copyStatus.dataset.state = 'manual';
     copyStatus.textContent = 'Copy the selected link with Ctrl+C or your device’s Copy command.';
     const range = document.createRange();
@@ -387,16 +450,20 @@ async function androidVersion() {
   return version ? Number(version[1]) : 0;
 }
 
-function showWarning(type) {
-  copyAttempt++;
+function showWarning(type, shareNow = false) {
+  actionId++;
   copyStatus.textContent = copyHint;
   copyStatus.removeAttribute('data-state');
-  let title = 'Open this page on Android';
-  let message = 'Use the Android 17 or newer phone or tablet paired with your keyboard.';
-  if (type === 'windows') {
-    title = 'Windows can’t install this app';
-    message = 'Copy the link below. Then leave Shadow PC and open Chrome or Samsung Internet on your Android 17 or newer device.';
-  } else if (type === 'desktop' || type === 'hidden') {
+  const share = type !== 'hidden' && type !== 'older';
+  warning.classList.toggle('sharing', share);
+  shareButton.hidden = !share;
+  shareStatus.textContent = '';
+  alternatives.hidden = !share;
+  alternatives.open = false;
+  document.getElementById('desktop-hint').hidden = type !== 'desktop';
+  let title = 'Open GO Reconnect on Android';
+  let message = 'Choose your phone or tablet if listed, or send yourself the setup link through an app.';
+  if (type === 'hidden') {
     title = 'Open in Chrome on Android';
     message = 'Use an Android 17 or newer device. Already on your tablet? Tap ⋮ in Chrome, turn off Desktop site for this page, then reload.';
   } else if (type === 'older') {
@@ -405,19 +472,28 @@ function showWarning(type) {
   }
   document.getElementById('alert-title').textContent = title;
   document.getElementById('alert-body').textContent = message;
-  document.getElementById('handoff').hidden = type === 'hidden' || type === 'older';
-  if (typeof warning.showModal === 'function') warning.showModal();
+  if (typeof warning.showModal === 'function') {
+    warning.showModal();
+    if (share) {
+      shareButton.focus();
+      if (shareNow) shareLink();
+    }
+    warning.scrollTop = 0;
+  }
   else window.alert(title + '\n' + message);
 }
 
 if (deviceType() === 'android') {
   document.getElementById('android-steps').hidden = false;
-} else if (deviceType() === 'windows') {
-  note.textContent = 'Using Windows? Tap below to open the guide on your Android device.';
+} else {
+  download.textContent = 'Share to Android';
+  download.classList.add('sharing');
+  note.textContent = 'Send the setup link to your Android 17 or newer phone or tablet.';
+  if (new URLSearchParams(location.search).get('open') === 'android') showWarning(deviceType());
 }
 download.addEventListener('click', async () => {
   const device = deviceType();
-  if (device !== 'android') return showWarning(device);
+  if (device !== 'android') return showWarning(device, true);
   if (download.getAttribute('aria-busy') === 'true') return;
   download.setAttribute('aria-busy', 'true');
   const label = download.textContent;
