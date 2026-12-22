@@ -89,12 +89,16 @@ final class Target {
                 ? BluetoothDevice.TRANSPORT_LE : BluetoothDevice.TRANSPORT_BREDR);
     }
 
-    static String label(BluetoothDevice device) {
+    static String displayName(BluetoothDevice device) {
         String name = device.getName();
-        if (name == null || name.trim().isEmpty()) name = "Keyboard";
+        if (name == null) return "Keyboard";
+        name = name.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
+        return name.isEmpty() ? "Keyboard" : name;
+    }
+
+    static String label(BluetoothDevice device) {
         String address = device.getAddress();
-        return name.replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim() + " · "
-                + address.substring(address.length() - 5);
+        return displayName(device) + " \u00b7 ID " + address.substring(address.length() - 5);
     }
 
     private static Keyboard.Inputs inputs(Context context, String name) {

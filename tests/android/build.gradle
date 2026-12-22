@@ -1,0 +1,19 @@
+repositories { mavenCentral(); google() }
+configurations { qa }
+dependencies {
+ qa 'org.robolectric:robolectric:4.18'
+ qa 'junit:junit:4.13.2'
+}
+tasks.register('collectQA') {
+ doLast {
+  configurations.qa.files.each { f ->
+   if (f.name.endsWith('.aar')) {
+    copy { from zipTree(f); include 'classes.jar'; rename 'classes.jar', f.name+'.jar'; into 'libs' }
+   } else {copy { from f; into 'libs' }}
+  }
+ }
+}
+configurations.qa.attributes {
+ attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+ attribute(org.gradle.api.attributes.java.TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(org.gradle.api.attributes.java.TargetJvmEnvironment, 'standard-jvm'))
+}
