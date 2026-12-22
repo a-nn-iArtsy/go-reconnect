@@ -1,0 +1,115 @@
+name: GO Ready Test on Android 17
+on:
+  push:
+    branches: [qa/android17-061]
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify public preview
+        run: |
+          curl --fail --silent --show-error --location --retry 2 -o ready.apk https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.6.1-preview/go-reconnect-0-6-1-preview.apk
+          echo '8dad6b8aab941aab8dcf92ee933d4602c724ded1dc22eba10ac7e78b99daea74  ready.apk' | sha256sum -c -
+      - name: Prepare Android 17
+        run: |
+          test -c /dev/kvm
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          sdkmanager --list > available.txt
+          image=$(awk '/system-images;android-37(\.0)?;default;x86_64 / {print $1; exit}' available.txt)
+          test -n "$image" || { grep 'system-images;android-37' available.txt; exit 1; }
+          echo "$image"
+          sdkmanager "emulator" "$image" > sdk.log || { tail -c 500 sdk.log; exit 1; }
+          grep -i 'not accepted' sdk.log && exit 1 || true
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --name ready --package "$image" --device pixel_tablet
+          if [[ ! -f "$ANDROID_AVD_HOME/ready.ini" ]]; then
+            ini=$(find "$HOME" "$RUNNER_TEMP" -type f -name ready.ini -print -quit)
+            test -n "$ini"
+            export ANDROID_AVD_HOME="$(dirname "$ini")"
+          fi
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          config="$ANDROID_AVD_HOME/ready.avd/config.ini"
+          sed -i '/^disk.dataPartition.size[ =]/d' "$config"
+          echo 'disk.dataPartition.size=6G' >> "$config"
+          df -h "$ANDROID_AVD_HOME"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -x ready
+      - name: Install, check permission and test Bluetooth settings round trip
+        run: |
+          "$ANDROID_HOME/emulator/emulator" -avd ready -partition-size 6144 -no-window -gpu swiftshader -no-audio -no-boot-anim -no-snapshot -no-metrics -accel on -cores 2 -memory 5120 > emulator.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          adb start-server
+          for i in {1..90}; do
+            if ! kill -0 "$pid"; then grep -Ei 'error|fatal|panic' emulator.log | head -10; exit 1; fi
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null || true)" == "1" ]]; then break; fi
+            sleep 3
+          done
+          test "$(adb shell getprop sys.boot_completed)" = 1
+          test "$(adb shell getprop ro.build.version.sdk)" = 37
+          adb shell getprop ro.build.version.release
+          sleep 15
+          adb shell df -h /data
+          adb shell service check package
+          adb shell wm dismiss-keyguard
+          adb shell settings put system screen_off_timeout 600000
+          adb install ready.apk
+          adb shell dumpsys package local.shadow.goreconnect.readycheck | grep 'versionName=0.6.1-preview'
+          adb shell am start -W -n local.shadow.goreconnect.readycheck/local.shadow.goreconnect.MainActivity
+          python3 - <<'PY'
+          import re, subprocess, time, xml.etree.ElementTree as ET
+          app = "local.shadow.goreconnect.readycheck"
+          def shell(*args):
+              return subprocess.check_output(["adb","shell",*args], timeout=20, text=True)
+          def wait(*labels, package=None, tap=False):
+              nodes = []
+              for _ in range(8):
+                  time.sleep(1)
+                  try:
+                      xml = shell("uiautomator","dump","/data/local/tmp/ready.xml")
+                  except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                      print("Retrying Android UI read")
+                      continue
+                  if "dumped" not in xml: continue
+                  nodes = [n.attrib for n in ET.fromstring(shell("cat","/data/local/tmp/ready.xml")).iter("node")]
+                  for n in nodes:
+                      if package and n["package"] != package: continue
+                      if labels and n["text"].casefold() not in labels and n["resource-id"].split("/")[-1] not in labels: continue
+                      print(n["package"],n["text"],n["resource-id"])
+                      if tap:
+                          x,y,r,b=map(int,re.findall(r"\d+",n["bounds"]))
+                          shell("input","tap",str((x+r)//2),str((y+b)//2))
+                      return nodes
+              print(shell("dumpsys","window","displays").split("mCurrentFocus=")[-1][:130])
+              print([(n["package"],n["text"][:60]) for n in nodes if n["text"]][:15])
+              raise RuntimeError((labels,package))
+          wait("check my keyboard",package=app,tap=True)
+          wait("permission_allow_button","allow",tap=True)
+          assert "android.permission.BLUETOOTH_CONNECT: granted=true" in shell("dumpsys","package",app)
+          def blocked():
+              nodes=wait("connect your keyboard","turn on bluetooth",package=app)
+              assert all(n["text"].casefold()!="turn on auto-reconnect" for n in nodes)
+          blocked()
+          before = shell("pidof",app).strip()
+          wait("bluetooth settings",package=app,tap=True)
+          settings = wait(package="com.android.settings")
+          print("Settings", [n["text"][:50] for n in settings if n["package"]=="com.android.settings" and n["text"]][:8])
+          time.sleep(2)
+          back = subprocess.run(["adb","shell","input","keyevent","4"],timeout=15,capture_output=True,text=True)
+          print("Back event",back.returncode,back.stdout[:150],back.stderr[:150])
+          time.sleep(2)
+          focus = shell("dumpsys","window","displays").split("mCurrentFocus=")[-1][:120]
+          print(focus)
+          if "com.android.settings" in focus:
+              print("Return through the launcher after Settings stayed open")
+              shell("am","start","-W","-a","android.intent.action.MAIN","-c","android.intent.category.LAUNCHER","-n",app+"/local.shadow.goreconnect.MainActivity")
+          blocked()
+          print("App PID before and after:", before, shell("pidof",app).strip())
+          assert app not in shell("logcat","-b","crash","-d")
+          print("PASS: Android 17 installation, first launch, Nearby devices, no-keyboard gate and Settings return")
+          PY
