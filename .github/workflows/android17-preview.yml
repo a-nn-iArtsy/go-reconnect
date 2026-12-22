@@ -1,0 +1,81 @@
+name: GO Ready Test on Android 17
+on:
+  push:
+    branches: [qa/android17-06]
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify public preview
+        run: |
+          curl --fail --silent --show-error --location --retry 2 -o ready.apk https://github.com/a-nn-iArtsy/go-reconnect/releases/download/v0.6-preview/go-reconnect-0-6-preview.apk
+          echo 'cb65994fda8ba81030a94cf795e92bf5313e84fd6918844dcc4597030d354fd5  ready.apk' | sha256sum -c -
+      - name: Prepare Android 17
+        run: |
+          test -c /dev/kvm
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          sdkmanager --list > available.txt
+          image=$(awk '/system-images;android-37(\.0)?;default;x86_64 / {print $1; exit}' available.txt)
+          if [[ -z "$image" ]]; then
+            image=$(awk '/system-images;android-37(\.0)?;google_apis;x86_64 / {print $1; exit}' available.txt)
+          fi
+          test -n "$image" || { grep 'system-images;android-37' available.txt; exit 1; }
+          echo "$image"
+          sdkmanager "emulator" "platform-tools" "$image" > sdk.log || { tail -c 500 sdk.log; exit 1; }
+          echo no | avdmanager create avd --name ready --package "$image" --device pixel_tablet
+      - name: Install, check permission and test Bluetooth settings round trip
+        run: |
+          "$ANDROID_HOME/emulator/emulator" -avd ready -no-window -gpu swiftshader -no-audio -no-boot-anim -no-snapshot -no-metrics -accel on -cores 2 -memory 3072 > emulator.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          adb start-server
+          for i in {1..90}; do
+            if ! kill -0 "$pid"; then grep -Ei 'error|fatal|panic' emulator.log | head -10; exit 1; fi
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null || true)" == "1" ]]; then break; fi
+            sleep 3
+          done
+          test "$(adb shell getprop sys.boot_completed)" = 1
+          test "$(adb shell getprop ro.build.version.sdk)" = 37
+          adb shell getprop ro.build.version.release
+          adb shell wm dismiss-keyguard
+          adb install ready.apk
+          adb shell dumpsys package local.shadow.goreconnect.readycheck | grep 'versionName=0.6-preview'
+          adb shell am start -W -n local.shadow.goreconnect.readycheck/local.shadow.goreconnect.MainActivity
+          python3 - <<'PY'
+          import re, subprocess, time, xml.etree.ElementTree as ET
+          app = "local.shadow.goreconnect.readycheck"
+          def shell(*args):
+              return subprocess.check_output(["adb","shell",*args], timeout=20, text=True)
+          def wait(*labels, package=None, tap=False):
+              for _ in range(6):
+                  time.sleep(1)
+                  xml = shell("uiautomator","dump","/sdcard/ready.xml")
+                  if "dumped" not in xml: continue
+                  nodes = [n.attrib for n in ET.fromstring(shell("cat","/sdcard/ready.xml")).iter("node")]
+                  for n in nodes:
+                      if package and n["package"] != package: continue
+                      if labels and n["text"].casefold() not in labels and n["resource-id"].split("/")[-1] not in labels: continue
+                      print(n["package"],n["text"],n["resource-id"])
+                      if tap:
+                          x,y,r,b=map(int,re.findall(r"\d+",n["bounds"]))
+                          shell("input","tap",str((x+r)//2),str((y+b)//2))
+                      return nodes
+              print(shell("dumpsys","window","displays").split("mCurrentFocus=")[-1][:130])
+              raise RuntimeError((labels,package))
+          wait("check my keyboard",package=app,tap=True)
+          wait("permission_allow_button","allow",tap=True)
+          assert "android.permission.BLUETOOTH_CONNECT: granted=true" in shell("dumpsys","package",app)
+          def blocked():
+              nodes=wait("connect your keyboard","turn on bluetooth",package=app)
+              assert all(n["text"].casefold()!="start monitoring" for n in nodes)
+          blocked()
+          wait("bluetooth settings",package=app,tap=True)
+          wait(package="com.android.settings")
+          shell("input","keyevent","KEYCODE_BACK")
+          blocked()
+          assert "FATAL EXCEPTION" not in shell("logcat","-b","crash","-d")
+          print("PASS: Android 17 installation, first launch, Nearby devices, no-keyboard gate and Settings return")
+          PY
